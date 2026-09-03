@@ -1,13 +1,4 @@
-const REPOS = [
-  { id: 'fluxa-core', slug: 'FluxaMedia/fluxa-core', release: false },
-  { id: 'fluxa-desktop', slug: 'FluxaMedia/fluxa-desktop', release: true },
-  { id: 'fluxa', slug: 'FluxaMedia/fluxa', release: true },
-];
-
 const GH_TTL = 60 * 60 * 1000;
-
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function initNav() {
   const toggle = document.getElementById('nav-toggle');
@@ -46,36 +37,7 @@ async function gh(path) {
   try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), data })); } catch {}
   return data;
 }
-
-
-
-
-async function loadPeople() {
-  const host = document.getElementById('people-grid');
-  if (!host) return;
-  try {
-    const seen = new Map();
-    const results = await Promise.allSettled(REPOS.map(r => gh('repos/' + r.slug + '/contributors?per_page=50')));
-    for (const r of results) {
-      if (r.status !== 'fulfilled' || !Array.isArray(r.value)) continue;
-      for (const c of r.value) {
-        if (seen.has(c.login)) seen.get(c.login).contributions += c.contributions;
-        else seen.set(c.login, { ...c });
-      }
-    }
-    const sorted = [...seen.values()].sort((a, b) => b.contributions - a.contributions);
-    if (!sorted.length) throw new Error('empty');
-    host.innerHTML = sorted.map(c =>
-      `<a class="person" href="${esc(c.html_url)}" target="_blank" rel="noopener" title="${esc(c.login)}">
-        <img src="${esc(c.avatar_url)}&s=80" alt="${esc(c.login)}" loading="lazy" />
-      </a>`).join('');
-  } catch {
-    host.innerHTML = '<p>Contributor list unavailable.</p>';
-  }
-}
-
 initNav();
-loadPeople();
 
 function initSwitch() {
   const tabs = [...document.querySelectorAll('.switch button')];
@@ -96,36 +58,143 @@ function initSwitch() {
 
 initSwitch();
 
+function platformForBrowser() {
+  const ua = navigator.userAgent.toLowerCase();
+  const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
+  if (/webos/.test(ua)) return 'webos';
+  if (/android/.test(ua)) return /tv|afts|bravia|shield/.test(ua) ? 'android-tv' : 'android';
+  if (/iphone|ipad|ipod/.test(ua) || (platform === 'macintel' && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/tvos|appletv/.test(ua)) return 'tvos';
+  if (/mac/.test(platform)) return 'macos';
+  if (/win/.test(platform)) return 'windows';
+  if (/linux/.test(platform) || /linux/.test(ua)) return 'linux';
+  return null;
+}
+
+function assetFor(platform, assets) {
+  const names = {
+    windows: [/\.exe$/i, /windows/i],
+    macos: [/\.dmg$/i, /macos|darwin|universal/i],
+    linux: [/\.appimage$/i],
+    deb: [/\.deb$/i],
+    rpm: [/\.rpm$/i],
+    appimage: [/\.appimage$/i],
+    webos: [/\.ipk$/i, /webos/i],
+    android: [/\.apk$/i, /android(?!.*tv)/i],
+    'android-tv': [/\.apk$/i, /android.?tv|tv/i],
+    ios: [/\.ipa$/i, /ios(?!.*tv)/i],
+    tvos: [/\.ipa$/i, /tvos|tvos/i],
+  };
+  const tests = names[platform] || [];
+  return assets.find(asset => tests.every(test => test.test(asset.name)))
+    || assets.find(asset => tests.some(test => test.test(asset.name)));
+}
+
+async function initDownloads() {
+  const status = document.getElementById('download-status');
+  const current = platformForBrowser();
+  const buttons = [...document.querySelectorAll('[data-download]')];
+  const linuxOptions = document.querySelector('[data-linux-options]');
+  const smart = document.getElementById('smart-download');
+  const smartTitle = document.getElementById('smart-download-title');
+  const smartMeta = document.getElementById('smart-download-meta');
+  const primary = document.getElementById('primary-download');
+  const labels = {
+    windows: 'Windows', macos: 'macOS', linux: 'Linux', webos: 'webOS',
+    android: 'Android', 'android-tv': 'Android TV', ios: 'iOS', tvos: 'tvOS',
+  };
+  const extensions = {
+    windows: '.exe', macos: '.dmg', linux: '.deb · .rpm · AppImage', webos: '.ipk',
+    android: '.apk', 'android-tv': '.apk', ios: '.ipa', tvos: '.ipa',
+  };
+  let assets = [];
+  let releaseUrl = 'https://github.com/FluxaMedia/fluxa/releases/latest';
+
+  if (current) {
+    const card = document.querySelector(`[data-platform="${current}"]`);
+    card?.classList.add('recommended');
+    status.textContent = current === 'linux'
+      ? 'Linux detected. Choose the package that fits your distribution.'
+      : `${labels[current]} detected. The right package is ready.`;
+    smartTitle.textContent = `${labels[current]} · ${extensions[current]}`;
+    smartMeta.textContent = current === 'linux' ? 'Choose a Linux package' : 'Latest release on GitHub';
+    primary.lastChild.textContent = ` Download for ${labels[current]}`;
+  } else {
+    status.textContent = 'Choose a build for your device.';
+  }
+
+  try {
+    const release = await gh('repos/FluxaMedia/fluxa/releases/latest');
+    assets = release.assets || [];
+    releaseUrl = release.html_url || releaseUrl;
+  } catch {
+    status.textContent = current ? 'Your device was detected. Release downloads will open on GitHub.' : 'Choose a build on GitHub.';
+  }
+
+  const download = platform => {
+    const asset = assetFor(platform, assets);
+    window.location.assign(asset?.browser_download_url || releaseUrl);
+  };
+
+  const toggleLinux = () => {
+    linuxOptions.hidden = !linuxOptions.hidden;
+    smart?.setAttribute('aria-expanded', String(!linuxOptions.hidden));
+  };
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const platform = button.dataset.download;
+      if (platform === 'linux') {
+        return toggleLinux();
+      }
+      download(platform);
+    });
+  }
+  for (const option of document.querySelectorAll('[data-linux-format]')) {
+    option.addEventListener('click', () => download(option.dataset.linuxFormat));
+  }
+
+  if (primary) {
+    primary.addEventListener('click', () => {
+      if (!current) return document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
+      if (current === 'linux') {
+        document.getElementById('download')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (linuxOptions.hidden) toggleLinux();
+        return;
+      }
+      download(current);
+    });
+  }
+
+  if (smart) {
+    smart.addEventListener('click', () => {
+      if (!current) return document.querySelector('[data-platform]')?.focus();
+      if (current === 'linux') return toggleLinux();
+      download(current);
+    });
+  }
+}
+
+initDownloads();
+
 function initDemo() {
   const video = document.getElementById('demo-video');
   const skip = document.getElementById('demo-skip');
   const fill = document.getElementById('demo-fill');
-  if (!video || !skip) return;
-
+  if (!video || !skip || !fill) return;
   const INTRO_END = 5.2;
-
   skip.hidden = false;
-
   const paint = () => {
     const shown = video.currentTime < INTRO_END;
     skip.classList.toggle('on', shown);
     skip.tabIndex = shown ? 0 : -1;
     if (video.duration) fill.style.width = (video.currentTime / video.duration) * 100 + '%';
   };
-
   video.addEventListener('timeupdate', paint);
   video.addEventListener('loadedmetadata', paint);
-  paint();
-  skip.addEventListener('click', () => {
-    video.currentTime = INTRO_END;
-    paint();
-  });
-
+  skip.addEventListener('click', () => { video.currentTime = INTRO_END; paint(); });
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    }
+    for (const entry of entries) entry.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }, { threshold: 0.35 });
   observer.observe(video);
 }

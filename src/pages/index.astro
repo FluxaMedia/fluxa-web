@@ -2,75 +2,17 @@
 import { url } from '../lib/nav';
 import Icon from '../components/Icon.astro';
 
-const REPO_DESKTOP = 'https://github.com/FluxaMedia/fluxa-desktop';
-const REPO_MOBILE = 'https://github.com/FluxaMedia/fluxa';
-const REPO_CORE = 'https://github.com/FluxaMedia/fluxa-core';
-
-const platforms = [
-  { logo: 'windows.svg', name: 'Windows' },
-  { logo: 'apple.svg', name: 'macOS' },
-  { logo: 'linux.svg', name: 'Linux' },
-  { logo: 'android.svg', name: 'Android' },
-  { logo: 'webos.svg', name: 'webOS' },
-];
-
-const connect = [
-  { name: 'Trakt', file: 'trakt.png' },
-  { name: 'Simkl', file: 'simkl.png' },
-  { name: 'MyAnimeList', file: 'mal.png' },
-  { name: 'Stremio', file: 'stremio.png' },
-  { name: 'TheIntroDB', file: 'theintrodb.svg' },
-  { name: 'IntroDB', file: 'introdb.png' },
-  { name: 'SkipDB', file: 'skipdb.png' },
-  { name: 'TMDB', file: 'tmdb.png' },
-  { name: 'IMDb', file: 'imdb.svg' },
-  { name: 'Letterboxd', file: 'letterboxd.svg' },
-];
-
-const shown = [
-  {
-    id: 'sources',
-    name: 'You pick the sources',
-    body: 'Fluxa has no catalogue of its own. Paste a Stremio-compatible manifest URL and that addon\u2019s catalogs appear on your home screen straight away. Install as many as you like, turn them on and off per profile, and drag them into the order you want them searched.',
-    points: ['Any Stremio-compatible addon', 'Reorder to set search priority', 'Enable or disable without uninstalling'],
-    shot: 'addons.webp',
-    w: 1168,
-    h: 480,
-    alt: 'Fluxa add-on settings with a manifest URL field and two installed addons',
-  },
-  {
-    id: 'profiles',
-    name: 'A profile for everyone',
-    body: 'Up to six profiles on one install, each with its own addons, library, collections, and linked accounts. Nobody\u2019s watch history bleeds into anyone else\u2019s, and any profile can be locked behind a PIN.',
-    points: ['Separate library and addons per profile', 'Optional PIN lock', 'Syncs across your devices'],
-    shot: 'profiles.webp',
-    w: 1200,
-    h: 420,
-    alt: 'Fluxa profile picker asking who is watching, with four profiles',
-  },
-];
-
-const features = [
-  { name: 'Collections you arrange', body: 'Save titles, group them into custom folders built from addon catalogs, and pin the ones you open most to the top of the home screen.' },
-  { name: 'The same app everywhere', body: 'Windows, macOS, Linux, Android, and LG webOS run the same Rust core, so addon behaviour and playback rules match on every device.' },
-  { name: 'Torrents without a client', body: 'Magnet links and torrent results stream straight from the results list. No separate download manager, no waiting for a full file.' },
-];
+const REPO = 'https://github.com/FluxaMedia/fluxa';
 
 const builds = [
-  { logo: 'windows.svg', name: 'Windows', req: 'Windows 10 or later', file: 'Download .exe', href: REPO_DESKTOP + '/releases/latest' },
-  { logo: 'apple.svg', name: 'macOS', req: 'macOS 11 or later, universal', file: 'Download .dmg', href: REPO_DESKTOP + '/releases/latest' },
-  { logo: 'linux.svg', name: 'Linux', req: '.deb, .rpm, AppImage', file: 'Download', href: REPO_DESKTOP + '/releases/latest' },
-  { logo: 'webos.svg', name: 'webOS', wordmark: true, req: 'LG TVs, Developer Mode', file: 'Download', href: REPO_DESKTOP + '/releases/latest' },
-  { logo: 'android.svg', name: 'Android', req: 'Phones and tablets', file: 'Download .apk', href: REPO_MOBILE + '/releases/latest' },
-  { logo: 'android.svg', name: 'Android TV', req: 'Set-top boxes and TVs', file: 'Download .apk', href: REPO_MOBILE + '/releases/latest' },
-  { logo: 'apple.svg', name: 'iOS', req: 'iPhone and iPad', file: 'Download', href: REPO_MOBILE + '/releases/latest' },
-  { logo: 'apple.svg', name: 'tvOS', req: 'Apple TV', file: 'Download', href: REPO_MOBILE + '/releases/latest' },
-];
-
-const repos = [
-  { id: 'fluxa-core', lang: 'Rust', href: REPO_CORE, desc: 'Shared library. Addon resolution, streaming, library state, search, and playback policy.' },
-  { id: 'fluxa-desktop', lang: 'TypeScript, Rust', href: REPO_DESKTOP, desc: 'Windows, macOS, and Linux, plus the browser build and the LG webOS app.' },
-  { id: 'fluxa', lang: 'Kotlin, Swift', href: REPO_MOBILE, desc: 'iOS, Android, Android TV, and tvOS.' },
+  { id: 'windows', logo: 'windows.svg', name: 'Windows', ext: '.exe' },
+  { id: 'macos', logo: 'apple.svg', name: 'macOS', ext: '.dmg' },
+  { id: 'linux', logo: 'linux.svg', name: 'Linux', ext: '.deb · .rpm · AppImage' },
+  { id: 'webos', logo: 'webos.svg', name: 'webOS', wordmark: true, ext: '.ipk' },
+  { id: 'android', logo: 'android.svg', name: 'Android', ext: '.apk' },
+  { id: 'android-tv', logo: 'android.svg', name: 'Android TV', ext: '.apk' },
+  { id: 'ios', logo: 'apple.svg', name: 'iOS', ext: '.ipa' },
+  { id: 'tvos', logo: 'apple.svg', name: 'tvOS', ext: '.ipa' },
 ];
 
 const views = [
@@ -118,26 +60,18 @@ const description = 'Free, open-source media player for Windows, macOS, Linux, A
       <a href="#features">Features</a>
       <a href="#download">Download</a>
       <a href={url('/docs')}>Docs</a>
-      <a href={url('/account')}>Account</a>
-      <a href={REPO_DESKTOP} target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-primary" href="#download">Download</a>
+      <a href={REPO} target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </nav>
 
 <header class="hero wrap">
   <div class="hero-copy">
-    <h1>A media player that plays what you bring it.</h1>
-    <p>
-      Fluxa is free and open source. It ships no content of its own. You connect the addons, and
-      it plays them with mpv, tracks what you watch, and keeps your library in sync.
-    </p>
+    <h1>Your media. Your way.</h1>
+    <p>A free, open-source media hub built around the sources you choose.</p>
     <div class="hero-buttons">
-      <a class="btn btn-primary" href="#download"><Icon name="download" size={15} /> Download</a>
-      <a class="btn btn-ghost" href={url('/docs')}><Icon name="book-open" size={15} /> Read the docs</a>
-    </div>
-    <div class="hero-runs">
-      {platforms.map(p => <span><img src={url('/logos/' + p.logo)} alt="" width="16" height="16" /> {p.name}</span>)}
+      <button class="btn btn-primary" id="primary-download" type="button"><Icon name="download" size={15} /> Download</button>
+      <a class="hero-docs" href={url('/docs')}>Read the docs <Icon name="arrow-right" size={14} /></a>
     </div>
   </div>
 
@@ -163,107 +97,69 @@ const description = 'Free, open-source media player for Windows, macOS, Linux, A
   </div>
 </header>
 
-<section class="section wrap" id="features">
-  <h2>What it does</h2>
-  <p class="lead">Nothing is gated, nothing phones home, and there is no paid version.</p>
-
-  <div class="section-body showcase">
-    {shown.map(f => (
-      <div class="show">
-        <div class="show-copy">
-          <h3>{f.name}</h3>
-          <p>{f.body}</p>
-          <ul>{f.points.map(pt => <li>{pt}</li>)}</ul>
-        </div>
-        <img src={url('/shots/' + f.shot)} width={f.w} height={f.h} alt={f.alt} loading="lazy" />
-      </div>
-    ))}
-
-    <div class="show">
-      <div class="show-copy">
-        <h3>Skip the intro</h3>
-        <p>
-          Intro and recap segments are detected as an episode starts, so the prompt is already
-          there when the theme music kicks in. Press it once and playback jumps to the first scene.
-          Ignore it and it fades out on its own.
-        </p>
-        <ul>
-          <li>Detected before the segment begins</li>
-          <li>One press, or one key on the remote</li>
-          <li>Never blocks the picture</li>
-        </ul>
-      </div>
-      <div class="demo">
-        <video id="demo-video" muted loop playsinline preload="metadata"
-          src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"></video>
-        <button class="demo-skip" id="demo-skip" type="button" hidden>Skip Intro</button>
-        <div class="demo-bar"><span id="demo-fill"></span></div>
-        <p class="demo-credit">Demo clip: <em>Big Buck Bunny</em>, Blender Foundation, CC BY 3.0</p>
-      </div>
-    </div>
+<section class="product-flow" id="features">
+  <div class="wrap product-flow-intro">
+    <h2>One library. Every screen.</h2>
+    <p>Your library and progress follow you from desk to pocket to sofa.</p>
   </div>
-
-  <div class="features">
-    {features.map(f => (
-      <div class="feature">
-        <h3>{f.name}</h3>
-        <p>{f.body}</p>
-      </div>
-    ))}
+  <div class="wrap device-gallery" aria-label="Fluxa on phone and TV">
+    <figure class="phone-shot">
+      <img src={url('/shots/home-mobile.webp')} width="520" height="1114" alt="Fluxa on a phone" loading="lazy" />
+      <figcaption>Phone</figcaption>
+    </figure>
+    <figure class="tv-shot">
+      <img src={url('/shots/home-tv.webp')} width="1400" height="788" alt="Fluxa on a TV" loading="lazy" />
+      <figcaption>TV</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="connect" aria-label="Services Fluxa works with">
-  <p class="connect-label">Works with</p>
-  <div class="marquee">
-    <div class="marquee-track">
-      {[0, 1].map(() => connect.map(item => (
-        <img class="mark" src={url('/logos/' + item.file)} alt={item.name} height="28" />
-      )))}
-    </div>
+<section class="skip-section wrap" aria-label="Skip Intro demo">
+  <div class="skip-copy">
+    <h2>Skip the opening. Keep the story.</h2>
+    <p>Fluxa detects intros and recaps, then puts one quiet control exactly where you need it.</p>
+  </div>
+  <div class="demo">
+    <video id="demo-video" muted loop playsinline preload="metadata"
+      src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"></video>
+    <button class="demo-skip" id="demo-skip" type="button" hidden>Skip Intro</button>
+    <div class="demo-bar"><span id="demo-fill"></span></div>
+    <p class="demo-credit">Demo clip: <em>Big Buck Bunny</em>, Blender Foundation, CC BY 3.0</p>
   </div>
 </section>
 
-<section class="section wrap" id="download">
-  <h2>Download</h2>
-  <p class="lead">Every release is published on GitHub. No account needed.</p>
-  <div class="section-body grabs">
+<section class="download-section wrap" id="download">
+  <h2>Ready on your screen.</h2>
+  <p class="download-status" id="download-status" aria-live="polite">Finding the best build for this device…</p>
+  <button class="smart-download" id="smart-download" type="button">
+    <span>
+      <strong id="smart-download-title">Choose your platform</strong>
+      <small id="smart-download-meta">Latest release on GitHub</small>
+    </span>
+    <span class="smart-download-action">Download <Icon name="download" size={18} /></span>
+  </button>
+  <div class="linux-options" data-linux-options hidden>
+    <button type="button" data-linux-format="deb">Debian / Ubuntu <span>.deb</span></button>
+    <button type="button" data-linux-format="rpm">Fedora / openSUSE <span>.rpm</span></button>
+    <button type="button" data-linux-format="appimage">Any Linux <span>AppImage</span></button>
+  </div>
+  <div class="platform-list" aria-label="All platforms">
     {builds.map(b => (
-      <a class="grab" href={b.href} target="_blank" rel="noopener">
-        <span class="grab-head">
-          <img src={url('/logos/' + b.logo)} alt={b.wordmark ? b.name : ''} height="22" class={b.wordmark ? 'wordmark' : undefined} />
-          {!b.wordmark && b.name}
+      <button class="platform-link" type="button" data-platform={b.id} data-download={b.id}>
+        <span class="platform-name">
+          <img src={url('/logos/' + b.logo)} alt="" height="18" class={b.wordmark ? 'wordmark' : undefined} />
+          <span>{b.name}</span>
         </span>
-        <span class="grab-req">{b.req}</span>
-        <span class="grab-go">{b.file} <Icon name="arrow-right" size={13} /></span>
-      </a>
-    ))}
-  </div>
-
-</section>
-
-<section class="section wrap" id="source">
-  <h2>Open source</h2>
-  <p class="lead">Three repositories, all public. A shared Rust core and the two app repos built on it.</p>
-  <div class="section-body rows">
-    {repos.map(r => (
-      <a class="row" href={r.href} target="_blank" rel="noopener">
-        <span class="row-main">
-          <span class="row-name" style="display:block">{r.id}</span>
-          <span class="row-desc" style="display:block">{r.desc}</span>
-        </span>
-        <span class="row-action">{r.lang} <Icon name="arrow-right" size={14} /></span>
-      </a>
+        <span class="platform-ext">{b.ext}</span>
+      </button>
     ))}
   </div>
 </section>
 
-<section class="section wrap">
-  <h2>Contributors</h2>
-  <p class="lead">Everyone who has committed across the four repositories.</p>
-  <div class="section-body people" id="people-grid">
-    {[0, 1, 2, 3, 4, 5, 6, 7].map(() => <span class="skel skel-person" aria-hidden="true"></span>)}
-  </div>
+<section class="source-section wrap" id="source">
+  <h2>Open from core to screen.</h2>
+  <p>Every Fluxa app lives in one public monorepo.</p>
+  <a href={REPO} target="_blank" rel="noopener">Explore Fluxa on GitHub <Icon name="arrow-right" size={15} /></a>
 </section>
 
 <footer class="footer wrap">
@@ -272,17 +168,13 @@ const description = 'Free, open-source media player for Windows, macOS, Linux, A
     <div class="footer-links">
       <a href={url('/docs')}>Docs</a>
       <a href={url('/docs/getting-started')}>Getting started</a>
-      <a href={url('/docs/faq')}>FAQ</a>
-      <a href={url('/account')}>Account</a>
-      <a href={REPO_CORE} target="_blank" rel="noopener">Core</a>
-      <a href={REPO_DESKTOP} target="_blank" rel="noopener">Desktop</a>
-      <a href={REPO_MOBILE} target="_blank" rel="noopener">Mobile & TV</a>
-      <a href={REPO_DESKTOP + '/issues'} target="_blank" rel="noopener">Issues</a>
+      <a href={REPO} target="_blank" rel="noopener">GitHub</a>
+      <a href={REPO + '/releases'} target="_blank" rel="noopener">Releases</a>
+      <a href={REPO + '/blob/master/LICENSE'} target="_blank" rel="noopener">License</a>
     </div>
   </div>
   <p class="footer-note">
-    Fluxa is free and open-source software. It provides no catalogues, streams, or content, and is
-    not affiliated with any provider.
+    Free and open-source software. Fluxa provides no catalogues, streams, or content of its own.
   </p>
 </footer>
 
