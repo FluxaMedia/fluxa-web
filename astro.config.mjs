@@ -7,7 +7,12 @@ export default defineConfig({
   site: 'https://fluxamedia.github.io',
   base: '/fluxa-web',
   trailingSlash: 'ignore',
+  devToolbar: { enabled: false },
   integrations: [react()],
+  vite: {
+    define: { 'import.meta.env.VITE_FLUXA_TARGET': JSON.stringify('web') },
+    worker: { format: 'es' },
+  },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'tr'],

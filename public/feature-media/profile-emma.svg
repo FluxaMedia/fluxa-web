@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Abstract teal profile avatar">
+  <defs><linearGradient id="emma" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1d4d61"/><stop offset="1" stop-color="#4b9c9c"/></linearGradient></defs>
+  <circle cx="80" cy="80" r="78" fill="url(#emma)"/>
+  <circle cx="80" cy="80" r="43" fill="none" stroke="#cbffff" stroke-opacity=".5" stroke-width="3"/>
+  <path d="m80 29 11 38 40 13-40 13-11 38-11-38-40-13 40-13z" fill="#0a2433" fill-opacity=".7"/>
+  <circle cx="66" cy="80" r="4" fill="#e2ffff"/><circle cx="94" cy="80" r="4" fill="#e2ffff"/>
+  <path d="M66 101c9 5 19 5 28 0" fill="none" stroke="#e2ffff" stroke-linecap="round" stroke-width="4"/>
+</svg>

@@ -1,0 +1,52 @@
+# Fluxa Documentation Discord Bot
+
+This is a deterministic Discord support bot for Fluxa. It reads the Markdown files in `../src/content/docs`, extracts FAQ entries and headings at every level, and ranks them with normalized document search. It does not call an LLM or any external AI service.
+
+## Features
+
+- `/fluxa question` slash command.
+- `!fluxa question` prefix command (the prefix can be changed with `BOT_PREFIX`).
+- Bot mentions also work: `@Fluxa how do I add an addon?`.
+- Localized documentation is the source of truth: every locale folder is indexed automatically.
+- A translated file keeps the same slug as its English counterpart, and its translated title, FAQ questions, headings, and body become searchable in that language.
+- Slash commands use the Discord user's locale when that locale exists; otherwise the search falls back to the default locale (`en` by default). Prefix and mention searches choose the strongest document-language match.
+- Answers link back to the exact documentation page.
+- `/fluxa-reload` and `/fluxa-stats` for maintainers.
+- Documentation is reloaded on startup and can be reloaded without restarting the bot.
+
+## Local setup
+
+1. Create a Discord application and bot in the [Discord Developer Portal](https://discord.com/developers/applications).
+2. Slash commands do not need a privileged intent. To enable prefix commands and mentions, enable **Message Content Intent** under the bot's privileged gateway intents and set `ENABLE_MESSAGE_CONTENT=true` in `.env`.
+3. Copy `.env.example` to `.env` and set `DISCORD_TOKEN` and `DISCORD_CLIENT_ID`.
+4. Run:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+For fast slash-command updates during development, set `DISCORD_GUILD_ID`. Without it, commands are registered globally and Discord can take time to propagate them.
+
+If `ENABLE_MESSAGE_CONTENT` is left as `false`, the bot intentionally requests only the basic `Guilds` intent. This avoids Discord's `Used disallowed intents` error and keeps `/fluxa` available even when the privileged intent has not been enabled.
+
+## Production
+
+```bash
+npm ci
+npm run build
+npm start
+```
+
+Run the process from this directory so the default documentation path resolves to `../src/content/docs`. If the bot is deployed separately, set `DOCS_PATH` to an absolute path and redeploy/restart it whenever documentation is updated, or use `/fluxa-reload` after syncing the Markdown files.
+
+To add a translation, create the same Markdown slug under a locale folder, for example `src/content/docs/tr/concepts.md` for `src/content/docs/en/concepts.md`. Translate the frontmatter title, FAQ questions, headings, and content. No bot code or keyword table needs to be changed. Set `DOCS_DEFAULT_LOCALE` only if the source/fallback language is not English.
+
+The bot only needs these Discord permissions:
+
+- View Channels
+- Send Messages
+- Embed Links
+- Read Message History
+
+The `Message Content Intent` is a gateway setting, not a channel permission.

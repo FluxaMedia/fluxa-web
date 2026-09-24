@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Topbar from './Topbar.astro';
 import Sidebar from './Sidebar.astro';
+import MotionDemo from './MotionDemo.astro';
 import { url, localePath } from '../lib/nav';
 import { t, LOCALES, localeList, DEFAULT_LOCALE } from '../i18n/ui';
 
@@ -9,7 +10,7 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const entry = (await getEntry('home', locale)) ?? (await getEntry('home', DEFAULT_LOCALE))!;
 const translated = entry.id === locale;
 const { Content } = await render(entry);
-const { title, description, tagline, buttons, shotTitle } = entry.data;
+const { title, description, tagline, buttons } = entry.data;
 ---
 <!DOCTYPE html>
 <html lang={locale} dir={LOCALES[locale].dir} data-base={url('')} data-locale={locale} data-fallback={String(!translated)} data-skip={t(locale, 'a11y.skip')} data-top={t(locale, 'a11y.backToTop')}>
@@ -53,25 +54,7 @@ const { title, description, tagline, buttons, shotTitle } = entry.data;
       ))}
     </div>
   </div>
-  <div class="ui-shot" aria-hidden="true">
-    <div class="ui-shot-bar">
-      <span class="ui-shot-dot"></span>
-      <span class="ui-shot-dot"></span>
-      <span class="ui-shot-dot"></span>
-      <span class="ui-shot-title">{shotTitle}</span>
-    </div>
-    <div class="ui-shot-body">
-      <div class="ui-shot-hero"></div>
-      <div class="ui-shot-row-title"></div>
-      <div class="ui-shot-posters">
-        <span class="ui-shot-poster"></span>
-        <span class="ui-shot-poster"></span>
-        <span class="ui-shot-poster"></span>
-        <span class="ui-shot-poster"></span>
-        <span class="ui-shot-poster"></span>
-      </div>
-    </div>
-  </div>
+  <MotionDemo variant="hero" label="Animated preview of Fluxa moving from a media library into playback" />
 </div>
 
 {!translated && (

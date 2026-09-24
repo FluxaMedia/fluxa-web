@@ -1,0 +1,111 @@
+---
+import FluxaSourcePreview from './FluxaSourcePreview';
+import { url } from '../lib/nav';
+
+interface Props {
+  variant?: 'hero' | 'profiles' | 'tracking' | 'skip';
+  label?: string;
+}
+
+const { variant = 'hero', label = 'Fluxa desktop interface preview' } = Astro.props;
+---
+
+<div class:list={['motion-demo', `motion-demo-${variant}`]} role={variant === 'skip' ? 'group' : 'img'} aria-label={label}>
+  <img class="motion-demo-fallback" src={url('/shots/device-suite.webp')} alt="" width="1672" height="941" />
+  <FluxaSourcePreview variant={variant} client:only="react" />
+</div>
+
+<style is:global>
+  .motion-demo {
+    --fluxa-background: #060606;
+    --fluxa-background-elevated: #0a0a0b;
+    --fluxa-surface: #141416;
+    --fluxa-surface-raised: #1c1c1f;
+    --fluxa-navigation: #0d0d0d;
+    --fluxa-text-primary: #fff;
+    --fluxa-text-secondary: rgba(255, 255, 255, 0.72);
+    --fluxa-text-muted: rgba(255, 255, 255, 0.55);
+    --fluxa-text-faint: rgba(255, 255, 255, 0.264);
+    --fluxa-border: rgba(255, 255, 255, 0.08);
+    --fluxa-border-strong: rgba(255, 255, 255, 0.16);
+    --fluxa-focus: #fff;
+    position: relative;
+    aspect-ratio: 16 / 8.7;
+    min-height: 180px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 0.75rem;
+    background: var(--fluxa-background);
+    color: var(--fluxa-text-secondary);
+    font-family: 'Archivo', system-ui, sans-serif;
+    isolation: isolate;
+    transform: translateZ(0);
+  }
+
+  .motion-demo-fallback { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+  astro-island, .fluxa-source-shell, .fluxa-profile-picker-source, .fluxa-real-player-preview { position: absolute; inset: 0; z-index: 1; }
+
+  .fluxa-source-shell { position: absolute; inset: 0; overflow: hidden; background: var(--fluxa-background); }
+  .fluxa-source-topbar { position: relative; z-index: 2; display: flex; align-items: center; height: 13%; min-height: 2rem; padding: 0 clamp(0.75rem, 2.2vw, 1.75rem); border-bottom: 1px solid var(--fluxa-border); background: var(--fluxa-background-elevated); }
+  .fluxa-source-brand { display: flex; align-items: center; gap: 0.4rem; color: var(--fluxa-text-primary); font-size: clamp(0.65rem, 1.2vw, 0.9rem); font-weight: 700; letter-spacing: -0.04em; }
+  .fluxa-source-brand span { width: 0.7rem; height: 0.7rem; transform: rotate(45deg); border-radius: 0.18rem; background: #d7ed64; }
+  .fluxa-source-top-actions { display: flex; align-items: center; gap: clamp(0.5rem, 1.6vw, 1.25rem); margin-left: auto; font-size: clamp(0.45rem, 0.8vw, 0.65rem); }
+  .fluxa-source-search, .fluxa-source-profile { display: inline-flex; align-items: center; gap: 0.25rem; }
+  .fluxa-source-profile { color: var(--fluxa-text-primary); }
+  .fluxa-source-profile > div { width: clamp(1rem, 2vw, 1.5rem) !important; height: clamp(1rem, 2vw, 1.5rem) !important; }
+  .fluxa-source-library { color: var(--fluxa-text-muted); }
+  .fluxa-source-body { display: grid; grid-template-columns: clamp(3.5rem, 7vw, 6rem) minmax(0, 1fr); height: 87%; }
+  .fluxa-source-nav { position: relative; border-right: 1px solid var(--fluxa-border); background: var(--fluxa-navigation); }
+  .fluxa-source-nav > div { position: absolute !important; top: 0 !important; left: 0 !important; transform: none !important; width: 100% !important; height: 100%; }
+  .fluxa-source-nav > div > div { width: 100% !important; max-height: none !important; height: 100%; padding: 0.5rem 0.25rem 0.75rem !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
+  .fluxa-source-nav button { width: 100% !important; min-width: 0 !important; padding: clamp(0.35rem, 1vw, 0.7rem) 0.15rem !important; }
+  .fluxa-source-nav > div > button { display: none !important; }
+  .fluxa-source-content { min-width: 0; overflow: hidden; padding: clamp(0.7rem, 2.4vw, 1.8rem); }
+  .fluxa-real-home-screen { height: 100%; min-height: 0; overflow: hidden; --hero-height: 15rem; background: var(--fluxa-background); }
+  .fluxa-real-home-screen .hero-panel { left: 1rem !important; bottom: 2.5rem !important; max-width: 24rem !important; transform: scale(.46); transform-origin: left bottom; }
+  .fluxa-real-home-shelves { position: relative; z-index: 2; margin-top: -2rem; padding: 0 1rem 1rem; }
+  .fluxa-real-home-shelves .shelf-row { margin: 0; }
+  .fluxa-tracking-screen { margin-top: clamp(0.75rem, 1.8vw, 1.35rem); }
+  .fluxa-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: clamp(0.4rem, 1vw, 0.75rem); }
+  .fluxa-section-head h3 { margin: 0; color: var(--fluxa-text-primary); font-size: clamp(0.7rem, 1.2vw, 0.95rem); }
+  .fluxa-section-head span { color: var(--fluxa-text-muted); font-size: clamp(0.42rem, 0.7vw, 0.58rem); }
+  /* ProfileSelectionScreen.tsx uses a centered picker with free-standing avatars. */
+  .fluxa-profile-picker-source { position: absolute; inset: 0; overflow: hidden; color: #fff; background: #0c0c0c; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .fluxa-profile-picker-main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%; box-sizing: border-box; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem); }
+  .fluxa-profile-wordmark { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 clamp(0.7rem, 1.8vw, 1.5rem); color: #fff; font-size: clamp(1rem, 2.7vw, 2rem); font-weight: 700; letter-spacing: -0.02em; }
+  .fluxa-profile-wordmark img { width: clamp(1.3rem, 3.4vw, 2.5rem); height: clamp(1.3rem, 3.4vw, 2.5rem); object-fit: contain; }
+  .fluxa-profile-title-wrap { position: relative; display: inline-block; margin-bottom: clamp(1.4rem, 4vw, 3.25rem); }
+  .fluxa-profile-title-wrap h1 { margin: 0; color: #fff; font-size: clamp(1.45rem, 4.1vw, 2.375rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-align: center; }
+  .fluxa-profile-title-wrap button { position: absolute; top: 50%; left: calc(100% + clamp(0.4rem, 1.5vw, 1rem)); display: flex; align-items: center; justify-content: center; width: clamp(1.7rem, 3.8vw, 2.75rem); height: clamp(1.7rem, 3.8vw, 2.75rem); padding: 0; transform: translateY(-50%); border: 0; color: rgba(255,255,255,.72); background: transparent; }
+  .fluxa-profile-source-grid { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); max-width: 100%; }
+  .fluxa-profile-source-card { display: flex; flex-direction: column; align-items: center; flex: 0 1 auto; min-width: 0; gap: 0; }
+  .fluxa-profile-source-select { display: flex; flex-direction: column; align-items: center; min-width: clamp(4rem, 14vw, 8.125rem); padding: 0; border: 0; color: #fff; background: transparent; text-align: center; }
+  .fluxa-profile-avatar-wrap { position: relative; display: block; width: clamp(4.25rem, 13vw, 8.125rem); height: clamp(4.25rem, 13vw, 8.125rem); flex-shrink: 0; }
+  .fluxa-profile-avatar-circle { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; }
+  .fluxa-profile-avatar-circle > div { width: 100% !important; height: 100% !important; }
+  .fluxa-profile-lock { position: absolute; right: 0.08rem; bottom: 0.08rem; display: flex; align-items: center; justify-content: center; width: clamp(1.2rem, 3.2vw, 2.25rem); height: clamp(1.2rem, 3.2vw, 2.25rem); border: 1px solid rgba(255,255,255,.15); border-radius: 50%; color: rgba(255,255,255,.85); background: rgba(12,12,12,.9); }
+  .fluxa-profile-source-name { max-width: clamp(4.75rem, 15vw, 8.75rem); margin-top: clamp(0.4rem, 1.5vw, 0.875rem); overflow: hidden; color: rgba(255,255,255,.85); font-size: clamp(0.62rem, 1.7vw, 1rem); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .fluxa-profile-primary { margin-top: 0.25rem; padding: 0.1rem 0.35rem; border-radius: 0.2rem; color: rgba(255,255,255,.55); background: rgba(255,255,255,.1); font-size: clamp(0.38rem, .9vw, .625rem); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .fluxa-profile-source-actions { display: flex; gap: .15rem; margin-top: .25rem; }
+  .fluxa-profile-source-actions button { display: flex; align-items: center; justify-content: center; padding: .15rem .3rem; border: 0; color: rgba(255,255,255,.45); background: transparent; }
+  .fluxa-profile-add-circle { display: flex; align-items: center; justify-content: center; width: clamp(4.25rem, 13vw, 8.125rem); height: clamp(4.25rem, 13vw, 8.125rem); border: 1px solid rgba(255,255,255,.1); border-radius: 50%; color: rgba(255,255,255,.55); background: rgba(255,255,255,.04); }
+  .fluxa-profile-add-label { margin-top: clamp(0.4rem, 1.5vw, 0.875rem); color: rgba(255,255,255,.35); font-size: clamp(.55rem, 1.5vw, .875rem); font-weight: 500; }
+  .motion-demo-profiles .fluxa-profile-picker-main { transform: translateY(-8%) scale(.68); }
+  .fluxa-profile-screen { padding: clamp(0.4rem, 1.5vw, 1.1rem); }
+  .fluxa-profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.4rem, 1.2vw, 0.9rem); margin-top: clamp(1rem, 2.7vw, 2rem); }
+  .fluxa-profile-card { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: clamp(0.65rem, 1.7vw, 1.3rem) 0.3rem; border: 1px solid var(--fluxa-border-strong); border-radius: 0.45rem; color: var(--fluxa-text-primary); background: var(--fluxa-surface); }
+  .fluxa-profile-card.is-active { border-color: #d7ed64; background: #202219; }
+  .fluxa-profile-card strong { margin-top: 0.45rem; font-size: clamp(0.55rem, 0.95vw, 0.75rem); }
+  .fluxa-profile-card small { margin-top: 0.15rem; color: var(--fluxa-text-muted); font-size: clamp(0.4rem, 0.65vw, 0.55rem); }
+  .fluxa-profile-check { position: absolute; top: 0.45rem; right: 0.5rem; color: #d7ed64; font-size: clamp(0.55rem, 0.9vw, 0.7rem); }
+  .fluxa-continue-list { display: flex; gap: 0.75rem; overflow: hidden; }
+  .fluxa-continue-list > div { min-width: 0; }
+  .fluxa-continue-list > div > div { min-width: 0; }
+  .fluxa-real-player-preview { position: absolute; inset: 0; overflow: hidden; transform: translateZ(0); }
+  .fluxa-real-player-preview > div { position: absolute !important; inset: 0 !important; z-index: 1 !important; width: 100% !important; height: 100% !important; }
+  .fluxa-real-player-preview video { object-fit: cover !important; }
+  .fluxa-preview-cursor { position: absolute; z-index: 10000; color: #fff; filter: drop-shadow(0 0.125rem 0.2rem rgba(0,0,0,.8)); pointer-events: none; animation: fluxa-preview-cursor 8s ease-in-out infinite; }
+  @keyframes fluxa-preview-cursor { 0%, 8% { left: 28%; top: 76%; opacity: 0; transform: scale(1); } 16% { left: 28%; top: 76%; opacity: 1; transform: scale(1); } 40%, 55% { left: 84%; top: 68%; opacity: 1; transform: scale(1); } 60% { left: 84%; top: 68%; opacity: 1; transform: scale(.78); } 67%, 100% { left: 84%; top: 68%; opacity: 0; transform: scale(1); } }
+  @media (max-width: 599px) { .motion-demo { aspect-ratio: 16 / 10; } .fluxa-source-library { display: none; } .fluxa-source-content { padding: 0.65rem; } .fluxa-card-row .movie-card { transform: scale(.88); transform-origin: top left; margin-right: -0.6rem; margin-bottom: -1.8rem; } }
+  @media (prefers-reduced-motion: reduce) { .motion-demo *, .motion-demo *::before, .motion-demo *::after { animation: none !important; transition: none !important; } .fluxa-preview-cursor { display: none; } }
+</style>

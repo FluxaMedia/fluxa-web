@@ -78,7 +78,10 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
 
     setErrors(next);
     setBanner(null);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) {
+      e.currentTarget.querySelector<HTMLInputElement>('[name="' + Object.keys(next)[0] + '"]')?.focus();
+      return;
+    }
 
     setBusy(true);
     try {
@@ -98,38 +101,41 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
   }
 
   return (
-    <div className="auth-wrap">
+    <main className="auth-wrap">
       <div className="auth-card">
         <div className="auth-logo"><img src={asset('logo.png')} alt="Fluxa" /></div>
-        <div className="auth-title">
+        <h1 className="auth-title">
           {tab === 'login' ? 'Sign in to ' : 'Create a '}{COPY[provider].title}{tab === 'signup' && ' account'}
-        </div>
+        </h1>
         <div className="auth-sub">Manage your profiles, addons, and settings from the browser.</div>
 
         <div className="tabs">
-          <button className={tab === 'login' ? 'active' : ''} onClick={() => reset(() => setTab('login'))}>Log in</button>
-          <button className={tab === 'signup' ? 'active' : ''} onClick={() => reset(() => setTab('signup'))}>Sign up</button>
+          <button aria-pressed={tab === 'login'} disabled={busy} className={tab === 'login' ? 'active' : ''} onClick={() => reset(() => setTab('login'))}>Log in</button>
+          <button aria-pressed={tab === 'signup'} disabled={busy} className={tab === 'signup' ? 'active' : ''} onClick={() => reset(() => setTab('signup'))}>Sign up</button>
         </div>
 
-        {banner && <div className={banner.notice ? 'auth-notice' : 'auth-error'}>{banner.text}</div>}
+        {banner && <div role={banner.notice ? 'status' : 'alert'} className={banner.notice ? 'auth-notice' : 'auth-error'}>{banner.text}</div>}
 
-        <form onSubmit={submit} noValidate>
+        <form onSubmit={submit} noValidate aria-busy={busy}>
           {provider === 'fluxa' && (
             <div className="field">
-              <label>Fluxa Sync address</label>
-              <input type="text" name="instance" placeholder="sync.example.com" autoComplete="url" spellCheck={false} />
-              <div className="field-err">{errors.instance}</div>
+              <label htmlFor="auth-instance">Fluxa Sync address</label>
+              <input id="auth-instance" type="text" name="instance" placeholder="sync.example.com" autoComplete="url" spellCheck={false} aria-invalid={!!errors.instance} aria-describedby="instance-error" />
+              <div id="instance-error" className="field-err">{errors.instance}</div>
             </div>
           )}
           <div className="field">
-            <label>Email</label>
-            <input type="email" name="email" placeholder="you@example.com" autoComplete="email" autoFocus />
-            <div className="field-err">{errors.email}</div>
+            <label htmlFor="auth-email">Email</label>
+            <input id="auth-email" type="email" name="email" placeholder="you@example.com" autoComplete="email" aria-invalid={!!errors.email} aria-describedby="email-error" />
+            <div id="email-error" className="field-err">{errors.email}</div>
           </div>
           <div className="field">
-            <label>Password</label>
+            <label htmlFor="auth-password">Password</label>
             <div className="pw-wrap">
               <input
+                id="auth-password"
+                aria-invalid={!!errors.password}
+                aria-describedby="password-error"
                 type={showPassword ? 'text' : 'password'}
                 name="password"
                 placeholder={tab === 'login' ? 'Your password' : 'At least 8 characters'}
@@ -139,13 +145,13 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
-            <div className="field-err">{errors.password}</div>
+            <div id="password-error" className="field-err">{errors.password}</div>
           </div>
           {tab === 'signup' && (
             <div className="field">
-              <label>Confirm password</label>
-              <input type="password" name="confirm" placeholder="Re-enter password" autoComplete="new-password" />
-              <div className="field-err">{errors.confirm}</div>
+              <label htmlFor="auth-confirm">Confirm password</label>
+              <input id="auth-confirm" type="password" name="confirm" placeholder="Re-enter password" autoComplete="new-password" aria-invalid={!!errors.confirm} aria-describedby="confirm-error" />
+              <div id="confirm-error" className="field-err">{errors.confirm}</div>
             </div>
           )}
           <button type="submit" className="btn btn-primary auth-submit" disabled={busy}>
@@ -155,20 +161,7 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
 
         <div className="auth-hint">{COPY[provider].hint}</div>
 
-        <div className="auth-alt">
-          <span className="auth-alt-label">Or use another account</span>
-          <div className="auth-alt-row">
-            {(['fluxa', 'nuvio', 'stremio'] as Provider[])
-              .filter(p => p !== provider)
-              .map(p => (
-                <button key={p} className="auth-alt-btn" onClick={() => reset(() => setProvider(p))}>
-                  {p !== 'fluxa' && <img src={asset(p + '-logo.png')} alt="" onError={e => (e.currentTarget.style.display = 'none')} />}
-                  {COPY[p].title}
-                </button>
-              ))}
-          </div>
-        </div>
       </div>
-    </div>
+    </main>
   );
 }
