@@ -107,8 +107,6 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 .feature-panel-reverse .feature-visual { order: 1; }
 .feature-copy h3 { max-width: 460px; }
 .feature-copy > p { max-width: 420px; color: var(--muted); }
-.feature-screenshot { display: block; width: 100%; height: auto; aspect-ratio: 1168 / 480; object-fit: cover; border: 1px solid var(--border); border-radius: 12px; }
-.fluxa-source-screenshot { width: 100%; height: auto; aspect-ratio: 1168 / 480; object-fit: cover; border: 1px solid var(--border); border-radius: 12px; }
 .hero-disclaimer { max-width: none !important; }
 .downloads { padding: 48px 0 40px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .downloads-heading { align-items: flex-end; }
@@ -212,7 +210,6 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
   .download-tab { padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .motion-demo video { animation: none !important; }
 }
 .linux-page { padding-block: 64px 96px; }
 .linux-hero { max-width: 1040px; }
@@ -277,7 +274,7 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 .fv-add { display: flex; align-items: center; gap: 10px; margin: auto 0 0; color: var(--muted); font-size: 14px; }
 .fv-bar { display: block; flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); }
 .fv-bar span { display: block; height: 100%; border-radius: inherit; background: var(--text); }
-.fv-devices { display: grid; grid-template-columns: 50fr 32fr 13fr; align-items: end; align-content: center; gap: 3%; height: 100%; min-height: inherit; padding: 40px 28px 36px; }
+.fv-devices { display: grid; grid-template-columns: 46fr 30fr 22fr; align-items: end; align-content: center; gap: 3%; height: 100%; min-height: inherit; padding: 40px 28px 36px; }
 .fv-device { min-width: 0; }
 .fv-screen { display: flex; flex-direction: column; gap: 6px; overflow: hidden; padding: 12px; border: 5px solid #2a2a2e; border-radius: 10px; background: var(--bg); color: var(--muted); font-size: 10px; line-height: 1.3; }
 .fv-screen p { margin: 0; }
@@ -288,7 +285,10 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 .fv-device-laptop .fv-screen { padding: 9px; border-bottom-width: 8px; border-radius: 8px 8px 0 0; font-size: 8px; }
 .fv-device-laptop .fv-screen strong { font-size: 10px; }
 .fv-device-laptop::after { content: ""; display: block; width: 114%; height: 6px; margin-left: -7%; border-radius: 0 0 6px 6px; background: #3a3a3f; }
-.fv-device-phone .fv-screen { aspect-ratio: 9 / 18; justify-content: center; gap: 4px; padding: 16px 5px; border-width: 3px; border-radius: 12px; font-size: 6px; }
+.fv-device-phone .fv-screen { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; aspect-ratio: 2 / 1; column-gap: 6px; row-gap: 4px; padding: 6px 12px; border-width: 3px; border-radius: 12px; font-size: 6px; }
+.fv-device-phone .fv-screen img { grid-column: 1; grid-row: 1 / 5; align-self: center; }
+.fv-device-phone .fv-screen strong { grid-column: 2; grid-row: 2; }
+.fv-device-phone .fv-screen .fv-bar { grid-column: 2; grid-row: 3; }
 .fv-device-phone .fv-screen strong { font-size: 7px; }
 .fv-device-phone .fv-time, .fv-device-phone .fv-screen p { display: none; }
 .fv-player { aspect-ratio: 16 / 10; min-height: 0; }
@@ -308,6 +308,13 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 @media (max-width: 599px) {
   .fv { min-height: 0; font-size: 14px; }
   .fv-sheet { padding: 22px 20px; }
+  .fv-devices { grid-template-columns: 38fr 30fr 30fr; gap: 4%; padding: 28px 14px; }
+  .fv-screen { gap: 4px; padding: 6px; border-width: 3px; border-radius: 6px; font-size: 7px; }
+  .fv-screen strong, .fv-device-laptop .fv-screen strong { font-size: 8px; }
+  .fv-screen p, .fv-device-laptop .fv-time { display: none; }
+  .fv-device-laptop .fv-screen { padding: 5px; border-bottom-width: 5px; }
+  .fv-device-phone .fv-screen { column-gap: 4px; padding: 4px 7px; border-width: 2px; border-radius: 8px; }
+  .fv-device-phone .fv-screen strong { font-size: 6px; }
   .fv-title { font-size: 18px; margin-bottom: 14px; }
   .fv-skip { right: 16px; bottom: 56px; padding: 8px 14px; font-size: 13px; }
   .fv-player.is-aiming .fv-cursor { right: 44px; bottom: 56px; }
