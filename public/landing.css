@@ -62,6 +62,14 @@ svg { flex-shrink: 0; }
 .hero-media figcaption { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; font-size: 13px; }
 h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
 .feature-showcase { padding-block: 112px 80px; border-bottom: 1px solid var(--border); }
+.platform-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin-top: 64px; padding-block: 28px; border-block: 1px solid var(--border); list-style: none; }
+.platform-strip li { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 14px; font-weight: 500; }
+.feature-band { margin-top: 96px; background: #141414; border-block: 1px solid var(--border); }
+.feature-band .feature-showcase { padding-bottom: 96px; border-bottom: 0; }
+.feature-band .fv { background: var(--bg); }
+.section-intro { max-width: 680px; margin: 0 auto; text-align: center; }
+.section-intro h2 { color: var(--text); font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; font-weight: 650; letter-spacing: -.05em; }
+.section-intro p { margin-top: 18px; font-size: 18px; line-height: 1.6; text-wrap: balance; }
 .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
 .section-heading p { max-width: 360px; font-size: 18px; line-height: 1.6; }
 .feature-selector { display: flex; gap: 32px; border-bottom: 1px solid var(--border); margin-top: 44px; }
@@ -310,6 +318,10 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 .fv-who li { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
 .fv-avatar { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; }
 @media (max-width: 599px) {
+  .platform-strip { gap: 10px 22px; margin-top: 40px; padding-block: 20px; }
+  .platform-strip li { font-size: 13px; }
+  .feature-band { margin-top: 56px; }
+  .section-intro p { font-size: 16px; }
   .fv { min-height: 0; font-size: 14px; }
   .fv-sheet { padding: 22px 20px; }
   .fv-screen { border-width: 3px; border-radius: 6px; }

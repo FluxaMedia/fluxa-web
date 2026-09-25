@@ -6,9 +6,19 @@ const REPO = 'https://github.com/FluxaMedia/fluxa';
 const DISCORD = 'https://discord.gg/wan9FeDEfe';
 const features = [
   { id: 'sources', label: 'Sources', title: 'Your library, from your sources.', description: 'Connect compatible sources and add-ons to bring your own media into Fluxa.', link: 'Explore sources', slug: 'addons-catalogs', media: 'sources' },
-  { id: 'sync', label: 'Every screen', title: 'Pick up where you left off.', description: 'Keep the same progress on Windows, macOS, Linux, Android™, iOS, Android TV, tvOS, and webOS.', link: 'Explore sync', slug: 'sync-accounts', media: 'sync' },
+  { id: 'sync', label: 'Every screen', title: 'Pick up where you left off.', description: 'Start on the TV, finish on your phone. Your progress follows you to every device.', link: 'Explore sync', slug: 'sync-accounts', media: 'sync' },
   { id: 'playback', label: 'Playback', title: 'Playback, your way.', description: 'Skip intros and recaps, choose subtitles and audio, or keep watching in the mini player.', link: 'Explore playback', slug: 'playback', media: 'playback' },
   { id: 'profiles', label: 'Profiles', title: 'A library for everyone.', description: 'Keep each person’s profile and watch progress separate.', link: 'Explore profiles', slug: 'accounts-comparison', media: 'profiles' },
+];
+const platforms = [
+  { name: 'Windows', icon: 'windows' },
+  { name: 'macOS', icon: 'apple' },
+  { name: 'Linux', icon: 'linux' },
+  { name: 'Android', icon: 'android' },
+  { name: 'iOS', icon: 'apple' },
+  { name: 'Android TV', icon: 'tv' },
+  { name: 'tvOS', icon: 'tv' },
+  { name: 'webOS', icon: 'tv' },
 ];
 const title = 'Fluxa — your personal media hub';
 const description = 'Fluxa is a free, open-source media hub for organising and playing content from sources you choose.';
@@ -72,13 +82,17 @@ const description = 'Fluxa is a free, open-source media hub for organising and p
             <img class="device-suite" src={url('/shots/device-suite-responsive.webp')} width="1672" height="941" alt="Fluxa on TV, desktop, and phone, showing a featured film on mobile and larger poster shelves on bigger screens" fetchpriority="high" />
           </picture>
         </div>
-        <figcaption><span>Blender Open Films · illustrative preview</span><span>TV · Desktop · Mobile</span></figcaption>
+        <figcaption><span>Blender Open Films · illustrative preview</span></figcaption>
       </figure>
     </header>
+    <ul class="platform-strip wrap" aria-label="Supported platforms">
+      {platforms.map(p => <li><Icon name={p.icon} size={17} />{p.name}</li>)}
+    </ul>
+    <div class="feature-band">
     <section class="feature-showcase wrap" id="features" aria-labelledby="features-title">
-      <div class="section-heading">
+      <div class="section-intro">
         <h2 id="features-title">Built around your library.</h2>
-        <p>Bring your own sources, switch screens, and keep each profile personal.</p>
+        <p>Fluxa doesn't come with a catalogue. You bring the sources, and it turns them into a library you can pick up on any screen.</p>
       </div>
       <div class="feature-list">
       {features.map((feature, i) => (
@@ -94,6 +108,7 @@ const description = 'Fluxa is a free, open-source media hub for organising and p
       ))}
       </div>
     </section>
+    </div>
     <section class="downloads wrap" id="get-fluxa" aria-labelledby="downloads-title">
       <div class="section-heading downloads-heading">
         <h2 id="downloads-title">Get Fluxa</h2>
