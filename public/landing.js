@@ -56,7 +56,7 @@ function assetsFor(platform, assets) {
 }
 
 const platformNames = {
-  windows: 'Windows', macos: 'macOS', appimage: 'Linux', android: 'Android',
+  windows: 'Windows', macos: 'macOS', deb: 'Debian / Ubuntu', rpm: 'Fedora / openSUSE', appimage: 'other Linux', android: 'Android',
   'android-tv': 'Android TV', ios: 'iOS', tvos: 'tvOS', webos: 'webOS',
 };
 function setAssetLink(link, matches, fallback) {
@@ -142,11 +142,6 @@ async function initDownloads() {
     setAssetLink(link, assetsFor(link.dataset.format, release.assets), releaseUrl);
     link.classList.toggle('is-recommended', link.dataset.os === platform);
   }
-  for (const link of document.querySelectorAll('.platform-format[data-format]')) {
-    const matches = assetsFor(link.dataset.format, release.assets);
-    link.href = matches.length === 1 ? matches[0].browser_download_url : releaseUrl;
-  }
-  document.querySelector('.platform-linux')?.classList.toggle('is-recommended', platform === 'linux');
 
   const selectedAssets = platform ? assetsFor(heroFormat, release.assets) : [];
   const primaryAsset = selectedAssets.length === 1 ? selectedAssets[0] : null;
