@@ -4,6 +4,11 @@ import Icon from '../components/Icon.astro';
 
 const REPO = 'https://github.com/FluxaMedia/fluxa';
 const installScriptUrl = 'https://fluxamedia.github.io/fluxa-web/install.sh';
+const packages = [
+  { format: 'deb', logo: 'debian.svg', name: 'Debian / Ubuntu', detail: 'Opens in your software center. Also for Linux Mint and Pop!_OS.', file: '.deb' },
+  { format: 'rpm', logo: 'fedora.svg', name: 'Fedora / openSUSE', detail: 'For Fedora, RHEL, openSUSE, and other RPM-based systems.', file: '.rpm' },
+  { format: 'appimage', logo: 'appimage.svg', name: 'AppImage', detail: 'Runs on any distribution, including Arch. Nothing to install.', file: 'AppImage' },
+];
 const installOptions = [
   {
     id: 'debian',
@@ -89,35 +94,37 @@ sudo zypper install fluxa-desktop`,
     <section class="linux-page">
       <div class="linux-hero wrap">
         <div class="linux-eyebrow">Fluxa · Linux</div>
-        <h1>Installing Fluxa on Linux.</h1>
-        <p>Install the open-source media hub with one command, or use the native package repository for your distribution.</p>
-        <div class="linux-install">
-          <div class="linux-methods">
-            <div class="linux-label">Install with one command</div>
+        <h1>Fluxa for Linux.</h1>
+        <p>Download the package for your distribution and open it. Fluxa keeps itself up to date after that.</p>
+        <ul class="linux-packages">
+          {packages.map(p => (
+            <li>
+              <img src={url('/logos/' + p.logo)} width="32" height="32" alt="" />
+              <div><strong>{p.name}</strong><span>{p.detail}</span></div>
+              <a class="btn btn-secondary" href={REPO + '/releases/latest'} data-linux-download={p.format}><Icon name="download" size={16} />{p.file}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="linux-note">64-bit x86 systems. Every download is on the <a href={REPO + '/releases/latest'}>releases page</a>.</p>
+      </div>
+      <div class="linux-terminal wrap">
+        <h2>Prefer the terminal?</h2>
+        <p>The installer detects your distribution and installs the right package. <a href={url('/install.sh')}>Read the script</a> first if you like.</p>
+        <div class="linux-command-wrap">
+          <pre class="linux-command linux-main-command"><code>{'curl -fsSL ' + installScriptUrl + ' | sh'}</code></pre>
+          <button class="linux-copy" type="button" data-copy-command aria-label="Copy command" title="Copy command"><Icon name="copy" size={15} /><span class="sr-only">Copy command</span></button>
+        </div>
+        <div class="linux-label linux-distribution-label">Or add the package repository</div>
+        <div class="linux-method-tabs" role="tablist" aria-label="Choose your Linux distribution">
+          {installOptions.map((option, index) => <button id={'linux-tab-' + option.id} class="linux-method-tab" type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={'linux-panel-' + option.id} tabindex={index === 0 ? 0 : -1} data-linux-tab={option.id}>{option.label}</button>)}
+        </div>
+        <div class="linux-method-panels">
+          {installOptions.map((option, index) => <div id={'linux-panel-' + option.id} class="linux-method-panel" role="tabpanel" aria-labelledby={'linux-tab-' + option.id} data-linux-panel={option.id} hidden={index !== 0}>
             <div class="linux-command-wrap">
-              <pre class="linux-command linux-main-command"><code>{'curl -fsSL ' + installScriptUrl + ' | sh'}</code></pre>
+              <pre class="linux-command"><code data-linux-command>{option.command}</code></pre>
               <button class="linux-copy" type="button" data-copy-command aria-label="Copy command" title="Copy command"><Icon name="copy" size={15} /><span class="sr-only">Copy command</span></button>
             </div>
-            <p class="linux-note">The installer detects your distribution and picks the right package. <a href={url('/install.sh')}>View the script</a>.</p>
-            <div class="linux-label linux-distribution-label">Or install for your distribution</div>
-            <p class="linux-method-description">These commands use your distribution’s native package repository.</p>
-            <div class="linux-method-tabs" role="tablist" aria-label="Choose your Linux distribution">
-              {installOptions.map((option, index) => <button id={'linux-tab-' + option.id} class="linux-method-tab" type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={'linux-panel-' + option.id} tabindex={index === 0 ? 0 : -1} data-linux-tab={option.id}>{option.label}</button>)}
-            </div>
-            <div class="linux-method-panels">
-              {installOptions.map((option, index) => <div id={'linux-panel-' + option.id} class="linux-method-panel" role="tabpanel" aria-labelledby={'linux-tab-' + option.id} data-linux-panel={option.id} hidden={index !== 0}>
-                <div class="linux-command-wrap">
-                  <pre class="linux-command"><code data-linux-command>{option.command}</code></pre>
-                  <button class="linux-copy" type="button" data-copy-command aria-label="Copy command" title="Copy command"><Icon name="copy" size={15} /><span class="sr-only">Copy command</span></button>
-                </div>
-                <p class="linux-note"><a href={option.downloadHref} target="_blank" rel="noopener">{option.download}</a>.</p>
-              </div>)}
-            </div>
-          </div>
-          <aside class="linux-support">
-            <strong>Supported systems</strong>
-            <p>64-bit Debian, Ubuntu, Fedora, openSUSE, Arch, and compatible distributions.</p>
-          </aside>
+          </div>)}
         </div>
       </div>
       <div class="linux-help wrap">
@@ -130,7 +137,7 @@ sudo zypper install fluxa-desktop`,
   <footer class="footer wrap">
     <div class="footer-inner">
       <a class="nav-brand" href={url('/')}><img src={url('/logo.png')} width="28" height="28" alt="" />Fluxa</a>
-      <nav class="footer-links" aria-label="Footer navigation"><a href={url('/docs')}>Wiki</a><a href={url('/account')}>Account</a><a href={REPO} target="_blank" rel="noopener">GitHub</a></nav>
+      <nav class="footer-links" aria-label="Footer navigation"><a href={url('/docs')}>Wiki</a><a href={url('/account')}>Account</a><a href={REPO + '/releases'} target="_blank" rel="noopener">Releases</a><a href={REPO} target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/wan9FeDEfe" target="_blank" rel="noopener">Discord</a><a href={REPO + '/blob/master/LICENSE'} target="_blank" rel="noopener">License</a></nav>
     </div>
   </footer>
   <script is:inline>
@@ -141,6 +148,17 @@ sudo zypper install fluxa-desktop`,
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
+    fetch('https://api.github.com/repos/FluxaMedia/fluxa/releases/latest')
+      .then(r => (r.ok ? r.json() : null))
+      .then(release => {
+        const assets = release?.assets ?? [];
+        const patterns = { deb: /\.deb$/i, rpm: /\.rpm$/i, appimage: /\.appimage$/i };
+        document.querySelectorAll('[data-linux-download]').forEach(link => {
+          const matches = assets.filter(a => patterns[link.dataset.linuxDownload].test(a.name));
+          if (matches.length === 1) link.href = matches[0].browser_download_url;
+        });
+      })
+      .catch(() => {});
     const tabs = [...document.querySelectorAll('[data-linux-tab]')];
     const panels = [...document.querySelectorAll('[data-linux-panel]')];
     const selectTab = tab => {
