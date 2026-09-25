@@ -141,12 +141,15 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 .platform-option.is-recommended > svg { filter: saturate(1.2); }
 .platform-option.is-recommended:hover { background: #dedee2; }
 .download-panel[hidden] { display: none; }
-#download-panel-desktop:not([hidden]) { display: flex; flex-wrap: wrap; gap: 12px; }
-#download-panel-desktop .platform-options { display: contents; }
+#download-panel-desktop:not([hidden]) { display: flex; flex-direction: column; gap: 12px; }
 #download-panel-desktop .platform-option { min-width: 0; min-height: 56px; }
-.platform-mask { width: 20px; height: 20px; flex: none; background: var(--brand); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.platform-mask { display: inline-block; width: 15px; height: 15px; flex: none; vertical-align: -2px; margin-right: 5px; background: var(--brand); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
 .platform-mask-debian { --brand: #d70a53; }
 .platform-mask-fedora { --brand: #51a2da; }
+.platform-mask-ubuntu { --brand: #e95420; }
+.platform-mask-opensuse { --brand: #73ba25; }
+.platform-mask-archlinux { --brand: #1793d1; }
+.distro { margin-left: 3px; white-space: nowrap; }
 .download-links { display: flex; gap: 24px; }
 .download-links a:first-child { color: var(--text); font-size: 14px; }
 .download-meta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 16px; }
@@ -222,7 +225,7 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
   .hero-disclaimer { font-size: 13px !important; }
   .download-meta { align-items: flex-start; flex-direction: column; gap: 8px; }
   .platform-options { display: grid; grid-template-columns: 1fr; }
-  #download-panel-desktop:not([hidden]) { display: grid; grid-template-columns: 1fr; }
+
   .platform-option { min-width: 0; }
   .download-tab { padding-inline: 16px; }
 }

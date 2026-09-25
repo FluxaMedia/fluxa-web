@@ -67,13 +67,13 @@ function setAssetLink(link, matches, fallback) {
   if (matches.length === 1) {
     const asset = matches[0];
     link.href = asset.browser_download_url;
-    if (nameNode) nameNode.textContent = format === 'appimage' ? 'Download AppImage' : `Download for ${platformName}`;
+    if (nameNode && !link.hasAttribute('data-fixed-name')) nameNode.textContent = `Download for ${platformName}`;
     link.removeAttribute('aria-label');
     return;
   }
   link.href = fallback;
-  if (nameNode) nameNode.textContent = `View ${platformName} releases`;
-  link.setAttribute('aria-label', `View ${platformName} releases`);
+  if (nameNode && !link.hasAttribute('data-fixed-name')) nameNode.textContent = `View ${platformName} releases`;
+  if (!link.hasAttribute('data-fixed-name')) link.setAttribute('aria-label', `View ${platformName} releases`);
 }
 
 function initDownloadTabs(selectedGroup) {
