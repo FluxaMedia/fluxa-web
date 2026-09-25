@@ -274,21 +274,26 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 .fv-add { display: flex; align-items: center; gap: 10px; margin: auto 0 0; color: var(--muted); font-size: 14px; }
 .fv-bar { display: block; flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); }
 .fv-bar span { display: block; height: 100%; border-radius: inherit; background: var(--text); }
-.fv-devices { display: grid; grid-template-columns: 46fr 30fr 22fr; align-items: end; align-content: center; gap: 3%; height: 100%; min-height: inherit; padding: 40px 28px 36px; }
-.fv-device { min-width: 0; }
+.fv-devices { position: relative; aspect-ratio: 16 / 10; }
+.fv-device { position: absolute; }
+.fv-device-tv { top: 7%; left: 5%; width: 70%; }
+.fv-device-tv .fv-overlay { padding-right: 44%; }
+.fv-device-laptop { right: 4%; bottom: 8%; z-index: 1; width: 45%; }
+.fv-device-phone { left: 3%; bottom: 6%; z-index: 2; width: 26%; }
+.fv-device-laptop .fv-screen, .fv-device-phone .fv-screen { box-shadow: 0 16px 40px rgba(0,0,0,.6); }
 .fv-screen { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 5px solid #2a2a2e; border-radius: 10px; background: var(--bg); }
 .fv-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.fv-overlay { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: var(--text); font-size: 10px; font-variant-numeric: tabular-nums; }
-.fv-overlay strong { grid-column: 1 / -1; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fv-overlay { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; padding: 36px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
+.fv-overlay strong { grid-column: 1 / -1; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fv-overlay .fv-bar { height: 3px; }
 .fv-device-tv::after { content: ""; display: block; width: 30%; height: 6px; margin: 0 auto; border-radius: 0 0 4px 4px; background: #2a2a2e; }
 .fv-device-laptop .fv-screen { aspect-ratio: 16 / 10; border-bottom-width: 8px; border-radius: 8px 8px 0 0; }
 .fv-device-laptop::after { content: ""; display: block; width: 114%; height: 6px; margin-left: -7%; border-radius: 0 0 6px 6px; background: #3a3a3f; }
-.fv-device-laptop .fv-overlay { padding: 18px 9px 8px; font-size: 8px; }
-.fv-device-laptop .fv-overlay strong { font-size: 10px; }
+.fv-device-laptop .fv-overlay { gap: 5px 8px; padding: 22px 11px 9px; font-size: 9px; }
+.fv-device-laptop .fv-overlay strong { font-size: 11px; }
 .fv-device-phone .fv-screen { aspect-ratio: 2 / 1; border-width: 4px; border-radius: 12px; }
-.fv-device-phone .fv-overlay { gap: 3px 6px; padding: 12px 8px 5px; font-size: 6px; }
-.fv-device-phone .fv-overlay strong { font-size: 7px; }
+.fv-device-phone .fv-overlay { gap: 4px 6px; padding: 16px 10px 7px; font-size: 7px; }
+.fv-device-phone .fv-overlay strong { font-size: 9px; }
 .fv-device-phone .fv-overlay .fv-bar { height: 2px; }
 .fv-player { aspect-ratio: 16 / 10; min-height: 0; }
 .fv-player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -307,7 +312,6 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 @media (max-width: 599px) {
   .fv { min-height: 0; font-size: 14px; }
   .fv-sheet { padding: 22px 20px; }
-  .fv-devices { grid-template-columns: 38fr 30fr 30fr; gap: 4%; padding: 28px 14px; }
   .fv-screen { border-width: 3px; border-radius: 6px; }
   .fv-overlay, .fv-device-laptop .fv-overlay { padding: 12px 6px 5px; gap: 3px 6px; font-size: 6px; }
   .fv-overlay strong, .fv-device-laptop .fv-overlay strong { font-size: 7px; }
