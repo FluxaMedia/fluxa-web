@@ -142,6 +142,11 @@ async function initDownloads() {
     setAssetLink(link, assetsFor(link.dataset.format, release.assets), releaseUrl);
     link.classList.toggle('is-recommended', link.dataset.os === platform);
   }
+  for (const link of document.querySelectorAll('.platform-format[data-format]')) {
+    const matches = assetsFor(link.dataset.format, release.assets);
+    link.href = matches.length === 1 ? matches[0].browser_download_url : releaseUrl;
+  }
+  document.querySelector('.platform-linux')?.classList.toggle('is-recommended', platform === 'linux');
 
   const selectedAssets = platform ? assetsFor(heroFormat, release.assets) : [];
   const primaryAsset = selectedAssets.length === 1 ? selectedAssets[0] : null;
@@ -213,6 +218,14 @@ async function initRepositoryProof() {
 }
 
 initNav();
+document.querySelector('[data-copy-install]')?.addEventListener('click', async event => {
+  const button = event.currentTarget;
+  try {
+    await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+    button.classList.add('copied');
+    setTimeout(() => button.classList.remove('copied'), 1600);
+  } catch {}
+});
 initDownloads();
 initRepositoryProof();
 
