@@ -39,11 +39,12 @@ const profiles = [
       {['tv', 'laptop', 'phone'].map(d => (
         <div class:list={['fv-device', `fv-device-${d}`]}>
           <div class="fv-screen">
-            <p>Continue watching</p>
             <img src={still} alt="" width="854" height="480" loading="lazy" />
-            <strong>Big Buck Bunny</strong>
-            <span class="fv-bar"><span style="width:38%"></span></span>
-            <span class="fv-time">3:47 of 9:56</span>
+            <div class="fv-overlay">
+              <strong>Big Buck Bunny</strong>
+              <span class="fv-bar"><span style="width:38%"></span></span>
+              <span class="fv-time">3:47 / 9:56</span>
+            </div>
           </div>
         </div>
       ))}
