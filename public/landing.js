@@ -56,7 +56,7 @@ function assetsFor(platform, assets) {
 }
 
 const platformNames = {
-  windows: 'Windows', macos: 'macOS', deb: 'Debian / Ubuntu', rpm: 'Fedora / openSUSE', appimage: 'other Linux', android: 'Android',
+  windows: 'Windows', macos: 'macOS', deb: 'Debian / Ubuntu', rpm: 'Fedora / openSUSE', appimage: 'AppImage', android: 'Android',
   'android-tv': 'Android TV', ios: 'iOS', tvos: 'tvOS', webos: 'webOS',
 };
 function setAssetLink(link, matches, fallback) {
@@ -67,7 +67,7 @@ function setAssetLink(link, matches, fallback) {
   if (matches.length === 1) {
     const asset = matches[0];
     link.href = asset.browser_download_url;
-    if (nameNode) nameNode.textContent = `Download for ${platformName}`;
+    if (nameNode) nameNode.textContent = format === 'appimage' ? 'Download AppImage' : `Download for ${platformName}`;
     link.removeAttribute('aria-label');
     return;
   }
@@ -213,14 +213,6 @@ async function initRepositoryProof() {
 }
 
 initNav();
-document.querySelector('[data-copy-install]')?.addEventListener('click', async event => {
-  const button = event.currentTarget;
-  try {
-    await navigator.clipboard.writeText(button.previousElementSibling.textContent);
-    button.classList.add('copied');
-    setTimeout(() => button.classList.remove('copied'), 1600);
-  } catch {}
-});
 initDownloads();
 initRepositoryProof();
 

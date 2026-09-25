@@ -125,14 +125,9 @@ const description = 'Fluxa is a free, open-source media hub for organising and p
           <a class="platform-option" data-format="macos" data-os="macos" href={REPO + '/releases/latest'}><Icon name="apple" size={20} /><span class="platform-option-copy"><span class="platform-option-name">View macOS releases</span></span></a>
         </div>
         <div class="platform-options platform-options-linux" aria-label="Linux downloads">
-          <a class="platform-option" data-format="deb" href={REPO + '/releases/latest'}><img class="platform-logo platform-logo-mono" src={url('/logos/debian.svg')} width="20" height="20" alt="" /><span class="platform-option-copy"><span class="platform-option-name">View Debian / Ubuntu releases</span><span class="platform-option-hint">.deb</span></span></a>
-          <a class="platform-option" data-format="rpm" href={REPO + '/releases/latest'}><img class="platform-logo platform-logo-mono" src={url('/logos/fedora.svg')} width="20" height="20" alt="" /><span class="platform-option-copy"><span class="platform-option-name">View Fedora / openSUSE releases</span><span class="platform-option-hint">.rpm</span></span></a>
-          <a class="platform-option" data-format="appimage" href={REPO + '/releases/latest'}><img class="platform-logo platform-logo-mono" src={url('/logos/linux.svg')} width="18" height="22" alt="" /><span class="platform-option-copy"><span class="platform-option-name">View other Linux releases</span><span class="platform-option-hint">AppImage · any distribution</span></span></a>
-        </div>
-        <div class="download-terminal">
-          <code>curl -fsSL https://fluxamedia.github.io/fluxa-web/install.sh | sh</code>
-          <button type="button" data-copy-install aria-label="Copy install command"><Icon name="copy" size={15} /></button>
-          <a href={url('/linux')}>More Linux options</a>
+          <a class="platform-option" data-format="deb" href={REPO + '/releases/latest'}><span class="platform-mask platform-mask-debian" style={`--logo: url(${url('/logos/debian.svg')})`}></span><span class="platform-option-copy"><span class="platform-option-name">View Debian / Ubuntu releases</span></span></a>
+          <a class="platform-option" data-format="rpm" href={REPO + '/releases/latest'}><span class="platform-mask platform-mask-fedora" style={`--logo: url(${url('/logos/fedora.svg')})`}></span><span class="platform-option-copy"><span class="platform-option-name">View Fedora / openSUSE releases</span></span></a>
+          <a class="platform-option" data-format="appimage" href={REPO + '/releases/latest'}><img class="platform-logo" src={url('/logos/linux.svg')} width="18" height="22" alt="" /><span class="platform-option-copy"><span class="platform-option-name">View AppImage releases</span></span></a>
         </div>
       </section>
       <section class="download-panel" id="download-panel-mobile" role="tabpanel" tabindex="0" aria-labelledby="download-tab-mobile" data-download-panel="mobile" hidden>
@@ -150,7 +145,7 @@ const description = 'Fluxa is a free, open-source media hub for organising and p
       </section>
       <div class="download-meta">
         <p class="download-note">iOS and tvOS builds are sideloaded. See the <a href={url('/docs/platform-install')}>installation guide</a> for details.</p>
-        <a class="download-release" data-release-notes href={REPO + '/releases/latest'}>Release notes</a>
+        <span class="download-links"><a href={url('/linux')}>Install from the terminal</a><a class="download-release" data-release-notes href={REPO + '/releases/latest'}>Release notes</a></span>
       </div>
     </section>
   </main>
