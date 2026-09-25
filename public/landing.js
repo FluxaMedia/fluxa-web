@@ -215,3 +215,48 @@ async function initRepositoryProof() {
 initNav();
 initDownloads();
 initRepositoryProof();
+
+function initSkipDemo(player) {
+  const video = player.querySelector('video');
+  const progress = player.querySelector('[data-progress]');
+  const time = player.querySelector('[data-time]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const introEnd = 6;
+  const filmAt = t => (t < introEnd ? 13 + t : 82 + t - introEnd);
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  let visible = false;
+  let skipped = false;
+  let frame = 0;
+
+  const tick = () => {
+    const t = video.currentTime;
+    if (t < 1 && skipped) skipped = false;
+    const intro = t < introEnd && !skipped;
+    player.classList.toggle('is-intro', intro);
+    player.classList.toggle('is-aiming', intro && t > 1.4);
+    player.classList.toggle('is-pressed', intro && t > 2.6);
+    if (intro && t > 2.8) {
+      skipped = true;
+      video.currentTime = introEnd;
+    }
+    const film = filmAt(video.currentTime);
+    progress.style.width = `${(film / 596) * 100}%`;
+    time.textContent = `${clock(film)} / 9:56`;
+    frame = video.paused ? 0 : requestAnimationFrame(tick);
+  };
+
+  const update = () => {
+    if (visible && !reduced.matches && !document.hidden) {
+      video.loop = true;
+      video.play().then(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(tick); }).catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
+
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { threshold: 0.35 }).observe(player);
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+}
+
+document.querySelectorAll('[data-skip-demo]').forEach(initSkipDemo);

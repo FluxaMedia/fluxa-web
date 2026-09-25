@@ -292,14 +292,13 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
 .fv-device-phone .fv-screen strong { font-size: 7px; }
 .fv-device-phone .fv-time, .fv-device-phone .fv-screen p { display: none; }
 .fv-player { aspect-ratio: 16 / 10; min-height: 0; }
-.fv-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fv-player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fv-skip { position: absolute; z-index: 1; right: 24px; bottom: 64px; padding: 10px 18px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity 240ms ease-out, transform 240ms ease-out, background 120ms ease-out; }
+.fv-player.is-intro .fv-skip { opacity: 1; transform: none; }
+.fv-player.is-pressed .fv-skip { transform: scale(.94); background: #d4d4d8; }
+.fv-cursor { position: absolute; z-index: 2; right: 42%; bottom: 38%; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-7 1-3 7z' fill='%23fff' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain; opacity: 0; transition: right 900ms cubic-bezier(.4,0,.2,1), bottom 900ms cubic-bezier(.4,0,.2,1), opacity 200ms ease-out; pointer-events: none; }
+.fv-player.is-aiming .fv-cursor { opacity: 1; right: 56px; bottom: 66px; }
 .fv-player::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
-.fv-skip { position: absolute; z-index: 1; left: 24px; bottom: 64px; padding: 10px 18px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600; }
-.fv-menu { position: absolute; z-index: 1; right: 24px; bottom: 64px; display: flex; flex-direction: column; width: 200px; padding: 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(12,12,14,.92); font-size: 13px; }
-.fv-menu p { margin: 6px 8px 4px; color: var(--muted); font-size: 12px; }
-.fv-menu p + span ~ p { margin-top: 12px; }
-.fv-menu span { display: flex; align-items: center; justify-content: space-between; padding: 7px 8px; border-radius: 6px; color: var(--muted); }
-.fv-menu .on { background: rgba(255,255,255,.08); color: var(--text); }
 .fv-controls { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .fv-who { align-items: center; justify-content: center; }
 .fv-who .fv-title { margin-bottom: 32px; font-size: 26px; }
@@ -310,8 +309,8 @@ h2 { color: var(--text); font-size: clamp(36px, 4vw, 52px); line-height: 1.12; f
   .fv { min-height: 0; font-size: 14px; }
   .fv-sheet { padding: 22px 20px; }
   .fv-title { font-size: 18px; margin-bottom: 14px; }
-  .fv-menu { display: none; }
-  .fv-skip { left: 16px; bottom: 56px; padding: 8px 14px; font-size: 13px; }
+  .fv-skip { right: 16px; bottom: 56px; padding: 8px 14px; font-size: 13px; }
+  .fv-player.is-aiming .fv-cursor { right: 44px; bottom: 56px; }
   .fv-controls { left: 16px; right: 16px; bottom: 16px; }
   .fv-who ul { gap: 14px; }
   .fv-avatar { width: 60px; height: 60px; }

@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { url } from '../lib/nav';
 
 const { kind } = Astro.props;
-const still = url('/feature-media/big-buck-bunny-meadow.webp');
+const still = url('/feature-media/playback-demo.webp');
 
 const sources = [
   { icon: 'globe', name: 'Blender Open Movies', detail: 'Online · Creative Commons' },
@@ -40,7 +40,7 @@ const profiles = [
         <div class:list={['fv-device', `fv-device-${d}`]}>
           <div class="fv-screen">
             <p>Continue watching</p>
-            <img src={still} alt="" width="416" height="240" loading="lazy" />
+            <img src={still} alt="" width="854" height="480" loading="lazy" />
             <strong>Big Buck Bunny</strong>
             <span class="fv-bar"><span style="width:38%"></span></span>
             <span class="fv-time">3:47 of 9:56</span>
@@ -51,20 +51,17 @@ const profiles = [
   )}
 
   {kind === 'playback' && (
-    <div class="fv-player">
-      <img src={still} alt="" width="416" height="240" loading="lazy" />
+    <div class="fv-player" data-skip-demo>
+      <video muted playsinline preload="none" poster={still}>
+        <source src={url('/feature-media/playback-demo.webm')} type="video/webm" />
+        <source src={url('/feature-media/playback-demo.mp4')} type="video/mp4" />
+      </video>
       <span class="fv-skip">Skip intro</span>
-      <div class="fv-menu">
-        <p>Subtitles</p>
-        <span class="on">English<Icon name="check" size={14} /></span>
-        <span>Türkçe</span>
-        <p>Audio</p>
-        <span class="on">English · Stereo<Icon name="check" size={14} /></span>
-      </div>
+      <span class="fv-cursor"></span>
       <div class="fv-controls">
-        <Icon name="play" size={18} />
-        <span class="fv-bar"><span style="width:38%"></span></span>
-        <span>3:47 / 9:56</span>
+        <Icon name="pause" size={18} />
+        <span class="fv-bar"><span data-progress style="width:14%"></span></span>
+        <span data-time>1:22 / 9:56</span>
         <Icon name="captions" size={18} />
       </div>
     </div>
