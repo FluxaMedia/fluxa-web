@@ -14,8 +14,8 @@ const groups = await docsNav(locale);
   </div>
   <div id="search-results" class="search-results" data-empty={t(locale, 'docs.noMatches')} data-empty-hint={t(locale, 'docs.noMatchesHint')}></div>
   <nav>
-    {groups.map(group => {
-      const open = group.items.some(item => item.slug === slug);
+    {groups.map((group, i) => {
+      const open = group.items.some(item => item.slug === slug) || (!slug && i === 0);
       return (
         <>
           <button type="button" class="nav-group nav-group-toggle" aria-expanded={String(open)}>

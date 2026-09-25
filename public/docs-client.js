@@ -84,18 +84,16 @@ function excerpt(text, terms) {
   return (start > 0 ? '…' : '') + text.slice(start, start + 140) + (text.length > start + 140 ? '…' : '');
 }
 
-function initSearch() {
-  const input = document.getElementById('search-input');
-  const results = document.getElementById('search-results');
+let searchIndex = null;
+const loadIndex = async () => {
+  if (!searchIndex) searchIndex = await (await fetch(BASE + PREFIX + '/search.json')).json();
+  return searchIndex;
+};
+
+function initSearch(input, results) {
   if (!input || !results) return;
 
-  let index = null;
   let selected = -1;
-
-  const load = async () => {
-    if (!index) index = await (await fetch(BASE + PREFIX + '/search.json')).json();
-    return index;
-  };
 
   function render(matches, terms) {
     selected = -1;
@@ -120,7 +118,7 @@ function initSearch() {
     const query = raw.trim().toLowerCase();
     if (query.length < 2) { results.classList.remove('visible'); return; }
     const terms = query.split(/\s+/).filter(Boolean);
-    const data = await load();
+    const data = await loadIndex();
     const matches = [];
 
     for (const page of data) {
@@ -169,14 +167,19 @@ function initSearch() {
     }
   });
 
+  document.addEventListener('click', e => {
+    if (!results.contains(e.target) && e.target !== input) results.classList.remove('visible');
+  });
+}
+
+function initSearchShortcut() {
+  const input = document.getElementById('home-search-input') || document.getElementById('search-input');
+  if (!input) return;
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && document.activeElement !== input && !/input|textarea/i.test(document.activeElement.tagName)) {
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) {
       e.preventDefault();
       input.focus();
     }
-  });
-  document.addEventListener('click', e => {
-    if (!results.contains(e.target) && e.target !== input) results.classList.remove('visible');
   });
 }
 
@@ -310,7 +313,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initSidebar();
   initTopbarMenu();
   initFaq();
-  initSearch();
+  initSearch(document.getElementById('search-input'), document.getElementById('search-results'));
+  initSearch(document.getElementById('home-search-input'), document.getElementById('home-search-results'));
+  initSearchShortcut();
   initLanguagePicker();
   initFallbackLinks();
   initHeadingAnchors();

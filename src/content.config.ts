@@ -22,8 +22,6 @@ const home = defineCollection({
     title: z.string(),
     description: z.string(),
     tagline: z.string(),
-    buttons: z.array(z.object({ label: z.string(), href: z.string(), primary: z.boolean().default(false) })).default([]),
-    shotTitle: z.string().default('Fluxa Home'),
   }),
 });
 

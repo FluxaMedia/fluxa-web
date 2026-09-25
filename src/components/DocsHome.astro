@@ -2,7 +2,6 @@
 import { getEntry, render } from 'astro:content';
 import Topbar from './Topbar.astro';
 import Sidebar from './Sidebar.astro';
-import MotionDemo from './MotionDemo.astro';
 import { url, localePath } from '../lib/nav';
 import { t, LOCALES, localeList, DEFAULT_LOCALE } from '../i18n/ui';
 
@@ -10,7 +9,7 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const entry = (await getEntry('home', locale)) ?? (await getEntry('home', DEFAULT_LOCALE))!;
 const translated = entry.id === locale;
 const { Content } = await render(entry);
-const { title, description, tagline, buttons } = entry.data;
+const { title, description, tagline } = entry.data;
 ---
 <!DOCTYPE html>
 <html lang={locale} dir={LOCALES[locale].dir} data-base={url('')} data-locale={locale} data-fallback={String(!translated)} data-skip={t(locale, 'a11y.skip')} data-top={t(locale, 'a11y.backToTop')}>
@@ -41,21 +40,16 @@ const { title, description, tagline, buttons } = entry.data;
 <main class="main">
 <div class="content docs-home">
 
-<div class="docs-hero-grid">
-  <div class="home-hero">
-    <div class="logo-row">
-      <img src={url('/logo.png')} alt="Fluxa" />
-      <h1>{title}</h1>
-    </div>
-    <p class="sub">{tagline}</p>
-    <div class="btn-row">
-      {buttons.map(b => (
-        <a class:list={['btn', b.primary ? 'btn-primary' : 'btn-ghost']} href={url(localePath(locale, b.href))}>{b.label}</a>
-      ))}
-    </div>
+<section class="wiki-hero">
+  <h1>{title}</h1>
+  <p class="sub">{tagline}</p>
+  <div class="home-search">
+    <i data-lucide="search" class="search-icon"></i>
+    <input type="search" id="home-search-input" placeholder={t(locale, 'docs.search')} aria-label={t(locale, 'docs.searchLabel')} autocomplete="off" />
+    <span class="search-kbd">/</span>
+    <div id="home-search-results" class="search-results" data-empty={t(locale, 'docs.noMatches')} data-empty-hint={t(locale, 'docs.noMatchesHint')}></div>
   </div>
-  <MotionDemo variant="hero" label="Animated preview of Fluxa moving from a media library into playback" />
-</div>
+</section>
 
 {!translated && (
   <div class="callout callout-info">

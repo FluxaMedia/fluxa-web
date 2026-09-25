@@ -1,12 +1,7 @@
 ---
 title: "Fluxa Wiki"
 description: "Fluxa documentation: start here, common tasks, troubleshooting, settings, addons, playback, sync, and account guides."
-tagline: "Start here for setup, addons, playback, sync, library workflows, settings, and troubleshooting."
-shotTitle: "Fluxa Home"
-buttons:
-  - { label: "Start setup", href: "/docs/getting-started", primary: true }
-  - { label: "Fix a problem", href: "/docs/troubleshooting" }
-  - { label: "Learn terms", href: "/docs/concepts" }
+tagline: "Guides for setting up Fluxa, adding sources, playback, sync, and fixing problems."
 ---
 
 ## Start here
@@ -32,5 +27,5 @@ buttons:
 :::
 
 :::note
-**Looking for something else?** Everything else. Architecture, advanced playback, debrid/Usenet setup, settings reference, platform notes, and more. Is one click away in the sidebar, grouped by topic. Press `/` to search by name.
+**Looking for something else?** Architecture, advanced playback, debrid and Usenet setup, the settings reference, and platform notes are in the sidebar. Press `/` to search.
 :::

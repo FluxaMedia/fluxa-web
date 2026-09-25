@@ -53,7 +53,7 @@ export function remarkFluxaDirectives() {
             .slice(para.children.indexOf(link) + 1)
             .map(c => c.value ?? '')
             .join('')
-            .replace(/^\s*[—-]\s*/, '');
+            .replace(/^\s*[.—-]\s*/, '');
           return `<a class="${cardClass}" href="${href}"><strong>${title}</strong><span>${rest}</span></a>`;
         });
         html(node, `<div class="${gridClass}">${cards.join('')}</div>`);
