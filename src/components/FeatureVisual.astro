@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/nav';
+
+const { kind } = Astro.props;
+const still = url('/feature-media/big-buck-bunny-meadow.webp');
+
+const sources = [
+  { icon: 'globe', name: 'Blender Open Movies', detail: 'Online · Creative Commons' },
+  { icon: 'globe', name: 'Internet Archive', detail: 'Online · Public domain' },
+  { icon: 'folder', name: 'Movies', detail: 'This computer · ~/Videos' },
+];
+const devices = [
+  { icon: 'tv', name: 'Living room TV' },
+  { icon: 'desktop', name: 'Laptop' },
+  { icon: 'smartphone', name: 'Phone' },
+];
+const profiles = ['Arda', 'Elif', 'Kids', 'Guest'];
+---
+<div class:list={['fv', `fv-${kind}`]} aria-hidden="true">
+  {kind === 'sources' && (
+    <div class="fv-sheet">
+      <p class="fv-title">Sources</p>
+      <ul class="fv-rows">
+        {sources.map(s => (
+          <li>
+            <span class="fv-row-icon"><Icon name={s.icon} size={18} /></span>
+            <span class="fv-row-text"><strong>{s.name}</strong><span>{s.detail}</span></span>
+            <span class="fv-switch"></span>
+          </li>
+        ))}
+      </ul>
+      <p class="fv-add"><Icon name="plus" size={16} />Add a source</p>
+    </div>
+  )}
+
+  {kind === 'sync' && (
+    <div class="fv-sheet">
+      <p class="fv-title">Continue watching</p>
+      <div class="fv-resume">
+        <img src={still} alt="" width="416" height="240" loading="lazy" />
+        <div>
+          <strong>Big Buck Bunny</strong>
+          <span class="fv-bar"><span style="width:38%"></span></span>
+          <span>3:47 of 9:56</span>
+        </div>
+      </div>
+      <ul class="fv-rows fv-devices">
+        {devices.map(d => (
+          <li>
+            <span class="fv-row-icon"><Icon name={d.icon} size={18} /></span>
+            <span class="fv-row-text"><strong>{d.name}</strong></span>
+            <span class="fv-meta">Resumes at 3:47</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {kind === 'playback' && (
+    <div class="fv-player">
+      <img src={still} alt="" width="416" height="240" loading="lazy" />
+      <span class="fv-skip">Skip intro</span>
+      <div class="fv-menu">
+        <p>Subtitles</p>
+        <span class="on">English<Icon name="check" size={14} /></span>
+        <span>Türkçe</span>
+        <p>Audio</p>
+        <span class="on">English · Stereo<Icon name="check" size={14} /></span>
+      </div>
+      <div class="fv-controls">
+        <Icon name="play" size={18} />
+        <span class="fv-bar"><span style="width:38%"></span></span>
+        <span>3:47 / 9:56</span>
+        <Icon name="captions" size={18} />
+      </div>
+    </div>
+  )}
+
+  {kind === 'profiles' && (
+    <div class="fv-sheet fv-who">
+      <p class="fv-title">Who's watching?</p>
+      <ul>
+        {profiles.map(p => <li><span class="fv-avatar">{p[0]}</span>{p}</li>)}
+        <li><span class="fv-avatar fv-avatar-add"><Icon name="plus" size={22} /></span>Add</li>
+      </ul>
+    </div>
+  )}
+</div>

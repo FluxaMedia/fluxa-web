@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Abstract blue profile avatar">
-  <defs><linearGradient id="alex" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3e82bd"/><stop offset="1" stop-color="#142640"/></linearGradient></defs>
-  <circle cx="80" cy="80" r="78" fill="url(#alex)"/>
-  <circle cx="80" cy="80" r="52" fill="none" stroke="#bfe2f4" stroke-opacity=".45" stroke-width="2"/>
-  <path d="M48 93 80 42l32 51-32 25z" fill="#071321" fill-opacity=".72"/>
-  <circle cx="68" cy="84" r="5" fill="#e7f4f8"/><circle cx="92" cy="84" r="5" fill="#e7f4f8"/>
-  <path d="M64 105c10 7 22 7 32 0" fill="none" stroke="#e7f4f8" stroke-linecap="round" stroke-width="4"/>
-</svg>

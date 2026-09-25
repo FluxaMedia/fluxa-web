@@ -1,6 +1,7 @@
 ---
 import { url } from '../lib/nav';
 import Icon from '../components/Icon.astro';
+import FeatureVisual from '../components/FeatureVisual.astro';
 const REPO = 'https://github.com/FluxaMedia/fluxa';
 const DISCORD = 'https://discord.gg/wan9FeDEfe';
 const features = [
@@ -87,16 +88,7 @@ const description = 'Fluxa is a free, open-source media hub for organising and p
             <a class="text-link" href={url('/docs/' + feature.slug)}>{feature.link}<Icon name="arrow-right" size={18} /></a>
           </div>
           <div class="feature-visual">
-            <figure class="feature-motion">
-              <div class="feature-video-frame">
-                <video class="feature-video" muted loop playsinline preload="metadata" poster={url(`/feature-media/${feature.media}.webp`)} aria-hidden="true" data-feature-video>
-                  <source src={url(`/feature-media/${feature.media}.webm`)} type="video/webm" />
-                  <source src={url(`/feature-media/${feature.media}.mp4`)} type="video/mp4" />
-                </video>
-                <img class="feature-video-fallback" src={url(`/feature-media/${feature.media}.webp`)} alt="" aria-hidden="true" />
-              </div>
-              <figcaption>{feature.id === 'playback' ? 'Interface preview · Big Buck Bunny · Blender Foundation · CC BY 3.0' : `Interface preview · ${feature.label}`}</figcaption>
-            </figure>
+            <FeatureVisual kind={feature.id} />
           </div>
         </article>
       ))}

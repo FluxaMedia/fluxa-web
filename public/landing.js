@@ -215,26 +215,3 @@ async function initRepositoryProof() {
 initNav();
 initDownloads();
 initRepositoryProof();
-
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const featureVideos = [...document.querySelectorAll('[data-feature-video]')];
-const updateFeatureVideo = video => {
-  if (document.hidden || motionPreference.matches || video.dataset.inViewport !== 'true') video.pause();
-  else if (!video.error) void video.play().catch(() => {});
-};
-if ('IntersectionObserver' in window) {
-  const videoObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      entry.target.dataset.inViewport = String(entry.isIntersecting);
-      updateFeatureVideo(entry.target);
-    }
-  }, { threshold: 0.01 });
-  for (const video of featureVideos) videoObserver.observe(video);
-} else {
-  for (const video of featureVideos) {
-    video.dataset.inViewport = 'true';
-    updateFeatureVideo(video);
-  }
-}
-document.addEventListener('visibilitychange', () => featureVideos.forEach(updateFeatureVideo));
-motionPreference.addEventListener('change', () => featureVideos.forEach(updateFeatureVideo));
