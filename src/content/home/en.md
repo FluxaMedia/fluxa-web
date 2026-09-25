@@ -1,5 +1,5 @@
 ---
-title: "Fluxa Docs"
+title: "Fluxa Wiki"
 description: "Fluxa documentation: start here, common tasks, troubleshooting, settings, addons, playback, sync, and account guides."
 tagline: "Start here for setup, addons, playback, sync, library workflows, settings, and troubleshooting."
 shotTitle: "Fluxa Home"

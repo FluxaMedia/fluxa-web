@@ -7,7 +7,7 @@ order: 2
 badges: ["Desktop", "Playback"]
 ---
 
-## Docs shortcuts
+## Wiki shortcuts
 
 | Shortcut | Action |
 | --- | --- |

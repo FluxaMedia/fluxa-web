@@ -1,5 +1,5 @@
 ---
-title: "Fluxa Dokümanlar"
+title: "Fluxa Wiki"
 description: "Fluxa dokümantasyonu: başlangıç, sık yapılan işler, sorun giderme, ayarlar, addon'lar, oynatma, eşitleme ve hesap rehberleri."
 tagline: "Kurulum, addon'lar, oynatma, eşitleme, kütüphane akışları, ayarlar ve sorun giderme için buradan başla."
 shotTitle: "Fluxa Ana Ekran"
