@@ -8,7 +8,6 @@ export default defineConfig({
   base: '/fluxa-web',
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },
-  redirects: { '/linux': '/fluxa-web/docs/platform-install#linux' },
   integrations: [react()],
   vite: {
     define: { 'import.meta.env.VITE_FLUXA_TARGET': JSON.stringify('web') },
