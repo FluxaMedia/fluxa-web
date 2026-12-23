@@ -3,82 +3,49 @@ import Icon from './Icon.astro';
 import { url } from '../lib/nav';
 
 const { kind } = Astro.props;
-const still = url('/feature-media/playback-demo.webp');
-
+const art = (name: string) => url(`/feature-media/${name}`);
 const sources = [
-  { icon: 'globe', name: 'Blender Open Movies', detail: 'Online · Creative Commons' },
-  { icon: 'globe', name: 'Internet Archive', detail: 'Online · Public domain' },
-  { icon: 'folder', name: 'Movies', detail: 'This computer · ~/Videos' },
+  { quality: '4K', name: 'Original file', detail: 'Dolby Vision · Atmos', size: '18.4 GB', from: 'Home Server' },
+  { quality: '1080p', name: 'Optimised copy', detail: 'H.264 · 5.1', size: '4.2 GB', from: 'Home Server' },
+  { quality: '1080p', name: 'Studio release', detail: 'HEVC · 5.1', size: '2.9 GB', from: 'Open Films' },
+  { quality: '720p', name: 'Data saver', detail: 'H.264 · Stereo', size: '1.1 GB', from: 'Open Films' },
 ];
-const profiles = [
-  { name: 'Emma', avatar: 'rinky' },
-  { name: 'James', avatar: 'bunny' },
-  { name: 'Olivia', avatar: 'gimera' },
-  { name: 'Noah', avatar: 'frank' },
-];
+const profiles = [['Ada', 'bunny'], ['Deniz', 'frank'], ['Mert', 'rinky'], ['Kids', 'gimera']];
+const labels = {
+  sources: 'Illustration of the source list: quality, format, size and origin for each option',
+  playback: 'Illustration of the player with subtitles and a Skip intro button',
+  profiles: 'Illustration of the profile picker with four example profiles',
+};
 ---
-<div class:list={['fv', `fv-${kind}`]} aria-hidden="true">
+<div class="screen" role="img" aria-label={labels[kind as keyof typeof labels]}>
   {kind === 'sources' && (
-    <div class="fv-sheet">
-      <p class="fv-title">Sources</p>
-      <ul class="fv-rows">
-        {sources.map(s => (
-          <li>
-            <span class="fv-row-icon"><Icon name={s.icon} size={18} /></span>
-            <span class="fv-row-text"><strong>{s.name}</strong><span>{s.detail}</span></span>
-            <span class="fv-switch"></span>
-          </li>
-        ))}
-      </ul>
-      <p class="fv-add"><Icon name="plus" size={16} />Add a source</p>
+    <div class="ui picker">
+      <img src={art('frame3.jpg')} alt="" class="back" loading="lazy" />
+      <div class="about"><strong>Big Buck<br />Bunny</strong><p>2008 · 10 min</p></div>
+      <ul>{sources.map((s, i) => (
+        <li class={i === 0 ? 'focus' : ''}>
+          <b class={s.quality === '4K' ? 'uhd' : ''}>{s.quality}</b>
+          <span><strong>{s.name}</strong><small>{s.detail}</small></span>
+          <span class="end"><em>{s.size}</em><small>{s.from}</small></span>
+        </li>
+      ))}</ul>
     </div>
   )}
-
-  {kind === 'sync' && (
-    <div class="fv-devices">
-      {['tv', 'laptop', 'phone'].map(d => (
-        <div class:list={['fv-device', `fv-device-${d}`]}>
-          <div class="fv-screen">
-            <img src={still} alt="" width="854" height="480" loading="lazy" />
-            <div class="fv-overlay">
-              <strong>Big Buck Bunny</strong>
-              <span class="fv-bar"><span style="width:38%"></span></span>
-              <span class="fv-time">3:47 / 9:56</span>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  )}
-
   {kind === 'playback' && (
-    <div class="fv-player" data-skip-demo>
-      <video muted playsinline preload="none" poster={still}>
-        <source src={url('/feature-media/playback-demo.webm')} type="video/webm" />
-        <source src={url('/feature-media/playback-demo.mp4')} type="video/mp4" />
-      </video>
-      <span class="fv-skip">Skip intro</span>
-      <span class="fv-cursor"></span>
-      <div class="fv-controls">
-        <Icon name="pause" size={18} />
-        <span class="fv-bar"><span data-progress style="width:14%"></span></span>
-        <span data-time>1:22 / 9:56</span>
-        <Icon name="captions" size={18} />
+    <div class="ui player">
+      <img src={art('frame5.jpg')} alt="" class="back" loading="lazy" />
+      <em class="skipintro">Skip intro</em>
+      <p class="sub">Some subtitles are worth reading twice.</p>
+      <div class="controls">
+        <i class="bar"><i style="width:38%" /></i>
+        <span><b><Icon name="pause" /></b><small>3:48 / 9:56</small><small class="right"><Icon name="audio-lines" /><Icon name="captions" /><Icon name="gauge" /></small></span>
       </div>
     </div>
   )}
-
   {kind === 'profiles' && (
-    <div class="fv-sheet fv-who">
-      <p class="fv-title">Who's watching?</p>
-      <ul>
-        {profiles.map(p => (
-          <li>
-            <img class="fv-avatar" src={url(`/feature-media/avatar-${p.avatar}.webp`)} alt="" width="176" height="176" loading="lazy" />
-            {p.name}
-          </li>
-        ))}
-      </ul>
+    <div class="ui who">
+      <b>Who's watching?</b>
+      <div>{profiles.map(([name, avatar], i) => <span class={i === 0 ? 'focus' : ''}><img src={art(`avatar-${avatar}.webp`)} alt="" loading="lazy" />{name}</span>)}</div>
     </div>
   )}
 </div>

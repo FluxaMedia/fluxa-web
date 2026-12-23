@@ -10,10 +10,11 @@ src/content/docs/     documentation pages (Markdown), one directory per language
 src/content/home/     docs landing page copy, one file per language
 src/i18n/             interface strings and the locale list
 src/pages/            landing page, docs home, account panel, search index endpoint
-src/components/       topbar, sidebar, on-this-page rail
-src/layouts/          docs page shell
+src/components/       site navigation, sidebar, on-this-page rail, landing illustrations
+src/layouts/          wiki page shells
+src/styles/           stylesheets for the landing page, wiki and account panel
 src/plugins/          Markdown directives for callouts, FAQ blocks, card grids
-public/               static assets, stylesheets, account panel scripts
+public/               static assets, install script, small client scripts
 ```
 
 The sidebar, search index, previous/next links, and "Updated" dates are all derived from the Markdown
@@ -44,5 +45,5 @@ Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the si
 GitHub Pages. The workflow checks out full history because the "Updated" date on each page comes from
 `git log`.
 
-The site is configured for a project page at `/fluxa-docs-web`. If you move it to a custom domain,
+The site is configured for a project page at `/fluxa-web`. If you move it to a custom domain,
 drop `base` from `astro.config.mjs` and delete the fallback in `src/plugins/remark-fluxa.mjs`.

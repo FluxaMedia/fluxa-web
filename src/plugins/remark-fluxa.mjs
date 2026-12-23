@@ -1,6 +1,11 @@
 import { visit } from 'unist-util-visit';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ArrowUpRight, ChevronDown, Info, Lightbulb, TriangleAlert } from 'lucide-react';
 
-const CALLOUT_ICONS = { info: 'info', warning: 'alert-triangle', tip: 'lightbulb', note: 'info' };
+const icon = glyph => renderToStaticMarkup(createElement(glyph, { className: 'ic', 'aria-hidden': true }));
+
+const CALLOUT_ICONS = { info: Info, warning: TriangleAlert, tip: Lightbulb };
 
 const CARD_GRIDS = {
   cards: ['quick-grid', 'quick-card'],
@@ -30,11 +35,10 @@ export function remarkFluxaDirectives() {
 
       if (node.name === 'faq') {
         const q = label(node);
-        node.data = { hName: 'div', hProperties: { className: ['faq-item'] } };
+        node.data = { hName: 'details', hProperties: { className: ['faq'] } };
         node.children = [
-          { type: 'html', value: `<button class="faq-q" type="button">${q}<span class="ch"></span></button><div class="faq-a">` },
+          { type: 'html', value: `<summary>${q}${icon(ChevronDown)}</summary>` },
           ...node.children,
-          { type: 'html', value: '</div>' },
         ];
         return;
       }
@@ -54,7 +58,7 @@ export function remarkFluxaDirectives() {
             .map(c => c.value ?? '')
             .join('')
             .replace(/^\s*[.—-]\s*/, '');
-          return `<a class="${cardClass}" href="${href}"><strong>${title}</strong><span>${rest}</span></a>`;
+          return `<a class="${cardClass}" href="${href}">${icon(ArrowUpRight)}<strong>${title}</strong><span>${rest}</span></a>`;
         });
         html(node, `<div class="${gridClass}">${cards.join('')}</div>`);
         return;
@@ -68,7 +72,7 @@ export function remarkFluxaDirectives() {
       if (CALLOUT_ICONS[node.name]) {
         node.data = { hName: 'div', hProperties: { className: ['callout', `callout-${node.name}`] } };
         node.children = [
-          { type: 'html', value: `<i data-lucide="${CALLOUT_ICONS[node.name]}"></i><div>` },
+          { type: 'html', value: `${icon(CALLOUT_ICONS[node.name])}<div>` },
           ...node.children,
           { type: 'html', value: '</div>' },
         ];

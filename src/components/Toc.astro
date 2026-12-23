@@ -4,8 +4,8 @@ const { headings = [], locale = DEFAULT_LOCALE } = Astro.props;
 const items = headings.filter(h => h.depth === 2);
 ---
 {items.length > 1 && (
-  <nav class="toc-rail" aria-label={t(locale, 'docs.onThisPage')}>
-    <div class="toc-rail-title">{t(locale, 'docs.onThisPage')}</div>
+  <nav class="toc" aria-label={t(locale, 'docs.onThisPage')}>
+    <p>{t(locale, 'docs.onThisPage')}</p>
     {items.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
   </nav>
 )}

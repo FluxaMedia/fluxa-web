@@ -1,47 +1,26 @@
 ---
-import { url } from '../lib/nav';
+import '../styles/base.css';
+import '../styles/account.css';
+import SiteNav from '../components/SiteNav.astro';
 import App from '../account/App';
+import { url } from '../lib/nav';
 ---
 <!DOCTYPE html>
 <html lang="en" data-base={url('')}>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0b0f" />
 <title>Account · Fluxa</title>
 <meta name="description" content="Sign in to manage your Fluxa account: profiles, addons, plugins, library, and settings for Stremio and Nuvio." />
 <meta name="robots" content="noindex" />
 <link rel="icon" type="image/png" sizes="48x48" href={url('/favicon.png')} />
 <link rel="apple-touch-icon" href={url('/logo.png')} />
-<link rel="stylesheet" href={url('/type.css')} />
-<link rel="stylesheet" href={url('/account.css')} />
 </head>
 <body>
 
-<nav class="top-nav account-top-nav">
-  <div class="nav-container">
-    <span id="panel-menu-slot"></span>
-    <a class="nav-logo" href={url('/')} aria-label="Fluxa home">
-      <img src={url('/logo.png')} alt="" />
-      <span>Fluxa</span>
-      <span class="nav-context">Account</span>
-    </a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Open site menu" aria-expanded="false" aria-controls="nav-links">
-      <i data-lucide="menu" style="width:20px;height:20px"></i>
-    </button>
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link" href={url('/#features')}>Features</a>
-      <a class="nav-link" href={url('/docs')}>Wiki</a>
-      <a class="nav-link active" href={url('/account')} aria-current="page">Account</a>
-      <a class="nav-link" href="https://github.com/FluxaMedia/fluxa" target="_blank" rel="noreferrer">GitHub</a>
-      <a class="nav-link" href="https://discord.gg/wan9FeDEfe" target="_blank" rel="noreferrer">Discord</a>
-      <a class="nav-btn" href={url('/#get-fluxa')}>Get Fluxa</a>
-    </div>
-  </div>
-</nav>
+<SiteNav current="account" />
 
 <App client:only="react" base={url('')} />
-
-<script is:inline src={url('/lucide.min.js')}></script>
-<script is:inline src={url('/docs-client.js')}></script>
 </body>
 </html>

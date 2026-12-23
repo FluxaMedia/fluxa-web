@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/nav';
+
+const art = (name: string) => url(`/feature-media/${name}.jpg`);
+const rail = ['house', 'search', 'compass', 'bookmark', 'settings'];
+const shelf = [['frame6', 64], ['frame5', 30], ['frame3', 82], ['frame1', 15]] as const;
+---
+<div class="stage" role="img" aria-label="Illustration of the Fluxa home screen on a TV and a phone">
+  {['tv', 'phone'].map(device => (
+    <div class={device}>
+      <div class={`ui ui-${device}`}>
+        <img src={art('frame8')} alt="" class="back" />
+        {device === 'tv' && <span class="rail">{rail.map((name, i) => <b class={i === 0 ? 'on' : ''}><Icon name={name} /></b>)}</span>}
+        <div class="spot">
+          <strong>Big Buck<br />Bunny</strong>
+          <p>2008 · 10 min · Animation</p>
+          <span class="keys"><em><Icon name="play" />Play</em><em class="soft"><Icon name="plus" />My List</em></span>
+        </div>
+        <div class="shelf">
+          <b class="row">Continue watching</b>
+          <div>{shelf.map(([name, progress]) => <span class="tile"><span><img src={art(name)} alt="" /><i class="bar"><i style={`width:${progress}%`} /></i></span></span>)}</div>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

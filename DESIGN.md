@@ -4,7 +4,7 @@ This is the repository-wide design contract for Fluxa’s website, documentation
 
 Conversation with the project owner may be in Turkish. All produced artifacts must be in English unless the task explicitly requests another language: UI copy, code comments, documentation, design files, commit/PR text, labels, demo content, and accessibility text.
 
-Last reviewed: 2026-09-08
+Last reviewed: 2026-12-23
 
 ## 1. Product design stance
 
@@ -35,7 +35,7 @@ The following are prohibited by default:
 
 - Fake metrics, random status labels, invented dashboards, or data that has no product meaning.
 - Repeated card grids, empty glows, orbit lines, dots, gradients, or decorative shapes used only to fill space.
-- CSS-made substitutes for a real poster, avatar, logo, product image, or brand mark when a real asset exists.
+- CSS-made substitutes for a real poster, avatar, logo, product image, or brand mark when a real asset exists. Illustrated app screens are allowed on the landing page when they use real stills and marks.
 - Reusing the same poster or artwork across every scene without a product reason.
 - Tiny labels and dense microcopy that make the main action or content unreadable.
 - Desktop UI shrunk into a phone. Responsive design is reflow, reveal, presentation change, or removal of secondary content.
@@ -118,12 +118,12 @@ Color is a hierarchy and state tool, not decoration.
 
 ### 4.2 Typography
 
-The current web palette is a flat `#0a0a0a` background, `#131313` surface, `#fafafa` heading/action color, and `#a8a8b0` secondary text. Documentation and account body text may use `#b4b4bc` for sustained reading. Landing page borders use `#303034`; white is the primary action and selected-state accent. Use 8px control radii, 12px product frames, a 1200px landing content maximum, and at least 20px compact gutters.
+The web palette lives in `src/styles/base.css`: background `#0a0b0f`, surface `#14161d`, raised `#1d2029`, ink `#f4f5f8`, soft text `#c3c6d0`, faint text `#949aa8`, and amber `#ffb45c` as the accent for focus, selected states, progress and small emphasis. Primary actions are ink pills. Panels and cards use 14–18px radii and separate by surface tone before borders. The landing page content maximum is 78rem, with at least 20px compact gutters; the root size scales with the viewport so large screens do not read as a small column.
 
-Landing visitors should understand the product, choose their platform, and reach the appropriate release or installation guide in a few actions. Lead with the actual product screenshot, keep its original aspect ratio without an extra tint, and substitute the actual mobile screenshot on compact screens. Feature tabs explain the five existing capabilities; illustrations must not simulate working playback or account state. Show sample collections as examples. Download selection must work while release data loads and when it fails; ambiguous builds link to the release chooser instead of guessing an architecture.
+Landing visitors should understand the product, choose their platform, and reach the appropriate release or installation guide in a few actions. The landing page shows HTML/CSS illustrations of the app (TV and phone home, source list, player, profile picker) built from Blender Open Movie stills and sample data. They are labelled as illustrative, never respond like working controls, and only show features the released app has. Download selection must work while release data loads and when it fails; ambiguous builds link to the release page instead of guessing an architecture.
 
 - Use one type family per product surface unless a second family has a clear semantic role.
-- Keep the existing Archivo family for the Fluxa web surface unless a new family is explicitly justified.
+- Use Manrope, self-hosted from `src/assets/fonts`, for the Fluxa web surface.
 - Avoid Light and Thin weights for small UI text. Use Regular or Medium for body UI and Semibold or Bold for hierarchy.
 - Define explicit roles: display, h1, h2, h3, body, body-small, label, caption, and code.
 - Use one dominant heading level per screen; do not confuse visual size with semantic heading order.
@@ -407,6 +407,7 @@ Prefer native HTML/native controls. ARIA does not repair a semantically wrong or
 
 - Read this file before every UI/UX change.
 - Use the existing `url()` helper for Astro base-path-safe assets; do not hardcode deployment paths.
+- Shared tokens and chrome live in `src/styles/base.css` and `src/components/SiteNav.astro`; icons come from Lucide through `src/components/Icon.astro` and are rendered at build time.
 - Preserve the existing type and icon conventions unless a deliberate system change is documented.
 - Connect new UI behavior to real state; do not ship inert demo controls.
 - Keep landing, docs, and account surfaces on the same token and typography language. Name surface-specific variants explicitly.

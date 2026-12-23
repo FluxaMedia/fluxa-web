@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import LanguagePicker from './LanguagePicker.astro';
+import { url, localePath } from '../lib/nav';
+import { t, DEFAULT_LOCALE } from '../i18n/ui';
+
+const { current = 'home', locale = DEFAULT_LOCALE, path } = Astro.props;
+const home = url('/');
+const links = [
+  { id: 'features', icon: 'sparkles', label: t(locale, 'nav.features'), href: `${home}#features` },
+  { id: 'docs', icon: 'book-open', label: t(locale, 'nav.docs'), href: url(localePath(locale, '/docs')) },
+  { id: 'account', icon: 'user', label: t(locale, 'nav.account'), href: url('/account') },
+  { id: 'github', icon: 'github', label: 'GitHub', href: 'https://github.com/FluxaMedia/fluxa' },
+  { id: 'discord', icon: 'discord', label: 'Discord', href: 'https://discord.gg/wan9FeDEfe' },
+];
+const context = { home: '', docs: t(locale, 'nav.docs'), account: t(locale, 'nav.account') }[current as 'home' | 'docs' | 'account'];
+---
+<nav class="nav" aria-label={t(locale, 'nav.main')}>
+  <div class="wrap">
+    {current === 'account' && <span id="panel-menu-slot"></span>}
+    <a class="brand" href={home}>
+      <img src={url('/wordmark.svg')} alt="Fluxa" />
+      {context && <em>{context}</em>}
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label={t(locale, 'nav.menu')}><Icon name="menu" /></button>
+    <div class="nav-menu" id="nav-menu">
+      <div class="nav-links">
+        {links.map(link => <a href={link.href} aria-current={link.id === current ? 'page' : undefined}><Icon name={link.icon} />{link.label}</a>)}
+      </div>
+      {path && <LanguagePicker locale={locale} path={path} />}
+      <a class="btn small" href={`${home}#get-fluxa`}><Icon name="download" />{t(locale, 'nav.get')}</a>
+    </div>
+  </div>
+</nav>
+<script>
+  const nav = document.querySelector('.nav')!;
+  const popups = [['nav-toggle', 'nav-menu'], ['lang-btn', 'lang-menu']].flatMap(([button, panel]) => {
+    const toggle = document.getElementById(button);
+    const menu = document.getElementById(panel);
+    return toggle && menu ? [{ toggle, menu }] : [];
+  });
+  const set = ({ toggle, menu }: (typeof popups)[number], open: boolean) => {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  const closeAll = () => popups.forEach(popup => set(popup, false));
+
+  popups.forEach(popup => popup.toggle.addEventListener('click', () => set(popup, !popup.menu.classList.contains('open'))));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = popups.findLast(popup => popup.menu.classList.contains('open'));
+    if (!open) return;
+    set(open, false);
+    open.toggle.focus();
+  });
+  document.addEventListener('click', event => {
+    const target = event.target as Element;
+    if (!nav.contains(target) || target.closest('a')) closeAll();
+  });
+  nav.addEventListener('focusout', event => {
+    const next = (event as FocusEvent).relatedTarget as Node | null;
+    if (next && !nav.contains(next)) closeAll();
+  });
+  matchMedia('(min-width: 62.01rem)').addEventListener('change', closeAll);
+</script>

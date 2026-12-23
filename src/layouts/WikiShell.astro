@@ -1,0 +1,46 @@
+---
+import '../styles/base.css';
+import '../styles/docs.css';
+import SiteNav from '../components/SiteNav.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Toc from '../components/Toc.astro';
+import Icon from '../components/Icon.astro';
+import { url, localePath } from '../lib/nav';
+import { t, LOCALES, localeList, DEFAULT_LOCALE } from '../i18n/ui';
+
+const { pageTitle, description, locale = DEFAULT_LOCALE, path = '/docs', slug, headings = [], fallback = false, type = 'article' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang={locale} dir={LOCALES[locale].dir} data-base={url('')} data-locale={locale} data-fallback={String(fallback)}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0b0f" />
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={url('/logo.png')} />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/png" sizes="48x48" href={url('/favicon.png')} />
+<link rel="apple-touch-icon" href={url('/logo.png')} />
+{localeList.map(code => (
+  <link rel="alternate" hreflang={code} href={new URL(url(localePath(code, path)), Astro.site)} />
+))}
+<link rel="alternate" hreflang="x-default" href={new URL(url(path), Astro.site)} />
+</head>
+<body>
+<a class="skip-link" href="#main-content">{t(locale, 'a11y.skip')}</a>
+<SiteNav current="docs" locale={locale} path={path} />
+<div class="doc">
+  <Sidebar slug={slug} locale={locale} />
+  <main id="main-content" tabindex="-1">
+    <slot />
+  </main>
+  <Toc headings={headings} locale={locale} />
+</div>
+<button type="button" class="back-to-top" aria-label={t(locale, 'a11y.backToTop')}><Icon name="arrow-up" /></button>
+<script is:inline src={url('/docs-client.js')}></script>
+</body>
+</html>

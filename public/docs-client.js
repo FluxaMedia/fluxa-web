@@ -8,58 +8,17 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function initSidebar() {
-  const btn = document.getElementById('menu-btn');
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('overlay');
-  if (!btn || !sidebar || !overlay) return;
-
-  const close = () => {
-    sidebar.classList.remove('open');
-    overlay.classList.remove('open');
-    document.body.classList.remove('sidebar-locked');
-    btn.setAttribute('aria-expanded', 'false');
-  };
+  const btn = document.getElementById('side-toggle');
+  const tree = document.getElementById('tree');
+  if (!btn || !tree) return;
   btn.addEventListener('click', () => {
-    const open = sidebar.classList.toggle('open');
-    overlay.classList.toggle('open', open);
-    document.body.classList.toggle('sidebar-locked', open);
-    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-expanded', String(tree.classList.toggle('open')));
   });
-  overlay.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-
-  sidebar.querySelectorAll('.nav-group-toggle').forEach(toggle => {
-    toggle.addEventListener('click', () => {
-      const links = toggle.nextElementSibling;
-      const open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-  });
-
-  const active = sidebar.querySelector('.nav-group-links a.active');
-  if (active) active.scrollIntoView({ block: 'center' });
-}
-
-function initTopbarMenu() {
-  for (const [btnId, linksId] of [['docs-nav-toggle', 'docs-top-links'], ['nav-toggle', 'nav-links']]) {
-    const btn = document.getElementById(btnId);
-    const links = document.getElementById(linksId);
-    if (!btn || !links) continue;
-    btn.addEventListener('click', () => {
-      const open = links.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-    });
-  }
-}
-
-function initFaq() {
-  document.querySelectorAll('.faq-q').forEach(q => {
-    q.setAttribute('aria-expanded', 'false');
-    q.addEventListener('click', () => {
-      const item = q.closest('.faq-item');
-      const open = item.classList.toggle('open');
-      q.setAttribute('aria-expanded', String(open));
-    });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !tree.classList.contains('open')) return;
+    tree.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.focus();
   });
 }
 
@@ -95,8 +54,18 @@ function initSearch(input, results) {
 
   let selected = -1;
 
+  function place() {
+    const box = input.getBoundingClientRect();
+    results.style.top = `${box.bottom + 6}px`;
+    results.style.left = `${box.left}px`;
+    results.style.width = `${Math.max(box.width, Math.min(352, window.innerWidth - box.left - 16))}px`;
+  }
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', place);
+
   function render(matches, terms) {
     selected = -1;
+    place();
     if (!matches.length) {
       results.innerHTML =
         '<div class="search-empty">' +
@@ -173,7 +142,7 @@ function initSearch(input, results) {
 }
 
 function initSearchShortcut() {
-  const input = document.getElementById('home-search-input') || document.getElementById('search-input');
+  const input = document.getElementById('search-input');
   if (!input) return;
   document.addEventListener('keydown', e => {
     if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) {
@@ -189,21 +158,6 @@ function initFallbackLinks() {
     const href = a.getAttribute('href');
     if (!href.startsWith(BASE + '/docs/')) return;
     a.setAttribute('href', BASE + PREFIX + href.slice(BASE.length));
-  });
-}
-
-function initLanguagePicker() {
-  const btn = document.getElementById('lang-btn');
-  const menu = document.getElementById('lang-menu');
-  if (!btn || !menu) return;
-  btn.addEventListener('click', e => {
-    e.stopPropagation();
-    const open = menu.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('click', () => {
-    menu.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
   });
 }
 
@@ -245,25 +199,10 @@ function initCopyButtons() {
   });
 }
 
-function initSkipLink() {
-  const main = document.querySelector('.main');
-  if (!main) return;
-  if (!main.id) main.id = 'main-content';
-  const link = document.createElement('a');
-  link.className = 'skip-link';
-  link.href = '#' + main.id;
-  link.textContent = root.dataset.skip || 'Skip to content';
-  document.body.prepend(link);
-}
-
 function initBackToTop() {
-  const btn = document.createElement('button');
-  btn.className = 'back-to-top';
-  btn.type = 'button';
-  btn.setAttribute('aria-label', root.dataset.top || 'Back to top');
-  btn.innerHTML = '<i data-lucide="arrow-up" style="width:16px;height:16px"></i>';
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  document.body.appendChild(btn);
+  const btn = document.querySelector('.back-to-top');
+  if (!btn) return;
+  btn.addEventListener('click', () => window.scrollTo({ top: 0 }));
   window.addEventListener('scroll', () => {
     btn.classList.toggle('show', window.scrollY > 900);
   }, { passive: true });
@@ -281,17 +220,15 @@ function openHashTarget() {
   if (!location.hash) return;
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!target) return;
-  if (target.classList.contains('faq-item')) {
-    target.classList.add('open');
-    target.querySelector('.faq-q')?.setAttribute('aria-expanded', 'true');
-  }
+  const faq = target.closest('details');
+  if (faq) faq.open = true;
   target.scrollIntoView({ block: 'start' });
   target.classList.add('jump-highlight');
   setTimeout(() => target.classList.remove('jump-highlight'), 1600);
 }
 
 function initTocSpy() {
-  const rail = document.querySelector('.toc-rail');
+  const rail = document.querySelector('.toc');
   if (!rail) return;
   const links = new Map(
     [...rail.querySelectorAll('a')].map(a => [decodeURIComponent(a.hash.slice(1)), a])
@@ -309,14 +246,9 @@ function initTocSpy() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initSkipLink();
   initSidebar();
-  initTopbarMenu();
-  initFaq();
   initSearch(document.getElementById('search-input'), document.getElementById('search-results'));
-  initSearch(document.getElementById('home-search-input'), document.getElementById('home-search-results'));
   initSearchShortcut();
-  initLanguagePicker();
   initFallbackLinks();
   initHeadingAnchors();
   initTables();
@@ -325,6 +257,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initTocSpy();
   openHashTarget();
-  if (window.lucide) lucide.createIcons();
 });
 })();

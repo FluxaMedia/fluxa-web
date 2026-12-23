@@ -1,41 +1,36 @@
 ---
-import { docsNav, url, docUrl } from '../lib/nav';
+import Icon from './Icon.astro';
+import { docsNav, url, docUrl, localePath } from '../lib/nav';
 import { t, DEFAULT_LOCALE } from '../i18n/ui';
+import { sectionIcons } from '../lib/sections';
 
 const { slug, locale = DEFAULT_LOCALE } = Astro.props;
 const groups = await docsNav(locale);
 ---
-<aside class="sidebar" id="sidebar">
-  <a class="sidebar-logo" href={url(locale === DEFAULT_LOCALE ? '/docs' : `/${locale}/docs`)}><img src={url('/logo.png')} alt="Fluxa" /><span>{t(locale, 'docs.title')}<small>{t(locale, 'docs.tagline')}</small></span></a>
-  <div class="search-wrap">
-    <i data-lucide="search" class="search-icon"></i>
+<aside class="side">
+  <div class="search">
+    <Icon name="search" />
     <input type="search" id="search-input" placeholder={t(locale, 'docs.search')} aria-label={t(locale, 'docs.searchLabel')} autocomplete="off" />
-    <span class="search-kbd">/</span>
+    <kbd>/</kbd>
   </div>
   <div id="search-results" class="search-results" data-empty={t(locale, 'docs.noMatches')} data-empty-hint={t(locale, 'docs.noMatchesHint')}></div>
-  <nav>
-    {groups.map((group, i) => {
-      const open = group.items.some(item => item.slug === slug) || (!slug && i === 0);
-      return (
-        <>
-          <button type="button" class="nav-group nav-group-toggle" aria-expanded={String(open)}>
-            {t(locale, `section.${group.section}` as const)}
-            <i data-lucide="chevron-down" class="nav-group-chevron"></i>
-          </button>
-          <div class:list={['nav-group-links', open && 'open']}>
-            {group.items.map(item => (
-              <a
-                href={docUrl(locale, item.slug)}
-                class={item.slug === slug ? 'active' : ''}
-                aria-current={item.slug === slug ? 'page' : undefined}
-              >
-                <i data-lucide={item.entry.data.icon} class="nav-icon"></i>{item.entry.data.title}
+  <button type="button" class="side-toggle" id="side-toggle" aria-expanded="false" aria-controls="tree"><Icon name="menu" />{t(locale, 'docs.allPages')}</button>
+  <nav class="tree" id="tree" aria-label={t(locale, 'docs.title')}>
+    <a href={url(localePath(locale, '/docs'))} aria-current={slug ? undefined : 'page'}><Icon name="book-open" />{t(locale, 'docs.home')}</a>
+    {groups.map(group => (
+      <>
+        <p><Icon name={sectionIcons[group.section]} />{t(locale, `section.${group.section}` as const)}</p>
+        <ul>
+          {group.items.map(item => (
+            <li>
+              <a href={docUrl(locale, item.slug)} aria-current={item.slug === slug ? 'page' : undefined}>
+                <Icon name={item.entry.data.icon} />{item.entry.data.title}
                 {!item.translated && <span class="nav-untranslated" title="Not translated yet">EN</span>}
               </a>
-            ))}
-          </div>
-        </>
-      );
-    })}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
   </nav>
 </aside>
