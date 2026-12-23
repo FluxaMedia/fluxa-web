@@ -69,7 +69,7 @@ Her katalog addon'u aramayı desteklemez; bazıları yalnızca ana ekran satırl
 
 ## Uygulama açılışta çöküyor
 
-Sürümler sayfasından en son sürümü yeniden kurun. Sorun güncellemeden sonra başladıysa [GitHub Issues](https://github.com/FluxaMedia/fluxa-desktop/issues) sayfasında benzer raporları kontrol edin.
+Sürümler sayfasından en son sürümü yeniden kurun. Sorun güncellemeden sonra başladıysa [GitHub Issues](https://github.com/FluxaMedia/fluxa/issues) sayfasında benzer raporları kontrol edin.
 
 ## Uygulama yavaş açılıyor
 
@@ -80,5 +80,5 @@ Sürümler sayfasından en son sürümü yeniden kurun. Sorun güncellemeden son
 İnternet bağlantınızı kontrol edin. **Ayarlar → Hesap** bölümünde Nuvio durumuna bakın. Geçici sorunlarda çıkış yapıp tekrar giriş yapmak genellikle yeterlidir.
 
 :::note
-**Sorun devam ederse** işletim sisteminiz, Fluxa sürümünüz ve yaşadığınız sorunun açıklamasıyla [GitHub'da issue açın](https://github.com/FluxaMedia/fluxa-desktop/issues).
+**Sorun devam ederse** işletim sisteminiz, Fluxa sürümünüz ve yaşadığınız sorunun açıklamasıyla [GitHub'da issue açın](https://github.com/FluxaMedia/fluxa/issues).
 :::

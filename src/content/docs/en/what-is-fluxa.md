@@ -12,9 +12,9 @@ badges: ["Desktop", "Android", "Web"]
 A free, open-source media player for desktop, Android, and the web. Connect addons, track what you watch, and build your library. No account required.
 
 [Get started](/docs/getting-started)
-[Download Desktop](https://github.com/FluxaMedia/fluxa-desktop/releases/latest)
-[Download Android](https://github.com/KhooLy/Fluxa/releases/latest)
-[Download webOS](https://github.com/FluxaMedia/fluxa-web/releases/latest)
+[Download Desktop](https://github.com/FluxaMedia/fluxa/releases/latest)
+[Download Android](https://github.com/FluxaMedia/fluxa/releases/latest)
+[Download webOS](https://github.com/FluxaMedia/fluxa/releases/latest)
 
 ## What is Fluxa?
 
@@ -38,14 +38,14 @@ Once an addon is set up, browse catalogs, search for titles, and hit play. Fluxa
 
 | Platform | Download |
 | --- | --- |
-| Windows 10 or later | `.exe installer` |
-| macOS 11 or later | `.dmg (Intel & Apple Silicon)` |
-| Ubuntu / Debian Linux | `.deb package` |
-| Fedora / RHEL Linux | `.rpm package` |
+| Windows 10 or later | `fluxa-x.x.x-windows-x86_64-setup.exe` |
+| macOS 11 or later | `fluxa-x.x.x-macos-arm64.dmg` |
+| Ubuntu / Debian Linux | `fluxa-x.x.x-linux-amd64.deb` |
+| Fedora / RHEL Linux | `fluxa-x.x.x-linux-x86_64.rpm` |
 | Any Linux (portable) | `.AppImage` |
-| Android | `APK via GitHub releases` |
+| Android | `fluxa-x.x.x-android-mobile-arm64-v8a.apk` |
 | Web browser | `No install. Open and go` |
-| LG webOS TVs | `Sideloaded via Developer Mode` |
+| LG webOS TVs | `fluxa-x.x.x-webos-native.ipk` |
 
 ## How it's built
 

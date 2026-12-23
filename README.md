@@ -1,6 +1,6 @@
 # fluxa-docs-web
 
-Landing page, documentation, and account control panel for [Fluxa](https://github.com/FluxaMedia/fluxa-desktop),
+Landing page, documentation, and account control panel for [Fluxa](https://github.com/FluxaMedia/fluxa),
 built with [Astro](https://astro.build) and deployed to GitHub Pages.
 
 ## Layout

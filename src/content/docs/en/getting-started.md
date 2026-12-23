@@ -17,19 +17,19 @@ Grab the file for your platform from the release page and install it.
 
 | Platform | Download |
 | --- | --- |
-| Windows | `Fluxa_x.x.x_x64-setup.exe` |
-| macOS | `Fluxa_x.x.x_universal.dmg` |
-| Ubuntu / Debian | `fluxa_x.x.x_amd64.deb` |
-| Fedora / RHEL | `fluxa-x.x.x-1.x86_64.rpm` |
-| Linux portable | `fluxa_x.x.x_amd64.AppImage` |
-| Android | `fluxa-x.x.x.apk` |
-| LG webOS TV | `fluxa-x.x.x.ipk` |
+| Windows | `fluxa-x.x.x-windows-x86_64-setup.exe` |
+| macOS | `fluxa-x.x.x-macos-arm64.dmg` |
+| Ubuntu / Debian | `fluxa-x.x.x-linux-amd64.deb` |
+| Fedora / RHEL | `fluxa-x.x.x-linux-x86_64.rpm` |
+| Linux portable | `fluxa-x.x.x-linux-x86_64.AppImage` |
+| Android | `fluxa-x.x.x-android-mobile-arm64-v8a.apk` |
+| LG webOS TV | `fluxa-x.x.x-webos-native.ipk` |
 
-**Windows, macOS, Linux:** from the [fluxa-desktop releases page](https://github.com/FluxaMedia/fluxa-desktop/releases/latest). Run the Windows installer and follow the prompts (no admin rights needed); open the macOS .dmg and drag Fluxa into Applications (approve it under System Settings → Privacy & Security → *Open Anyway* if blocked); install the Linux .deb/.rpm with your package manager, or run the .AppImage directly. Mpv is bundled, nothing else to install.
+**Windows, macOS, Linux:** from the [Fluxa releases page](https://github.com/FluxaMedia/fluxa/releases/latest). Run the Windows installer and follow the prompts (no admin rights needed); open the macOS .dmg and drag Fluxa into Applications (approve it under System Settings → Privacy & Security → *Open Anyway* if blocked); install the Linux .deb/.rpm with your package manager, or run the .AppImage directly. Mpv is bundled, nothing else to install.
 
-**Android:** download the APK from the [fluxa-android releases page](https://github.com/KhooLy/Fluxa/releases/latest) and install it. You may need to allow "install unknown apps" for your browser or file manager first.
+**Android:** download the APK from the [Fluxa releases page](https://github.com/FluxaMedia/fluxa/releases/latest) and install it. You may need to allow "install unknown apps" for your browser or file manager first.
 
-**Web / webOS:** the web app needs no install. Open it in any browser. For LG TVs, get the native app from the [fluxa-web releases page](https://github.com/FluxaMedia/fluxa-web/releases/latest) and sideload it via the TV's Developer Mode app. See [webOS install notes](/docs/platform-install#webos) for the full walkthrough.
+**webOS:** for LG TVs, get the native app from the [Fluxa releases page](https://github.com/FluxaMedia/fluxa/releases/latest) and sideload it via the TV's Developer Mode app. See [webOS install notes](/docs/platform-install#webos) for the full walkthrough.
 
 ## First launch
 

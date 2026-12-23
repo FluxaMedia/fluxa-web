@@ -13,23 +13,23 @@ badges: ["Masaüstü", "Android", "Web", "Windows", "macOS", "Linux", "webOS"]
 
 ## İndirme ve kurulum
 
-Platformunuza uygun dosyayı [sürümler sayfasından](https://github.com/FluxaMedia/fluxa-desktop/releases/latest) indirin ve kurun.
+Platformunuza uygun dosyayı [sürümler sayfasından](https://github.com/FluxaMedia/fluxa/releases/latest) indirin ve kurun.
 
 | Platform | Dosya |
 | --- | --- |
-| Windows | `Fluxa_x.x.x_x64-setup.exe` |
-| macOS | `Fluxa_x.x.x_universal.dmg` |
-| Ubuntu / Debian | `fluxa_x.x.x_amd64.deb` |
-| Fedora / RHEL | `fluxa-x.x.x-1.x86_64.rpm` |
-| Taşınabilir Linux | `fluxa_x.x.x_amd64.AppImage` |
-| Android | `fluxa-x.x.x.apk` |
-| LG webOS TV | `fluxa-x.x.x.ipk` |
+| Windows | `fluxa-x.x.x-windows-x86_64-setup.exe` |
+| macOS | `fluxa-x.x.x-macos-arm64.dmg` |
+| Ubuntu / Debian | `fluxa-x.x.x-linux-amd64.deb` |
+| Fedora / RHEL | `fluxa-x.x.x-linux-x86_64.rpm` |
+| Taşınabilir Linux | `fluxa-x.x.x-linux-x86_64.AppImage` |
+| Android | `fluxa-x.x.x-android-mobile-arm64-v8a.apk` |
+| LG webOS TV | `fluxa-x.x.x-webos-native.ipk` |
 
 **Windows, macOS, Linux:** Kurulum dosyasını çalıştırın. macOS engellerse Sistem Ayarları → Gizlilik ve Güvenlik bölümünden **Yine de Aç** seçeneğini kullanın. Linux'ta `.deb` veya `.rpm` paketini paket yöneticinizle kurabilir ya da AppImage'ı doğrudan çalıştırabilirsiniz. mpv oynatıcı uygulamaya dahildir.
 
-**Android:** APK'yı [Android sürümleri sayfasından](https://github.com/KhooLy/Fluxa/releases/latest) indirin. Gerekirse tarayıcınız veya dosya yöneticiniz için bilinmeyen uygulama yükleme iznini açın.
+**Android:** APK'yı [Android sürümleri sayfasından](https://github.com/FluxaMedia/fluxa/releases/latest) indirin. Gerekirse tarayıcınız veya dosya yöneticiniz için bilinmeyen uygulama yükleme iznini açın.
 
-**Web / webOS:** Web uygulaması kurulum gerektirmez; tarayıcıda açmanız yeterlidir. LG TV için yerel uygulamayı [webOS sürümler sayfasından](https://github.com/FluxaMedia/fluxa-web/releases/latest) indirip Developer Mode ile yan yükleyin.
+**webOS:** LG TV için yerel uygulamayı [webOS sürümler sayfasından](https://github.com/FluxaMedia/fluxa/releases/latest) indirip Developer Mode ile yan yükleyin.
 
 ## İlk çalıştırma
 

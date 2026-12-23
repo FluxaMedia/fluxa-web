@@ -12,9 +12,9 @@ badges: ["Masaüstü", "Android", "Web"]
 Masaüstü, Android ve web üzerinde çalışan ücretsiz, açık kaynaklı bir medya oynatıcısıdır. Addon'ları bağlayarak izlediklerinizi takip edebilir ve kütüphanenizi oluşturabilirsiniz. Hesap oluşturmanız gerekmez.
 
 [Başlangıç rehberine git](/docs/getting-started)
-[Masaüstünü indir](https://github.com/FluxaMedia/fluxa-desktop/releases/latest)
-[Android'i indir](https://github.com/KhooLy/Fluxa/releases/latest)
-[webOS'u indir](https://github.com/FluxaMedia/fluxa-web/releases/latest)
+[Masaüstünü indir](https://github.com/FluxaMedia/fluxa/releases/latest)
+[Android'i indir](https://github.com/FluxaMedia/fluxa/releases/latest)
+[webOS'u indir](https://github.com/FluxaMedia/fluxa/releases/latest)
 
 ## Fluxa nedir?
 
@@ -38,14 +38,14 @@ Bir addon kurulduktan sonra kataloglara göz atabilir, başlık arayabilir ve oy
 
 | Platform | İndirme |
 | --- | --- |
-| Windows 10 veya üzeri | `.exe` yükleyici |
-| macOS 11 veya üzeri | `.dmg` (Intel ve Apple Silicon) |
-| Ubuntu / Debian Linux | `.deb` paketi |
-| Fedora / RHEL Linux | `.rpm` paketi |
-| Her Linux dağıtımı | `.AppImage` |
-| Android | GitHub Releases üzerinden APK |
+| Windows 10 veya üzeri | `fluxa-x.x.x-windows-x86_64-setup.exe` |
+| macOS 11 veya üzeri | `fluxa-x.x.x-macos-arm64.dmg` |
+| Ubuntu / Debian Linux | `fluxa-x.x.x-linux-amd64.deb` |
+| Fedora / RHEL Linux | `fluxa-x.x.x-linux-x86_64.rpm` |
+| Her Linux dağıtımı | `fluxa-x.x.x-linux-x86_64.AppImage` |
+| Android | `fluxa-x.x.x-android-mobile-arm64-v8a.apk` |
 | Web tarayıcısı | Kurulum gerekmez |
-| LG webOS TV | Developer Mode ile yan yükleme |
+| LG webOS TV | `fluxa-x.x.x-webos-native.ipk` |
 
 ## İçerik hakkında not
 

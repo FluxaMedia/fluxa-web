@@ -107,5 +107,5 @@ This is a macOS security prompt for apps downloaded outside the App Store. Go to
 This is almost always a GPU driver or video output issue. Make sure your GPU drivers are up to date (especially on AMD/Intel with Mesa, or proprietary NVIDIA drivers). If you're on Wayland, try switching your session to X11 (or vice versa) to see if that resolves it. You can also try a different video output by setting `vo=x11` or `vo=xv` in **Settings → Playback → MPV Options** as a fallback if hardware-accelerated rendering isn't working on your system.
 
 :::note
-**Still stuck?** Open an issue on [GitHub](https://github.com/FluxaMedia/fluxa-desktop/issues) with your OS, Fluxa version (Settings → Advanced → Version), and a description of what happened.
+**Still stuck?** Open an issue on [GitHub](https://github.com/FluxaMedia/fluxa/issues) with your OS, Fluxa version (Settings → Advanced → Version), and a description of what happened.
 :::
