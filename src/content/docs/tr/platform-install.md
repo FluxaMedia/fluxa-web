@@ -33,45 +33,6 @@ Kurulum betiği dağıtımınızı algılar ve doğru paketi kurar. İsterseniz 
 curl -fsSL https://fluxamedia.github.io/fluxa-web/install.sh | sh
 ```
 
-### Paket depoları
-
-Depoyu eklerseniz Fluxa'yı sisteminizin paket yöneticisi diğer uygulamalar gibi yönetir.
-
-**Debian / Ubuntu**
-
-```bash
-curl -fsSL https://fluxamedia.github.io/fluxa-desktop/apt/fluxa-archive-keyring.gpg \
-  | sudo tee /usr/share/keyrings/fluxa-archive-keyring.gpg > /dev/null
-echo 'deb [signed-by=/usr/share/keyrings/fluxa-archive-keyring.gpg] https://fluxamedia.github.io/fluxa-desktop/apt stable main' \
-  | sudo tee /etc/apt/sources.list.d/fluxa-desktop.list
-sudo apt update
-sudo apt install fluxa-desktop
-```
-
-**Fedora / RHEL**
-
-```bash
-sudo rpm --import https://fluxamedia.github.io/fluxa-desktop/rpm/RPM-GPG-KEY-fluxa
-sudo tee /etc/yum.repos.d/fluxa-desktop.repo <<'REPOEOF'
-[fluxa-desktop]
-name=Fluxa Desktop
-baseurl=https://fluxamedia.github.io/fluxa-desktop/rpm/x86_64
-enabled=1
-gpgcheck=1
-gpgkey=https://fluxamedia.github.io/fluxa-desktop/rpm/RPM-GPG-KEY-fluxa
-REPOEOF
-sudo dnf install fluxa-desktop
-```
-
-**openSUSE**
-
-```bash
-sudo rpm --import https://fluxamedia.github.io/fluxa-desktop/rpm/RPM-GPG-KEY-fluxa
-sudo zypper addrepo --refresh https://fluxamedia.github.io/fluxa-desktop/rpm/x86_64 fluxa-desktop
-sudo zypper refresh
-sudo zypper install fluxa-desktop
-```
-
 **Arch Linux**: Fluxa AUR'da [fluxa-desktop-bin](https://aur.archlinux.org/packages/fluxa-desktop-bin) adıyla bulunur.
 
 ```bash

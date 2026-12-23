@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-repo_base='https://fluxamedia.github.io/fluxa-desktop'
+releases='https://github.com/FluxaMedia/fluxa/releases'
 os_id=''
 os_like=''
 
@@ -11,30 +11,34 @@ if [ -r /etc/os-release ]; then
   os_like=${ID_LIKE:-}
 fi
 
+fetch() {
+  if [ "$(uname -m)" != x86_64 ]; then
+    echo "Fluxa for Linux is only built for x86_64." >&2
+    exit 1
+  fi
+  latest=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$releases/latest")
+  tag=${latest##*/}
+  package="fluxa-${tag#v}-$1"
+  dir=$(mktemp -d)
+  trap 'rm -rf "$dir"' EXIT
+  chmod 755 "$dir"
+  curl -fL --progress-bar -o "$dir/$package" "$releases/download/$tag/$package"
+  curl -fsSL "$releases/download/$tag/SHA256SUMS" | grep " $package\$" > "$dir/SHA256SUMS"
+  (cd "$dir" && sha256sum -c SHA256SUMS)
+}
+
 case "$os_id $os_like" in
   *debian*|*ubuntu*|*linuxmint*|*pop*)
-    curl -fsSL "$repo_base/apt/fluxa-archive-keyring.gpg" | sudo tee /usr/share/keyrings/fluxa-archive-keyring.gpg > /dev/null
-    echo "deb [signed-by=/usr/share/keyrings/fluxa-archive-keyring.gpg] $repo_base/apt stable main" | sudo tee /etc/apt/sources.list.d/fluxa-desktop.list > /dev/null
-    sudo apt update
-    sudo apt install -y fluxa-desktop
+    fetch linux-amd64.deb
+    sudo apt-get install -y "$dir/$package"
     ;;
   *fedora*|*rhel*|*centos*|*rocky*|*alma*)
-    sudo rpm --import "$repo_base/rpm/RPM-GPG-KEY-fluxa"
-    sudo tee /etc/yum.repos.d/fluxa-desktop.repo > /dev/null <<REPOEOF
-[fluxa-desktop]
-name=Fluxa Desktop
-baseurl=$repo_base/rpm/x86_64
-enabled=1
-gpgcheck=1
-gpgkey=$repo_base/rpm/RPM-GPG-KEY-fluxa
-REPOEOF
-    sudo dnf install -y fluxa-desktop
+    fetch linux-x86_64.rpm
+    sudo dnf install -y "$dir/$package"
     ;;
-  *opensuse*|*sles*)
-    sudo rpm --import "$repo_base/rpm/RPM-GPG-KEY-fluxa"
-    sudo zypper --non-interactive addrepo --refresh "$repo_base/rpm/x86_64" fluxa-desktop
-    sudo zypper --non-interactive refresh
-    sudo zypper --non-interactive install fluxa-desktop
+  *suse*|*sles*)
+    fetch linux-x86_64.rpm
+    sudo zypper --non-interactive install --allow-unsigned-rpm "$dir/$package"
     ;;
   *arch*|*manjaro*)
     if command -v yay >/dev/null 2>&1; then
@@ -47,7 +51,7 @@ REPOEOF
     fi
     ;;
   *)
-    echo 'This distribution is not supported by the installer. Download an AppImage from https://github.com/FluxaMedia/fluxa/releases/latest' >&2
+    echo "This distribution is not supported by the installer. Download an AppImage from $releases/latest" >&2
     exit 1
     ;;
 esac
