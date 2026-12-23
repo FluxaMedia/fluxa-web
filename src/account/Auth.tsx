@@ -103,7 +103,7 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
   return (
     <main className="auth-wrap">
       <div className="auth-card">
-        <div className="auth-logo"><img src={asset('logo.png')} alt="Fluxa" /></div>
+        <div className="auth-logo"><img src={asset('favicon.svg')} alt="Fluxa" /></div>
         <h1 className="auth-title">
           {tab === 'login' ? 'Sign in to ' : 'Create a '}{COPY[provider].title}{tab === 'signup' && ' account'}
         </h1>
