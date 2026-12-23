@@ -1,8 +1,6 @@
+import GithubSlugger from 'github-slugger';
 import { docsPages } from './nav';
 import { t, type Locale } from '../i18n/ui';
-
-const slugify = (text: string) =>
-  text.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
 
 function plain(md: string) {
   return md
@@ -20,10 +18,13 @@ export async function searchIndex(locale: Locale) {
 
   return pages.map(page => {
     const parts = (page.entry.body ?? '').split(/^## +(.+)$/m);
+    const slugger = new GithubSlugger();
     const sections = [];
     for (let i = 1; i < parts.length; i += 2) {
+      const title = plain(parts[i]);
+      const anchor = slugger.slug(title);
       const content = plain(parts[i + 1] ?? '');
-      if (content) sections.push({ title: parts[i].trim(), anchor: slugify(parts[i]), content });
+      if (content) sections.push({ title, anchor, content });
     }
     return {
       slug: page.slug,
