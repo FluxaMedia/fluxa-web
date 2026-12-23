@@ -27,10 +27,10 @@ Fluxa kendini günceller, yani yalnızca bir kez kurmanız yeterli.
 
 ### Terminalden kurulum
 
-Kurulum betiği dağıtımınızı algılar ve doğru paketi kurar. İsterseniz çalıştırmadan önce [betiği okuyun](https://fluxamedia.github.io/fluxa-web/install.sh).
+Kurulum betiği dağıtımınızı algılar ve doğru paketi kurar. İsterseniz çalıştırmadan önce [betiği okuyun](https://fluxamedia.pages.dev/install.sh).
 
 ```bash
-curl -fsSL https://fluxamedia.github.io/fluxa-web/install.sh | sh
+curl -fsSL https://fluxamedia.pages.dev/install.sh | sh
 ```
 
 **Arch Linux**: Fluxa AUR'da [fluxa-desktop-bin](https://aur.archlinux.org/packages/fluxa-desktop-bin) adıyla bulunur.

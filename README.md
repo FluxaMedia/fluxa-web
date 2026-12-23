@@ -41,9 +41,20 @@ started without translating everything at once.
 
 ## Deployment
 
-Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the site and publishes it to
-GitHub Pages. The workflow checks out full history because the "Updated" date on each page comes from
+The site lives at <https://fluxamedia.pages.dev> (Cloudflare Pages, project `fluxamedia`), with a
+copy on GitHub Pages so older links and the old `install.sh` address keep working.
+
+Pushing to `master` triggers `.github/workflows/deploy.yml`, which publishes to both. The Cloudflare
+job does nothing until the repository has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+secrets. The workflow checks out full history because the "Updated" date on each page comes from
 `git log`.
 
-The site is configured for a project page at `/fluxa-web`. If you move it to a custom domain,
-drop `base` from `astro.config.mjs` and delete the fallback in `src/plugins/remark-fluxa.mjs`.
+To deploy to Cloudflare by hand:
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name fluxamedia --branch master
+```
+
+The build defaults to the root path. `SITE_URL` and `BASE_PATH` override it, which is how the GitHub
+Pages copy is built for `/fluxa-web`.

@@ -29,10 +29,10 @@ Fluxa updates itself, so you only install once.
 
 ### Install from the terminal
 
-The install script detects your distribution and installs the right package. [Read the script](https://fluxamedia.github.io/fluxa-web/install.sh) before running it if you like.
+The install script detects your distribution and installs the right package. [Read the script](https://fluxamedia.pages.dev/install.sh) before running it if you like.
 
 ```bash
-curl -fsSL https://fluxamedia.github.io/fluxa-web/install.sh | sh
+curl -fsSL https://fluxamedia.pages.dev/install.sh | sh
 ```
 
 **Arch Linux**: Fluxa is in the AUR as [fluxa-desktop-bin](https://aur.archlinux.org/packages/fluxa-desktop-bin).
