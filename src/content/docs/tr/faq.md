@@ -60,7 +60,7 @@ Evet. Trakt veya MyAnimeList'i ilk bağladığınızda mevcut izleme geçmişini
 :::
 
 :::faq[İçerikleri indirip çevrim dışı izleyebilir miyim?]
-Hayır. Fluxa çevrim dışı indirmeyi desteklemez; içerikler çevrim içi kaynaklardan canlı oynatılır. Oynatma sırasında bazı veriler önbelleğe alınabilir ancak içeriği daha sonra izlemek üzere kaydedemezsiniz.
+Evet, izin veren kaynaklar için. Kaydettiğiniz içerikler **Kütüphane → İndirilenler** altında görünür. Bazı kaynaklar indirilemez; bu durumda uygulama sizi bilgilendirir.
 :::
 
 :::faq[Fluxa hangi video biçimlerini destekler?]
@@ -118,7 +118,7 @@ Uygulama çevrim dışı açılır; kayıtlı kütüphanenizi ve koleksiyonları
 :::
 
 :::faq[Bir sorunu nasıl bildirir veya öneri gönderirim?]
-[GitHub'da bir issue açın](https://github.com/FluxaMedia/fluxa-desktop/issues). İşletim sisteminizi, Fluxa sürümünüzü (**Ayarlar → Advanced → Version**) ve sorunun açık açıklamasını ekleyin. Oynatma sorunlarında hangi addon'u ve kaynağı kullandığınızı yazmanız çok yardımcı olur.
+[GitHub'da bir issue açın](https://github.com/FluxaMedia/fluxa/issues). İşletim sisteminizi, Fluxa sürümünüzü (**Ayarlar → Advanced → Version**) ve sorunun açık açıklamasını ekleyin. Oynatma sorunlarında hangi addon'u ve kaynağı kullandığınızı yazmanız çok yardımcı olur.
 :::
 
 :::faq[Stremio addon'larını kullanabilir miyim?]

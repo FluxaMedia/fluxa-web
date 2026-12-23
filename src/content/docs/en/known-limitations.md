@@ -17,7 +17,7 @@ Addons are third-party services. They can change, go offline, rate-limit, return
 
 ## Offline use
 
-Fluxa can open locally and show existing local state, but watching requires network access because streams come from online sources. Offline downloads are not currently supported.
+Fluxa can open locally and show existing local state, and play titles you have downloaded. Everything else needs network access because streams come from online sources, and not every source can be downloaded.
 
 ## Platform differences
 

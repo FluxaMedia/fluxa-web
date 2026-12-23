@@ -17,7 +17,7 @@ Addon'lar üçüncü taraf servislerdir. Değişebilir, çevrim dışı kalabili
 
 ## Çevrim dışı kullanım
 
-Fluxa yerel olarak açılabilir ve mevcut yerel durumu gösterebilir; ancak akışlar çevrim içi kaynaklardan geldiği için izlemek için ağ bağlantısı gerekir. Çevrim dışı indirme desteklenmez.
+Fluxa yerel olarak açılabilir ve mevcut yerel durumu gösterebilir; ve indirdiğiniz içerikleri oynatabilir. Diğer her şey için, akışlar çevrim içi kaynaklardan geldiğinden ağ bağlantısı gerekir; ayrıca her kaynak indirilemez.
 
 ## Platform farkları
 

@@ -60,7 +60,7 @@ Go to **Settings → General → Check for updates**. The app shows your current
 :::
 
 :::faq[Can I download content to watch offline?]
-No. Fluxa doesn't support offline downloads. Everything plays live from online sources. The app caches some data while playing, but you can't save content for later.
+Yes, for sources that allow it. Saved titles appear under **Library → Downloads**. Some sources cannot be downloaded, and the app tells you when that is the case.
 :::
 
 :::faq[What video formats does Fluxa support?]
@@ -118,7 +118,7 @@ They're the same app on different platforms. The features, addon support, and sy
 :::
 
 :::faq[How do I report a problem or suggest something?]
-Open an issue on [GitHub](https://github.com/FluxaMedia/fluxa-desktop/issues). Include your OS, your Fluxa version (Settings → Advanced → Version), and a clear description of what happened. For playback issues, mentioning which addon and source you were using helps a lot.
+Open an issue on [GitHub](https://github.com/FluxaMedia/fluxa/issues). Include your OS, your Fluxa version (Settings → Advanced → Version), and a clear description of what happened. For playback issues, mentioning which addon and source you were using helps a lot.
 :::
 
 :::faq[Can I use Stremio addons?]
