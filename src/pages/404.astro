@@ -1,0 +1,32 @@
+---
+import '../styles/base.css';
+import SiteNav from '../components/SiteNav.astro';
+import { url } from '../lib/nav';
+---
+<!DOCTYPE html>
+<html lang="en" data-base={url('')}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0b0f" />
+<title>Page not found · Fluxa</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" sizes="48x48" href={url('/favicon.png')} />
+</head>
+<body>
+
+<SiteNav current="home" />
+
+<main class="wrap missing">
+  <h1>Page not found</h1>
+  <p>This address does not exist. The page may have moved.</p>
+  <p><a class="btn" href={url('/')}>Go to the home page</a> <a class="btn ghost" href={url('/docs/')}>Open the wiki</a></p>
+</main>
+</body>
+</html>
+
+<style>
+  .missing { padding-block: 6rem; text-align: center; }
+  .missing p { margin-block: 1rem; color: var(--soft); }
+  .missing .btn { margin: .25rem; }
+</style>
