@@ -3,9 +3,12 @@ import react from '@astrojs/react';
 import remarkDirective from 'remark-directive';
 import { remarkFluxaDirectives, remarkBaseLinks } from './src/plugins/remark-fluxa.mjs';
 
+const site = process.env.SITE_URL ?? 'https://fluxamedia.pages.dev';
+const base = process.env.BASE_PATH ?? '/';
+
 export default defineConfig({
-  site: 'https://fluxamedia.github.io',
-  base: '/fluxa-web',
+  site,
+  base,
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },
   integrations: [react()],
@@ -19,7 +22,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   markdown: {
-    remarkPlugins: [remarkDirective, remarkFluxaDirectives, remarkBaseLinks],
+    remarkPlugins: [remarkDirective, [remarkBaseLinks, { base }], remarkFluxaDirectives],
     shikiConfig: { theme: 'github-dark-default', wrap: true },
   },
 });

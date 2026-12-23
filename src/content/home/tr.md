@@ -16,10 +16,10 @@ tagline: "Kurulum, addon'lar, oynatma, eşitleme, kütüphane akışları, ayarl
 ## Sık yapılan işler
 
 :::taskcards
-- [İlk addon'unu kur](/docs/addons-catalogs#installing-an-addon). Bir manifest URL'i yapıştır ve içerik satırlarını görünür kıl.
-- [Nuvio eşitlemeyi kur](/docs/sync-accounts#nuvio-cross-device-sync). Kütüphane, profil, koleksiyon ve ilerlemeyi cihazlar arasında hizala.
-- [Koleksiyon oluştur](/docs/library-collections#creating-a-collection). Özel kütüphane bölümleri kur, istersen ana ekrana sabitle.
-- [Oynatma sorunlarını çöz](/docs/troubleshooting#nothing-plays-when-i-press-play). Boş kaynak listesi, takılma, ses ve altyazı için belirtiye göre çözümler.
+- [İlk addon'unu kur](/docs/addons-catalogs#addon-kurma). Bir manifest URL'i yapıştır ve içerik satırlarını görünür kıl.
+- [Nuvio eşitlemeyi kur](/docs/sync-accounts#nuvio-cihazlar-arası-eşitleme). Kütüphane, profil, koleksiyon ve ilerlemeyi cihazlar arasında hizala.
+- [Koleksiyon oluştur](/docs/library-collections#koleksiyon-oluşturma). Özel kütüphane bölümleri kur, istersen ana ekrana sabitle.
+- [Oynatma sorunlarını çöz](/docs/troubleshooting#oynata-bastığımda-hiçbir-şey-olmuyor). Boş kaynak listesi, takılma, ses ve altyazı için belirtiye göre çözümler.
 :::
 
 :::info
