@@ -36,7 +36,6 @@ const titled = (kind: 'movie' | 'show', source: any) =>
 export const mdblist = {
   id: 'mdblist' as const,
   name: 'MDBList',
-  logo: '',
   ready: true,
   who: async (key: string): Promise<string> => {
     const user = await get(key, '/user');

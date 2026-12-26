@@ -132,13 +132,12 @@ function KeySignIn({ side, onDone }: { side: string; onDone: (account: Account) 
   );
 }
 
-function Side({ label, value, other, accounts, locked, base, onPick, onAccount }: {
+function Side({ label, value, other, accounts, locked, onPick, onAccount }: {
   label: string;
   value: ServiceId;
   other: ServiceId;
   accounts: Accounts;
   locked: boolean;
-  base: string;
   onPick: (id: ServiceId) => void;
   onAccount: (id: ServiceId, account?: Account) => void;
 }) {
@@ -147,12 +146,9 @@ function Side({ label, value, other, accounts, locked, base, onPick, onAccount }
   return (
     <section className="side" aria-label={`${label} ${service.name}`}>
       <label htmlFor={`side-${label}`}>{label}</label>
-      <div className="side-pick">
-        {service.logo && <img src={`${base}/${service.logo}`.replace(/\/{2,}/g, '/')} alt="" />}
-        <select id={`side-${label}`} value={value} disabled={locked} onChange={e => onPick(e.target.value as ServiceId)}>
-          {Object.values(SERVICES).map(s => <option key={s.id} value={s.id} disabled={s.id === other}>{s.name}</option>)}
-        </select>
-      </div>
+      <select id={`side-${label}`} value={value} disabled={locked} onChange={e => onPick(e.target.value as ServiceId)}>
+        {Object.values(SERVICES).map(s => <option key={s.id} value={s.id} disabled={s.id === other}>{s.name}</option>)}
+      </select>
       {account ? (
         <div className="side-account">
           <span><Check size={16} /> Connected as <strong>{account.name}</strong></span>
@@ -188,7 +184,7 @@ function Names({ summary, list }: { summary: string; list: string[] }) {
 type Ready = { plan: Plan; from: ServiceId; to: ServiceId; before: Library };
 type Result = { sent: number; missing: number; error?: string };
 
-export default function Transfer({ base }: { base: string }) {
+export default function Transfer() {
   const [from, setFrom] = useState<ServiceId>('trakt');
   const [to, setTo] = useState<ServiceId>('simkl');
   const [accounts, setAccounts] = useState<Accounts>({});
@@ -266,12 +262,12 @@ export default function Transfer({ base }: { base: string }) {
   return (
     <div className="transfer">
       <div className="sides">
-        <Side label="From" value={from} other={to} accounts={accounts} locked={!!work} base={base}
+        <Side label="From" value={from} other={to} accounts={accounts} locked={!!work}
           onPick={id => change(() => setFrom(id))} onAccount={(id, account) => change(() => setAccounts(a => ({ ...a, [id]: account })))} />
         <button type="button" className="swap" aria-label="Swap the two services" disabled={!!work} onClick={() => change(() => { setFrom(to); setTo(from); })}>
           <ArrowLeftRight size={20} />
         </button>
-        <Side label="To" value={to} other={from} accounts={accounts} locked={!!work} base={base}
+        <Side label="To" value={to} other={from} accounts={accounts} locked={!!work}
           onPick={id => change(() => setTo(id))} onAccount={(id, account) => change(() => setAccounts(a => ({ ...a, [id]: account })))} />
       </div>
 

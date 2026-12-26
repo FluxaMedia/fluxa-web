@@ -42,7 +42,6 @@ function addEpisodes(library: Library, row: any, item: Title) {
 export const simkl = {
   id: 'simkl' as const,
   name: 'Simkl',
-  logo: 'logos/simkl.png',
   ready: !!CLIENT_ID,
   start: () => startDevice('Simkl', `${API}/oauth2/device`, { client_id: CLIENT_ID, scope: 'media:read media:write' }),
   finish: (device: DeviceCode, signal: AbortSignal) =>

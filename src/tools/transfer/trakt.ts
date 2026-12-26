@@ -37,7 +37,6 @@ async function pages(token: string, path: string, signal: AbortSignal, seen: (co
 export const trakt = {
   id: 'trakt' as const,
   name: 'Trakt',
-  logo: 'logos/trakt.png',
   ready: !!CLIENT_ID,
   start: () => startDevice('Trakt', `${AUTH}/code`, { client_id: CLIENT_ID }),
   finish: (device: DeviceCode, signal: AbortSignal) =>

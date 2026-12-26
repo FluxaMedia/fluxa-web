@@ -1,10 +1,9 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import Transfer from '../../tools/Transfer';
-import { url } from '../../lib/nav';
 ---
 <ToolLayout title="Move your watch data" description="Copy what you watched, your ratings and your watchlist from one service to another. It only adds. Nothing is deleted or changed.">
-  <Transfer client:only="react" base={url('')} />
+  <Transfer client:only="react" />
   <section class="facts">
     <h2>Good to know</h2>
     <ul>
