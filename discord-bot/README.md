@@ -2,6 +2,16 @@
 
 This is a deterministic Discord support bot for Fluxa. It reads the Markdown files in `../src/content/docs`, extracts FAQ entries and headings at every level, and ranks them with normalized document search. It does not call an LLM or any external AI service.
 
+## Hosted version
+
+`/help` and `/uptime` run without a server: `functions/api/discord.ts` answers them as part of the website on Cloudflare Pages, and the wiki index is rebuilt with every site deploy. After the site is live, run this once from the repository root, and again whenever `src/bot/commands.ts` changes:
+
+```bash
+npm run bot:register
+```
+
+It reads `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` from `discord-bot/.env`, points the Discord application at the website and replaces its slash commands. From then on Discord no longer sends slash commands to the process described below, so `/fluxa` stops working. Prefix commands and mentions still need that process.
+
 ## Features
 
 - `/fluxa question` slash command.
