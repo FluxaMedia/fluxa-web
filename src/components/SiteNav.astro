@@ -35,7 +35,6 @@ const context = { home: '', docs: t(locale, 'nav.docs'), tools: t(locale, 'nav.t
             </button>
             <div class="tools-menu" id="tools-menu">
               {TOOLS.map(tool => <a href={url(tool.href)}><Icon name={tool.icon} />{tool.title}</a>)}
-              <a class="all" href={link.href}>{t(locale, 'nav.allTools')}</a>
             </div>
           </div>
         ) : <a href={link.href} aria-current={link.id === current ? 'page' : undefined}><Icon name={link.icon} />{link.label}</a>)}
