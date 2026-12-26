@@ -1,0 +1,8 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Uptime from '../../tools/Uptime';
+---
+<ToolLayout title="Uptime tracker" description="Something does not load? See if the service behind it is down right now, and how it did in the last 30 days.">
+  <Uptime client:only="react" />
+  <p class="tool-hint uptime-credit">Data from the <a href="https://uptime.ibbylabs.dev" target="_blank" rel="noreferrer">IbbyLabs Uptime Tracker</a> and <a href="https://status.nuvio.tv" target="_blank" rel="noreferrer">Nuvio Status</a>. Fluxa does not run or choose these services.</p>
+</ToolLayout>
