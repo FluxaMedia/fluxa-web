@@ -5,7 +5,7 @@ import { LABELS, findServices, logoUrl, percent, shareUrl, summary } from '../to
 
 const SITE = 'https://fluxamedia.pages.dev';
 const ACCENT = 0xffffff;
-export const COLORS: Record<State, number> = { up: 0x6fd98a, slow: 0xffc24b, down: 0xff7b6b, maintenance: 0x949aa8, unknown: 0x949aa8 };
+export const COLORS: Record<State, number> = { up: 0x6fd98a, slow: 0xffc24b, down: 0xff7b6b, maintenance: 0x9a9a9a, unknown: 0x9a9a9a };
 export const DOTS: Record<State, string> = { up: '🟢', slow: '🟡', down: '🔴', maintenance: '🔧', unknown: '⚪' };
 const CREDIT = { text: 'Data from the IbbyLabs Uptime Tracker and Nuvio Status' };
 const MOST = 20;
