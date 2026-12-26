@@ -13,7 +13,7 @@ badges: ["Nuvio", "Fluxa Sync", "Trakt"]
 | --- | --- | --- |
 | Hesapsız | Hayır | Yerel profiller, addon'lar, oynatma ve kütüphane |
 | Nuvio | Hayır | Profil, kütüphane, ilerleme, addon ve koleksiyonları cihazlar arasında eşitleme |
-| Fluxa Sync | Hayır | Kendi barındırdığınız sunucu üzerinden eşitleme. Bu sitedeki [hesap sayfası](/account) sunucudaki profilleri gösterir. |
+| Fluxa Sync | Hayır | Kendi barındırdığınız sunucu üzerinden eşitleme. Bu sitedeki [hesap sayfası](https://fluxamedia.pages.dev/account) sunucudaki profilleri gösterir. |
 | Trakt | Hayır | Film ve dizi izleme geçmişi, listeler ve scrobbling |
 | MyAnimeList | Hayır | Anime listeleri ve bölüm ilerlemesi |
 | Simkl | Hayır | Film, dizi ve animeyi tek takip hesabında tutma |

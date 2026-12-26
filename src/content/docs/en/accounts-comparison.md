@@ -13,7 +13,7 @@ badges: ["Nuvio", "Fluxa Sync", "Trakt"]
 | --- | --- | --- |
 | No account | No | Local profiles, local addons, local playback, local library. |
 | Nuvio | No | Cross-device Fluxa sync for profiles, library, progress, addons, and collections. |
-| Fluxa Sync | No | Sync through a server you host yourself. The [account page](/account) on this site shows its profiles. |
+| Fluxa Sync | No | Sync through a server you host yourself. The [account page](https://fluxamedia.pages.dev/account) on this site shows its profiles. |
 | Trakt | No | Movies and TV watch history, lists, scrobbling. |
 | MyAnimeList | No | Anime lists and episode progress. |
 | Simkl | No | Movies, TV, and anime in one tracking account. |
