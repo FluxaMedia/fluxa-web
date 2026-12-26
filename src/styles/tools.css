@@ -122,8 +122,11 @@
 .mock-switch { flex: none; width: 2.4rem; height: 1.4rem; border-radius: 999px; background: radial-gradient(circle at 1.7rem 50%, var(--accent-text) .5rem, transparent .55rem) var(--accent); }
 
 @media (max-width: 60rem) {
-  .maker { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .maker-result { position: static; order: -1; }
+  .maker { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .maker-result { display: contents; }
+  .maker-controls { order: 1; }
+  .maker .use { order: 2; }
+  .mock { position: sticky; top: calc(var(--nav-h) + .5rem); z-index: 2; height: 42svh; }
 }
 @media (max-width: 42rem) {
   .tool { padding-block: 1.5rem 4rem; }
