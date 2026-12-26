@@ -138,7 +138,7 @@ Yerel Fluxa kullanımı devam eder. Kurulu addon'lara göz atabilir ve yerel kü
 :::
 
 :::faq[Stremio'dan geçiş yapabilir miyim?]
-Stremio uyumlu addon manifest URL'lerini yeniden kullanabilirsiniz. Stremio hesap verileri ayrıdır; yalnızca belirli bir Fluxa hesabı veya addon entegrasyonu içe aktarmayı destekliyorsa taşınabilir. İzleme geçmişi için Trakt, MyAnimeList veya Simkl'i kullanmak en iyi seçenektir.
+Stremio uyumlu addon manifest URL'lerini yeniden kullanabilirsiniz. Stremio hesap verileri ayrıdır ve içe aktarılmaz. İzleme geçmişi için Trakt, MyAnimeList veya Simkl'i kullanmak en iyi seçenektir.
 :::
 
 :::faq[Önce hangi hesabı oluşturmalıyım?]

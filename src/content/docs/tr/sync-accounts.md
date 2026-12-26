@@ -35,7 +35,7 @@ Bir takip servisini bağladığınızda Fluxa tarayıcıda o servisin giriş say
 
 Nuvio, Fluxa'dan ayrı isteğe bağlı bir eşitleme servisidir. Trakt, MAL ve Simkl yalnızca izleme geçmişini takip ederken Nuvio profilleri, kurulu addon'ları ve sıralarını, kütüphane girişlerini, izlemeye devam durumunu, koleksiyonları ve ilgili ayarları masaüstü ile Android arasında eşitler.
 
-**Ayarlar → Hesap** bölümünden Nuvio'ya bağlanabilir veya hesap oluşturabilirsiniz. Tek cihaz kullanıyorsanız Nuvio isteğe bağlıdır; verileriniz yerel olarak kalır.
+**Ayarlar → Hesap** bölümünden Nuvio'ya bağlanabilir veya hesap oluşturabilirsiniz. Nuvio hesabının kendisini [nuvio.tv](https://nuvio.tv/) üzerinden yönetebilirsiniz. Tek cihaz kullanıyorsanız Nuvio isteğe bağlıdır; verileriniz yerel olarak kalır.
 
 İndirilen uygulama dosyaları, işletim sistemi izinleri, dosya ilişkilendirmeleri ve cihazın GPU davranışı gibi cihaz özelindeki durumlar eşitlenmez. Trakt, MAL ve Simkl parolaları da her servisin kendi bağlantısında kalır.
 

@@ -1,63 +1,24 @@
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { FluxaClient, NuvioClient, StremioClient, friendlyError, saveSession } from './api';
+import { FluxaClient, friendlyError, saveSession } from './api';
 import type { Session } from './api';
 import { Spinner } from './ui';
 
-type Provider = 'fluxa' | 'nuvio' | 'stremio';
 type Tab = 'login' | 'signup';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const COPY: Record<Provider, { title: string; hint: string }> = {
-  fluxa: {
-    title: 'Fluxa Sync',
-    hint: 'Fluxa Sync is self-hosted. Point this at your own instance to sync profiles, library, addons, and settings across your devices.',
-  },
-  nuvio: {
-    title: 'Nuvio',
-    hint: 'Nuvio is a third-party sync service. Same credentials as the ones you use in the desktop and Android apps.',
-  },
-  stremio: {
-    title: 'Stremio',
-    hint: "Your existing Stremio account, over Stremio's public API. Manage the addon collection and library you already have.",
-  },
-};
-
-async function nuvioAuth(tab: Tab, email: string, password: string): Promise<Session> {
-  const r = await (tab === 'login' ? NuvioClient.signIn : NuvioClient.signUp)(email, password);
-  if (!r || !r.access_token) {
-    const notice: Error & { isNotice?: boolean } = new Error('Account created. Confirm your email, then log in.');
-    notice.isNotice = true;
-    throw notice;
-  }
-  return {
-    provider: 'nuvio',
-    email,
-    accessToken: r.access_token,
-    refreshToken: r.refresh_token,
-    expiresAt: Math.floor(Date.now() / 1000) + (r.expires_in || 3600),
-    userId: r.user && r.user.id,
-  };
-}
-
-async function stremioAuth(tab: Tab, email: string, password: string): Promise<Session> {
-  const r = await (tab === 'login' ? StremioClient.login : StremioClient.register)(email, password);
-  return { provider: 'stremio', email: r.email || email, authKey: r.authKey, userId: r.userId };
-}
-
 export default function Auth({ asset, onSignedIn }: { asset: (f: string) => string; onSignedIn: (s: Session) => void }) {
-  const [provider, setProvider] = useState<Provider>('fluxa');
   const [tab, setTab] = useState<Tab>('login');
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [banner, setBanner] = useState<{ text: string; notice: boolean } | null>(null);
+  const [banner, setBanner] = useState('');
 
   const reset = (fn: () => void) => {
     fn();
     setErrors({});
-    setBanner(null);
+    setBanner('');
   };
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -69,7 +30,7 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
     const confirm = String(form.get('confirm') || '');
 
     const next: Record<string, string> = {};
-    if (provider === 'fluxa' && !instance) next.instance = 'Enter your Fluxa Sync address';
+    if (!instance) next.instance = 'Enter your Fluxa Sync address';
     if (!email) next.email = 'Email is required';
     else if (!EMAIL.test(email)) next.email = 'Enter a valid email';
     if (!password) next.password = 'Password is required';
@@ -77,7 +38,7 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
     if (tab === 'signup' && password !== confirm) next.confirm = 'Passwords do not match';
 
     setErrors(next);
-    setBanner(null);
+    setBanner('');
     if (Object.keys(next).length) {
       e.currentTarget.querySelector<HTMLInputElement>('[name="' + Object.keys(next)[0] + '"]')?.focus();
       return;
@@ -85,18 +46,12 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
 
     setBusy(true);
     try {
-      const session =
-        provider === 'fluxa'
-          ? await (tab === 'login' ? FluxaClient.signIn : FluxaClient.signUp)(instance, email, password)
-          : provider === 'nuvio'
-            ? await nuvioAuth(tab, email, password)
-            : await stremioAuth(tab, email, password);
+      const session = await (tab === 'login' ? FluxaClient.signIn : FluxaClient.signUp)(instance, email, password);
       saveSession(session);
       onSignedIn(session);
     } catch (err) {
       setBusy(false);
-      if ((err as { isNotice?: boolean }).isNotice) setBanner({ text: (err as Error).message, notice: true });
-      else setBanner({ text: friendlyError(err), notice: false });
+      setBanner(friendlyError(err));
     }
   }
 
@@ -105,25 +60,23 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
       <div className="auth-card">
         <div className="auth-logo"><img src={asset('favicon.svg')} alt="Fluxa" /></div>
         <h1 className="auth-title">
-          {tab === 'login' ? 'Sign in to ' : 'Create a '}{COPY[provider].title}{tab === 'signup' && ' account'}
+          {tab === 'login' ? 'Sign in to Fluxa Sync' : 'Create a Fluxa Sync account'}
         </h1>
-        <div className="auth-sub">Manage your profiles, addons, and settings from the browser.</div>
+        <div className="auth-sub">See your account and the profiles on your own instance.</div>
 
         <div className="tabs">
           <button aria-pressed={tab === 'login'} disabled={busy} className={tab === 'login' ? 'active' : ''} onClick={() => reset(() => setTab('login'))}>Log in</button>
           <button aria-pressed={tab === 'signup'} disabled={busy} className={tab === 'signup' ? 'active' : ''} onClick={() => reset(() => setTab('signup'))}>Sign up</button>
         </div>
 
-        {banner && <div role={banner.notice ? 'status' : 'alert'} className={banner.notice ? 'auth-notice' : 'auth-error'}>{banner.text}</div>}
+        {banner && <div role="alert" className="auth-error">{banner}</div>}
 
         <form onSubmit={submit} noValidate aria-busy={busy}>
-          {provider === 'fluxa' && (
-            <div className="field">
-              <label htmlFor="auth-instance">Fluxa Sync address</label>
-              <input id="auth-instance" type="text" name="instance" placeholder="sync.example.com" autoComplete="url" spellCheck={false} aria-invalid={!!errors.instance} aria-describedby="instance-error" />
-              <div id="instance-error" className="field-err">{errors.instance}</div>
-            </div>
-          )}
+          <div className="field">
+            <label htmlFor="auth-instance">Fluxa Sync address</label>
+            <input id="auth-instance" type="text" name="instance" placeholder="sync.example.com" autoComplete="url" spellCheck={false} aria-invalid={!!errors.instance} aria-describedby="instance-error" />
+            <div id="instance-error" className="field-err">{errors.instance}</div>
+          </div>
           <div className="field">
             <label htmlFor="auth-email">Email</label>
             <input id="auth-email" type="email" name="email" placeholder="you@example.com" autoComplete="email" aria-invalid={!!errors.email} aria-describedby="email-error" />
@@ -159,7 +112,7 @@ export default function Auth({ asset, onSignedIn }: { asset: (f: string) => stri
           </button>
         </form>
 
-        <div className="auth-hint">{COPY[provider].hint}</div>
+        <div className="auth-hint">Fluxa Sync is self-hosted. Point this at your own instance.</div>
 
       </div>
     </main>

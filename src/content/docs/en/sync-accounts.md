@@ -39,7 +39,7 @@ When you connect a tracking service, Fluxa opens your browser to that service's 
 
 Nuvio is an optional third-party sync service, separate from Fluxa. Unlike Trakt/MAL/Simkl, which only track watch history, Nuvio syncs your whole Fluxa state. Profiles, installed addons and their order, library entries, continue watching, collections, and relevant settings. Between desktop and Android.
 
-To sign in, go to **Settings → Account** and connect your Nuvio account, or create one from the same screen. It's entirely optional. On a single device, or if you don't need your data to follow you, skip it and everything stays stored locally.
+To sign in, go to **Settings → Account** and connect your Nuvio account, or create one from the same screen. Manage the Nuvio account itself on [nuvio.tv](https://nuvio.tv/). It's entirely optional. On a single device, or if you don't need your data to follow you, skip it and everything stays stored locally.
 
 A few things don't sync: downloaded app binaries or installer state, local OS permissions and file associations, device-only playback capabilities like GPU behavior, and other services' passwords (Trakt/MAL/Simkl each keep their own connection per device).
 

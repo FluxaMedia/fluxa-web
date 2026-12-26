@@ -4,7 +4,7 @@ description: "Which accounts are optional, what each one unlocks, and when to us
 section: how-it-works
 icon: "users"
 order: 3
-badges: ["Nuvio", "Stremio", "Trakt"]
+badges: ["Nuvio", "Fluxa Sync", "Trakt"]
 ---
 
 ## Quick comparison
@@ -13,7 +13,7 @@ badges: ["Nuvio", "Stremio", "Trakt"]
 | --- | --- | --- |
 | No account | No | Local profiles, local addons, local playback, local library. |
 | Nuvio | No | Cross-device Fluxa sync for profiles, library, progress, addons, and collections. |
-| Stremio | No | Using a Stremio account from the web account page when supported. |
+| Fluxa Sync | No | Sync through a server you host yourself. The [account page](/account) on this site shows its profiles. |
 | Trakt | No | Movies and TV watch history, lists, scrobbling. |
 | MyAnimeList | No | Anime lists and episode progress. |
 | Simkl | No | Movies, TV, and anime in one tracking account. |

@@ -138,7 +138,7 @@ Local Fluxa usage still works. You can browse with installed addons and use loca
 :::
 
 :::faq[Can I migrate from Stremio?]
-You can reuse Stremio-compatible addon manifest URLs. Stremio account data itself is separate unless a specific Fluxa account page or addon integration supports importing it. Tracking history is best recovered through Trakt, MyAnimeList, or Simkl.
+You can reuse Stremio-compatible addon manifest URLs. Stremio account data itself is separate and is not imported. Tracking history is best recovered through Trakt, MyAnimeList, or Simkl.
 :::
 
 :::faq[Which account should I create first?]
