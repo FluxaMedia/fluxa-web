@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "bot:deploy": "npx wrangler@4.177.0 pages deploy ../../dist/bot --cwd discord-bot/pages --project-name fluxa-bot --branch master",
     "bot:register": "node --env-file=discord-bot/.env scripts/register-bot.ts",
     "dev": "astro dev",
     "build": "astro build",

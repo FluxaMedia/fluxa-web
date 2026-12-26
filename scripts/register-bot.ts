@@ -1,6 +1,6 @@
 import { COMMANDS } from '../src/bot/commands.ts';
 
-const ENDPOINT = 'https://fluxamedia.pages.dev/api/discord';
+const ENDPOINT = 'https://fluxa-bot.pages.dev/api/discord';
 const { DISCORD_TOKEN: token, DISCORD_CLIENT_ID: app, DISCORD_GUILD_ID: guild } = process.env;
 if (!token || !app) throw new Error('DISCORD_TOKEN and DISCORD_CLIENT_ID must be set in discord-bot/.env');
 

@@ -67,3 +67,5 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
       - run: npx wrangler@4.177.0 pages deploy dist --project-name fluxamedia --branch master
         if: env.CLOUDFLARE_API_TOKEN != ''
+      - run: npm run bot:deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''

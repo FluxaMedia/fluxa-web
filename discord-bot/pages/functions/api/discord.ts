@@ -1,6 +1,6 @@
-import type { Answer } from '../../src/bot/docs';
-import { helpReply, serviceChoices, topicChoices, uptimeReply } from '../../src/bot/reply';
-import { cachedBoard } from '../../src/tools/uptime/server';
+import type { Answer } from '../../../../src/bot/docs';
+import { helpReply, serviceChoices, topicChoices, uptimeReply } from '../../../../src/bot/reply';
+import { cachedBoard } from '../../../../src/tools/uptime/server';
 
 const PUBLIC_KEY = '9ddd7551d71e767355ee6ee1dfc37e41069754bd8844e5e9786c7293d549c534';
 const LOCALES = ['en', 'tr'];
@@ -23,7 +23,7 @@ const inTime = <T>(work: Promise<T>) =>
 
 async function answers({ request, env }: Context, locale: string): Promise<Answer[]> {
   const language = LOCALES.find(code => locale.startsWith(code)) ?? 'en';
-  const reply = await env.ASSETS.fetch(new URL(`/bot/${language}.json`, request.url).href);
+  const reply = await env.ASSETS.fetch(new URL(`/${language}.json`, request.url).href);
   return reply.json();
 }
 

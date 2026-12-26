@@ -4,13 +4,15 @@ This is a deterministic Discord support bot for Fluxa. It reads the Markdown fil
 
 ## Hosted version
 
-`/help` and `/uptime` run without a server: `functions/api/discord.ts` answers them as part of the website on Cloudflare Pages, and the wiki index is rebuilt with every site deploy. After the site is live, run this once from the repository root, and again whenever `src/bot/commands.ts` changes:
+`/help` and `/uptime` run without a server: `pages/functions/api/discord.ts` answers them from its own Cloudflare Pages project, `fluxa-bot`. The site build writes the wiki index to `dist/bot`, and the site workflow deploys the bot after the site. To deploy by hand, run `npm run build && npm run bot:deploy` from the repository root.
+
+Run this once from the repository root, and again whenever `src/bot/commands.ts` changes:
 
 ```bash
 npm run bot:register
 ```
 
-It reads `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` from `discord-bot/.env`, points the Discord application at the website and replaces its slash commands. From then on Discord no longer sends slash commands to the process described below, so `/fluxa` stops working. Prefix commands and mentions still need that process.
+It reads `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` from `discord-bot/.env`, points the Discord application at that project and replaces its slash commands. From then on Discord no longer sends slash commands to the process described below, so `/fluxa` stops working. Prefix commands and mentions still need that process.
 
 ## Features
 
