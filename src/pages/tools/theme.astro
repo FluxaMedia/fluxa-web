@@ -1,0 +1,8 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ThemeMaker from '../../tools/ThemeMaker';
+import { url } from '../../lib/nav';
+---
+<ToolLayout title="Theme maker" description="Make Fluxa look the way you like, then copy the theme into the app or share it as a link.">
+  <ThemeMaker client:only="react" base={url('')} />
+</ToolLayout>
