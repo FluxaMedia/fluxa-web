@@ -39,7 +39,8 @@ export async function request(service: string, url: string, init: RequestInit = 
   }
 }
 
-export type DeviceCode = { code: string; userCode: string; url: string; interval: number; expiresAt: number };
+export type Account = { name: string; token: string; profile?: number };
+export type DeviceCode = { code: string; userCode: string; url: string; interval: number; expiresAt: number; nonce?: string };
 
 export async function startDevice(service: string, url: string, form: Record<string, string>): Promise<DeviceCode> {
   const reply = await request(service, url, { method: 'POST', body: new URLSearchParams(form) });

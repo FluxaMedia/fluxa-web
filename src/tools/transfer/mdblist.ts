@@ -1,6 +1,7 @@
 import { chunks, countMissing, emptyLibrary, split, titleOf, watchedBody } from './library';
 import type { Library, Outcome, Part, Plan, Progress } from './library';
 import { request, sleep } from './http';
+import type { Account } from './http';
 
 const API = 'https://api.mdblist.com';
 const RELAY = 'https://fluxamedia.pages.dev/api/mdblist';
@@ -37,12 +38,13 @@ export const mdblist = {
   id: 'mdblist' as const,
   name: 'MDBList',
   ready: true,
+  keeps: ['watched', 'ratings', 'watchlist'] as Part[],
   who: async (key: string): Promise<string> => {
     const user = await get(key, '/user');
     return user.username || user.name;
   },
 
-  async read(key: string, parts: Part[], progress: Progress, signal: AbortSignal): Promise<Library> {
+  async read({ token: key }: Account, parts: Part[], progress: Progress, signal: AbortSignal): Promise<Library> {
     const library = emptyLibrary();
     const load = (path: string, label: string) => pages(key, path, signal, n => progress(`Reading MDBList ${label}: ${n}`));
     if (parts.includes('watched')) {
@@ -66,7 +68,7 @@ export const mdblist = {
     return library;
   },
 
-  async write(key: string, plan: Plan, step: (sent: number, outcome: Outcome) => void, signal: AbortSignal) {
+  async write({ token: key }: Account, plan: Plan, step: (sent: number, outcome: Outcome) => void, signal: AbortSignal) {
     const send = async (path: string, body: object, count: number) => {
       const reply = await request('MDBList', RELAY + path, {
         method: 'POST',

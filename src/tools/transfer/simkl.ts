@@ -1,7 +1,7 @@
 import { chunks, countMissing, emptyLibrary, split, titleOf, watchedBody } from './library';
 import type { Library, Outcome, Part, Plan, Progress, Title } from './library';
 import { request, sleep, startDevice, waitForDevice } from './http';
-import type { DeviceCode } from './http';
+import type { Account, DeviceCode } from './http';
 
 const API = 'https://api.simkl.com';
 const CLIENT_ID: string = import.meta.env.PUBLIC_SIMKL_CLIENT_ID ?? '';
@@ -43,6 +43,7 @@ export const simkl = {
   id: 'simkl' as const,
   name: 'Simkl',
   ready: !!CLIENT_ID,
+  keeps: ['watched', 'ratings', 'watchlist'] as Part[],
   start: () => startDevice('Simkl', `${API}/oauth2/device`, { client_id: CLIENT_ID, scope: 'media:read media:write' }),
   finish: (device: DeviceCode, signal: AbortSignal) =>
     waitForDevice(
@@ -53,7 +54,7 @@ export const simkl = {
     ),
   who: async (token: string): Promise<string> => (await call(token, '/users/settings')).user.name,
 
-  async read(token: string, parts: Part[], progress: Progress, signal: AbortSignal): Promise<Library> {
+  async read({ token }: Account, parts: Part[], progress: Progress, signal: AbortSignal): Promise<Library> {
     const library = emptyLibrary();
     for (const type of ['movies', 'shows', 'anime']) {
       progress(`Reading Simkl ${type}`);
@@ -72,7 +73,7 @@ export const simkl = {
     return library;
   },
 
-  async write(token: string, plan: Plan, step: (sent: number, outcome: Outcome) => void, signal: AbortSignal) {
+  async write({ token }: Account, plan: Plan, step: (sent: number, outcome: Outcome) => void, signal: AbortSignal) {
     const send = async (path: string, body: object, count: number) => {
       const reply = await call(token, path, signal, body);
       step(count, { sent: count, missing: countMissing(reply?.not_found) });

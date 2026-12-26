@@ -1,7 +1,7 @@
 import { chunks, countMissing, emptyLibrary, split, titleOf, watchedBody } from './library';
 import type { Library, Outcome, Part, Plan, Progress } from './library';
 import { request, sleep, startDevice, waitForDevice } from './http';
-import type { DeviceCode } from './http';
+import type { Account, DeviceCode } from './http';
 
 const API = 'https://api.trakt.tv';
 const AUTH = 'https://auth.trakt.tv/oauth/device';
@@ -38,12 +38,13 @@ export const trakt = {
   id: 'trakt' as const,
   name: 'Trakt',
   ready: !!CLIENT_ID,
+  keeps: ['watched', 'ratings', 'watchlist'] as Part[],
   start: () => startDevice('Trakt', `${AUTH}/code`, { client_id: CLIENT_ID }),
   finish: (device: DeviceCode, signal: AbortSignal) =>
     waitForDevice(`${AUTH}/token`, { client_id: CLIENT_ID, code: device.code }, device, signal),
   who: async (token: string): Promise<string> => (await call(token, '/users/settings')).user.username,
 
-  async read(token: string, parts: Part[], progress: Progress, signal: AbortSignal): Promise<Library> {
+  async read({ token }: Account, parts: Part[], progress: Progress, signal: AbortSignal): Promise<Library> {
     const library = emptyLibrary();
     const get = (path: string, label: string) => pages(token, path, signal, n => progress(`Reading Trakt ${label}: ${n}`));
     if (parts.includes('watched')) {
@@ -67,7 +68,7 @@ export const trakt = {
     return library;
   },
 
-  async write(token: string, plan: Plan, step: (sent: number, outcome: Outcome) => void, signal: AbortSignal) {
+  async write({ token }: Account, plan: Plan, step: (sent: number, outcome: Outcome) => void, signal: AbortSignal) {
     const send = async (path: string, body: object, count: number) => {
       const reply = await call(token, path, signal, body);
       step(count, { sent: count, missing: countMissing(reply?.not_found) });

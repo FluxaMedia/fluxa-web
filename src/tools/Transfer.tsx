@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeftRight, Check, Copy, Download, ExternalLink, LoaderCircle, TriangleAlert } from 'lucide-react';
 import { stopped } from './transfer/http';
-import type { DeviceCode } from './transfer/http';
+import type { Account, DeviceCode } from './transfer/http';
 import { plan as compare, planSize } from './transfer/library';
 import type { Library, Part, Plan, Title } from './transfer/library';
 import { mdblist } from './transfer/mdblist';
+import { nuvio } from './transfer/nuvio';
+import type { Profile } from './transfer/nuvio';
 import { simkl } from './transfer/simkl';
 import { trakt } from './transfer/trakt';
+import { ProfilePick } from './ProfilePick';
+import { Logo, ServicePicker } from './ServicePicker';
 import { save } from './save';
 
-const SERVICES = { trakt, simkl, mdblist };
+const SERVICES = { trakt, simkl, nuvio, mdblist };
 type ServiceId = keyof typeof SERVICES;
-type Account = { name: string; token: string };
 type Accounts = Partial<Record<ServiceId, Account>>;
 
 const PARTS: [Part, string, string][] = [
@@ -23,9 +26,10 @@ const PARTS: [Part, string, string][] = [
 const message = (err: unknown) => (err as Error).message || 'Something went wrong. Try again.';
 const plural = (n: number, word: string) => `${n.toLocaleString('en')} ${word}${n === 1 ? '' : 's'}`;
 
-function CodeSignIn({ id, onDone }: { id: 'trakt' | 'simkl'; onDone: (account: Account) => void }) {
+function CodeSignIn({ id, side, onDone }: { id: 'trakt' | 'simkl' | 'nuvio'; side: string; onDone: (account: Account) => void }) {
   const service = SERVICES[id];
   const [device, setDevice] = useState<DeviceCode | null>(null);
+  const [choice, setChoice] = useState<{ token: string; profiles: Profile[] } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
@@ -46,7 +50,11 @@ function CodeSignIn({ id, onDone }: { id: 'trakt' | 'simkl'; onDone: (account: A
       if (control.signal.aborted) return;
       setDevice(started);
       const token = await service.finish(started, control.signal);
-      onDone({ token, name: await service.who(token) });
+      if (service.id !== 'nuvio') return onDone({ token, name: await service.who(token) });
+      const profiles = await service.profiles(token);
+      if (!profiles.length) throw new Error('This Nuvio account has no profiles yet. Create one in Nuvio first.');
+      if (profiles.length > 1 || profiles[0].locked) setChoice({ token, profiles });
+      else onDone({ token, name: profiles[0].name, profile: profiles[0].id });
     } catch (err) {
       if (!stopped(err)) setError(message(err));
       if (!control.signal.aborted) {
@@ -55,6 +63,8 @@ function CodeSignIn({ id, onDone }: { id: 'trakt' | 'simkl'; onDone: (account: A
       }
     }
   };
+
+  if (choice) return <ProfilePick {...choice} side={side} onDone={onDone} />;
 
   if (device) {
     return (
@@ -87,7 +97,7 @@ function CodeSignIn({ id, onDone }: { id: 'trakt' | 'simkl'; onDone: (account: A
 
   return (
     <>
-      <button type="button" className="btn small" disabled={busy} onClick={connect}>{busy ? 'Connecting' : `Connect ${service.name}`}</button>
+      <button type="button" className="btn small" disabled={busy} onClick={connect}><Logo id={id} /> {busy ? 'Connecting' : `Connect ${service.name}`}</button>
       {error && <p className="tool-error" role="alert">{error}</p>}
     </>
   );
@@ -126,7 +136,7 @@ function KeySignIn({ side, onDone }: { side: string; onDone: (account: Account) 
       <p id={`mdblist-hint-${side}`} className="tool-hint">
         Find it in your <a href="https://mdblist.com/preferences/" target="_blank" rel="noreferrer">MDBList preferences</a>.
       </p>
-      <button className="btn small" disabled={busy}>{busy ? 'Connecting' : 'Connect MDBList'}</button>
+      <button className="btn small" disabled={busy}><Logo id="mdblist" /> {busy ? 'Connecting' : 'Connect MDBList'}</button>
       {error && <p className="tool-error" role="alert">{error}</p>}
     </form>
   );
@@ -145,10 +155,13 @@ function Side({ label, value, other, accounts, locked, onPick, onAccount }: {
   const account = accounts[value];
   return (
     <section className="side" aria-label={`${label} ${service.name}`}>
-      <label htmlFor={`side-${label}`}>{label}</label>
-      <select id={`side-${label}`} value={value} disabled={locked} onChange={e => onPick(e.target.value as ServiceId)}>
-        {Object.values(SERVICES).map(s => <option key={s.id} value={s.id} disabled={s.id === other}>{s.name}</option>)}
-      </select>
+      <ServicePicker
+        label={label}
+        value={value}
+        options={Object.values(SERVICES).map(({ id, name }) => ({ id, name, disabled: id === other }))}
+        locked={locked}
+        onPick={onPick}
+      />
       {account ? (
         <div className="side-account">
           <span><Check size={16} /> Connected as <strong>{account.name}</strong></span>
@@ -157,7 +170,7 @@ function Side({ label, value, other, accounts, locked, onPick, onAccount }: {
       ) : value === 'mdblist' ? (
         <KeySignIn side={label} onDone={done => onAccount(value, done)} />
       ) : (
-        <CodeSignIn key={value} id={value} onDone={done => onAccount(value, done)} />
+        <CodeSignIn key={value} id={value} side={label} onDone={done => onAccount(value, done)} />
       )}
     </section>
   );
@@ -188,7 +201,7 @@ export default function Transfer() {
   const [from, setFrom] = useState<ServiceId>('trakt');
   const [to, setTo] = useState<ServiceId>('simkl');
   const [accounts, setAccounts] = useState<Accounts>({});
-  const [parts, setParts] = useState<Part[]>(['watched', 'ratings', 'watchlist']);
+  const [wanted, setWanted] = useState<Part[]>(['watched', 'ratings', 'watchlist']);
   const [ready, setReady] = useState<Ready | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [work, setWork] = useState<'reading' | 'copying' | null>(null);
@@ -218,6 +231,8 @@ export default function Transfer() {
   const source = accounts[from];
   const target = accounts[to];
   const connected = !!source && !!target;
+  const without = (part: Part) => [from, to].find(id => !SERVICES[id].keeps.includes(part));
+  const parts = wanted.filter(part => !without(part));
 
   const check = async () => {
     if (!source || !target) return;
@@ -226,8 +241,8 @@ export default function Transfer() {
     reset();
     setWork('reading');
     try {
-      const have = await SERVICES[from].read(source.token, parts, setStatus, control.signal);
-      const before = await SERVICES[to].read(target.token, parts, setStatus, control.signal);
+      const have = await SERVICES[from].read(source, parts, setStatus, control.signal);
+      const before = await SERVICES[to].read(target, parts, setStatus, control.signal);
       setReady({ plan: compare(have, before, parts), from, to, before });
     } catch (err) {
       if (!stopped(err)) setError(message(err));
@@ -244,7 +259,7 @@ export default function Transfer() {
     setWork('copying');
     setDone(0);
     try {
-      await SERVICES[ready.to].write(target.token, ready.plan, (_, outcome) => {
+      await SERVICES[ready.to].write(target, ready.plan, (_, outcome) => {
         total.sent += outcome.sent;
         total.missing += outcome.missing;
         setDone(total.sent);
@@ -273,16 +288,20 @@ export default function Transfer() {
 
       <fieldset className="parts" disabled={!!work}>
         <legend>What to copy</legend>
-        {PARTS.map(([id, label, hint]) => (
-          <label key={id}>
-            <input
-              type="checkbox"
-              checked={parts.includes(id)}
-              onChange={e => change(() => setParts(e.target.checked ? [...parts, id] : parts.filter(p => p !== id)))}
-            />
-            <span><strong>{label}</strong><small>{hint}</small></span>
-          </label>
-        ))}
+        {PARTS.map(([id, label, hint]) => {
+          const missing = without(id);
+          return (
+            <label key={id} className={missing && 'off'}>
+              <input
+                type="checkbox"
+                checked={parts.includes(id)}
+                disabled={!!missing}
+                onChange={e => change(() => setWanted(e.target.checked ? [...wanted, id] : wanted.filter(p => p !== id)))}
+              />
+              <span><strong>{label}</strong><small>{missing ? `${SERVICES[missing].name} does not keep ratings` : hint}</small></span>
+            </label>
+          );
+        })}
       </fieldset>
 
       {!ready && !result && !work && (
