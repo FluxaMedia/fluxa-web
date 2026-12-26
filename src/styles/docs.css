@@ -20,7 +20,7 @@ body { overflow-x: clip; }
 .search-result:hover, .search-result.selected { background: var(--raised); }
 .search-result-title { font-size: .85rem; font-weight: 700; }
 .search-result-page, .search-result-snippet, .search-empty-sub { font-size: .75rem; color: var(--faint); }
-.search-result mark { background: rgba(255, 180, 92, .22); color: var(--ink); border-radius: .2rem; }
+.search-result mark { background: rgba(255, 255, 255, .22); color: var(--ink); border-radius: .2rem; }
 .search-empty { padding: .9rem; font-size: .85rem; }
 
 .tree > a, .tree li a { display: flex; align-items: center; gap: .6rem; padding: .35rem .6rem; border-radius: .6rem; font-size: .85rem; color: var(--soft); }
@@ -63,7 +63,7 @@ pre:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; }
 h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
 .glossary-link { text-underline-offset: 3px; text-decoration-style: dotted !important; }
 .jump-highlight { animation: flash 1.6s ease-out; }
-@keyframes flash { from { background: rgba(255, 180, 92, .18); } to { background: transparent; } }
+@keyframes flash { from { background: rgba(255, 255, 255, .18); } to { background: transparent; } }
 
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .9rem; }
 table { width: 100%; border-collapse: collapse; font-size: .85rem; }

@@ -3,7 +3,7 @@
 @font-face { font-family: Manrope; src: url(../assets/fonts/manrope-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: Manrope; src: url(../assets/fonts/manrope-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 
-:root { --bg: #0a0b0f; --surface: #14161d; --raised: #1d2029; --line: #262a35; --line-soft: #1f222c; --ink: #f4f5f8; --soft: #c3c6d0; --faint: #949aa8; --accent: #ffb45c; --danger: #ff7b6b; --nav-h: 4rem; color-scheme: dark; }
+:root { --bg: #0a0b0f; --surface: #14161d; --raised: #1d2029; --line: #262a35; --line-soft: #1f222c; --ink: #f4f5f8; --soft: #c3c6d0; --faint: #949aa8; --accent: #fff; --warn: #ffc24b; --danger: #ff7b6b; --nav-h: 4rem; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + .75rem); font-size: clamp(16px, .55vw + 10px, 22px); }
@@ -31,7 +31,7 @@ main:focus { outline: 0; }
 .nav > .wrap { position: relative; display: flex; align-items: center; gap: 1rem; min-height: var(--nav-h); }
 .brand { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
 .brand img { width: auto; height: 1.9rem; }
-.brand em { font-style: normal; font-weight: 700; font-size: .75rem; padding: .1rem .55rem; border-radius: 999px; background: rgba(255, 180, 92, .16); color: var(--accent); }
+.brand em { font-style: normal; font-weight: 700; font-size: .75rem; padding: .1rem .55rem; border-radius: 999px; background: rgba(255, 255, 255, .16); color: var(--accent); }
 .nav-menu { display: flex; flex: 1; align-items: center; gap: 1.4rem; }
 .nav-links { display: flex; gap: 1.4rem; margin-left: auto; font-size: .9rem; font-weight: 600; color: var(--soft); }
 .nav-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; }
