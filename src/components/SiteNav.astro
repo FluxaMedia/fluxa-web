@@ -1,7 +1,9 @@
 ---
+import ServiceNotice from './ServiceNotice.astro';
 import Icon from './Icon.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import { url, localePath } from '../lib/nav';
+import { TOOLS } from '../lib/tools';
 import { t, DEFAULT_LOCALE } from '../i18n/ui';
 
 const { current = 'home', locale = DEFAULT_LOCALE, path } = Astro.props;
@@ -26,16 +28,27 @@ const context = { home: '', docs: t(locale, 'nav.docs'), tools: t(locale, 'nav.t
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label={t(locale, 'nav.menu')}><Icon name="menu" /></button>
     <div class="nav-menu" id="nav-menu">
       <div class="nav-links">
-        {links.map(link => <a href={link.href} aria-current={link.id === current ? 'page' : undefined}><Icon name={link.icon} />{link.label}</a>)}
+        {links.map(link => link.id === 'tools' ? (
+          <div class="tools-picker">
+            <button type="button" class="tools-btn" id="tools-btn" aria-expanded="false" aria-controls="tools-menu" data-current={link.id === current ? '' : undefined}>
+              <Icon name={link.icon} />{link.label}<Icon name="chevron-down" />
+            </button>
+            <div class="tools-menu" id="tools-menu">
+              {TOOLS.map(tool => <a href={url(tool.href)}><Icon name={tool.icon} />{tool.title}</a>)}
+              <a class="all" href={link.href}>{t(locale, 'nav.allTools')}</a>
+            </div>
+          </div>
+        ) : <a href={link.href} aria-current={link.id === current ? 'page' : undefined}><Icon name={link.icon} />{link.label}</a>)}
       </div>
       {path && <LanguagePicker locale={locale} path={path} />}
       <a class="btn small" href={`${home}#get-fluxa`}><Icon name="download" />{t(locale, 'nav.get')}</a>
     </div>
   </div>
 </nav>
+<ServiceNotice />
 <script>
   const nav = document.querySelector('.nav')!;
-  const popups = [['nav-toggle', 'nav-menu'], ['lang-btn', 'lang-menu']].flatMap(([button, panel]) => {
+  const popups = [['nav-toggle', 'nav-menu'], ['tools-btn', 'tools-menu'], ['lang-btn', 'lang-menu']].flatMap(([button, panel]) => {
     const toggle = document.getElementById(button);
     const menu = document.getElementById(panel);
     return toggle && menu ? [{ toggle, menu }] : [];
@@ -46,7 +59,11 @@ const context = { home: '', docs: t(locale, 'nav.docs'), tools: t(locale, 'nav.t
   };
   const closeAll = () => popups.forEach(popup => set(popup, false));
 
-  popups.forEach(popup => popup.toggle.addEventListener('click', () => set(popup, !popup.menu.classList.contains('open'))));
+  popups.forEach(popup => popup.toggle.addEventListener('click', () => {
+    const open = !popup.menu.classList.contains('open');
+    popups.filter(({ menu }) => !menu.contains(popup.toggle)).forEach(other => set(other, false));
+    set(popup, open);
+  }));
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const open = popups.findLast(popup => popup.menu.classList.contains('open'));

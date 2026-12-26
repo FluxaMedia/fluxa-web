@@ -39,6 +39,17 @@ main:focus { outline: 0; }
 .nav-toggle, .panel-menu-btn { display: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .nav-toggle { margin-left: auto; }
 
+.tools-picker { position: relative; }
+.tools-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.tools-btn:hover, .tools-btn[data-current], .tools-btn[aria-expanded='true'] { color: var(--ink); }
+.tools-btn .ic:last-child { width: .9rem; margin-left: -.15rem; transition: transform .15s; }
+.tools-btn[aria-expanded='true'] .ic:last-child { transform: rotate(180deg); }
+.tools-menu { display: none; position: absolute; top: calc(100% + .4rem); left: 50%; width: max-content; padding: .4rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: 0 1rem 3rem rgba(0, 0, 0, .5); transform: translateX(-50%); z-index: 60; }
+.tools-menu.open { display: block; }
+.tools-menu a { display: flex; gap: .7rem; padding: .3rem 1.2rem .3rem .8rem; border-radius: .7rem; color: var(--soft); }
+.tools-menu a:hover { background: var(--raised); color: var(--ink); }
+.tools-menu .all { padding-left: 2.55rem; }
+
 .lang-picker { position: relative; }
 .lang-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: 0 .9rem; border: 0; border-radius: 999px; background: var(--surface); color: var(--soft); font-size: .85rem; font-weight: 600; cursor: pointer; }
 .lang-menu { display: none; position: absolute; top: calc(100% + .4rem); right: 0; min-width: 9rem; padding: .3rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); z-index: 60; }
@@ -52,6 +63,9 @@ main:focus { outline: 0; }
   .nav-menu.open { display: flex; }
   .nav-links { flex-direction: column; gap: 0; margin: 0; font-size: 1rem; }
   .nav-links a { min-height: 2.9rem; }
+  .tools-btn { width: 100%; min-height: 2.9rem; }
+  .tools-btn .ic:last-child { margin-left: auto; }
+  .tools-menu { position: static; width: auto; padding: 0 0 .4rem 1rem; border: 0; background: none; box-shadow: none; transform: none; }
   .lang-menu { right: auto; left: 0; }
 }
 @media (min-width: 112rem) { .wrap { width: min(100% - 8rem, 96rem); } }
