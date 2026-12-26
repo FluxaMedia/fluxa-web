@@ -9,11 +9,12 @@ const home = url('/');
 const links = [
   { id: 'features', icon: 'sparkles', label: t(locale, 'nav.features'), href: `${home}#features` },
   { id: 'docs', icon: 'book-open', label: t(locale, 'nav.docs'), href: url(localePath(locale, '/docs')) },
+  { id: 'tools', icon: 'wrench', label: t(locale, 'nav.tools'), href: url('/tools') },
   { id: 'account', icon: 'user', label: t(locale, 'nav.account'), href: url('/account') },
   { id: 'github', icon: 'github', label: 'GitHub', href: 'https://github.com/FluxaMedia/fluxa' },
   { id: 'discord', icon: 'discord', label: 'Discord', href: 'https://discord.gg/wan9FeDEfe' },
 ];
-const context = { home: '', docs: t(locale, 'nav.docs'), account: t(locale, 'nav.account') }[current as 'home' | 'docs' | 'account'];
+const context = { home: '', docs: t(locale, 'nav.docs'), tools: t(locale, 'nav.tools'), account: t(locale, 'nav.account') }[current as 'home' | 'docs' | 'tools' | 'account'];
 ---
 <nav class="nav" aria-label={t(locale, 'nav.main')}>
   <div class="wrap">

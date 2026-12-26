@@ -5,6 +5,10 @@ on:
     branches: [master]
   workflow_dispatch:
 
+env:
+  PUBLIC_TRAKT_CLIENT_ID: ${{ vars.TRAKT_CLIENT_ID }}
+  PUBLIC_SIMKL_CLIENT_ID: ${{ vars.SIMKL_CLIENT_ID }}
+
 permissions:
   contents: read
   pages: write

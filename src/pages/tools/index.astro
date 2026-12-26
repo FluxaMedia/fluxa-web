@@ -1,0 +1,23 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../lib/nav';
+
+const tools = [
+  { href: '/tools/transfer', icon: 'arrow-left-right', title: 'Move your watch data', text: 'Copy what you watched, your ratings and your watchlist between Trakt, Simkl and MDBList.' },
+  { href: '/tools/theme', icon: 'palette', title: 'Theme maker', text: 'Pick colors, corners and sizes, see them on a Fluxa screen and copy the theme into the app.' },
+];
+---
+<ToolLayout title="Tools" description="Free helpers that run in your browser. No Fluxa account needed." back={false}>
+  <ul class="tool-list">
+    {tools.map(tool => (
+      <li>
+        <a href={url(tool.href)}>
+          <Icon name={tool.icon} />
+          <span><strong>{tool.title}</strong><span>{tool.text}</span></span>
+          <Icon name="chevron-right" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</ToolLayout>
