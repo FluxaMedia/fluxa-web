@@ -1,54 +1,85 @@
 ---
-title: "Addons & Catalogs"
-description: "Addons are the source of everything in Fluxa. Here's how they work and what you can do with them."
-section: core-workflows
-icon: "puzzle"
-order: 1
-badges: ["Addons", "Stremio"]
+title: "Add your sources"
+description: "Connect add-ons or your own media server so Home has something to show."
+section: start
+icon: "blocks"
+order: 4
 ---
 
-## What addons do
+Fluxa shows and plays what your sources give it. You can use add-ons, your own media server, or both.
 
-An addon is a small online service that Fluxa talks to behind the scenes. Different addons do different things. Some bring catalogs of movies and shows, some provide the actual video streams when you press Play, and some add subtitles. Many do more than one of these at once.
+## What add-ons do
 
-You can have as many addons installed as you like. They stack on top of each other, so one addon might show you what to watch and another provides the stream when you pick something.
+An add-on is an online service with a link that ends in `/manifest.json`. One add-on can do one or more of these jobs:
 
-## Installing an addon
+| Job | What you notice in Fluxa |
+| --- | --- |
+| **Catalog** | Rows on Home and results in Search |
+| **Details** | Descriptions, artwork and episode lists |
+| **Streams** | Something to play when you press Play |
+| **Subtitles** | Extra subtitles in the player |
 
-Every addon has a link: a web address that ends in `/manifest.json`. To install one, go to **Settings → Addons**, paste that link into the field, and confirm. The addon shows up in your list right away and its content appears on the home screen immediately.
+To browse **and** play, you need the catalog and stream jobs covered, by one add-on or by several. Fluxa uses the same add-on format as Stremio, so add-ons made for that format work here.
 
-To remove an addon, find it in the addon list in Settings and tap the remove button. To temporarily disable one without removing it, toggle it off in the same list.
-
-### Addon order matters for streams
-
-When you press Play on a title, Fluxa asks all your stream addons at once and combines everything they return. The order your addons are in (which you can change by dragging in Settings → Addons) determines how the source list is sorted. If you have a preferred addon, put it at the top.
-
-## Catalogs
-
-A catalog is a named list of content that an addon exposes. For example "Trending Movies" or "Top Rated Anime". One addon can offer many catalogs.
-
-Each catalog can show up as a row on your home screen. You choose which ones are visible and in what order from **Settings → Home Catalogs**. Turning off a row doesn't remove the addon. It just hides that particular list from your home screen.
-
-### The featured banner
-
-The large banner at the top of the home screen pulls from catalogs you select in **Settings → Hero Catalogs**. It rotates through featured titles from those catalogs. You can disable it entirely from the same settings screen if you prefer to skip straight to the rows.
-
-## Search
-
-The Search screen queries all your addons at the same time and shows you combined results. You can narrow things down with the type filter (Movies or Series) and genre chips above the results.
-
-Your recent searches are saved so you can quickly repeat them. Tap one to search again, or tap the clear button to remove it.
-
-## Discover
-
-Discover lets you browse a single catalog in full, with filters. Choose the catalog from the list at the top, then use the type and genre options to narrow down. It's useful when you want to properly explore one source rather than scrolling through the home screen.
-
-## The detail page
-
-Tapping any title opens its detail page. Here you'll see the synopsis, release year, genres, rating, cast, and trailers. Cast photos and trailers can come from your installed metadata addons. Many addons include this information. If yours don't, you can add a TMDB API key in **Settings → Metadata** as an additional source.
-
-For TV shows, all the seasons and episodes are listed here. You can play any episode directly from this page, add the show to your library, or mark individual episodes as watched.
-
-:::note
-**Cast photos or trailers not showing?** Check if your installed addons provide metadata. If not, adding a free TMDB API key in [Settings → Metadata](/docs/settings) will pull in additional cast and trailer data from The Movie Database.
+:::info
+Fluxa doesn't include, suggest or review add-ons. Get links only from people or services you trust, and only for content you are allowed to watch.
 :::
+
+## Installing an add-on
+
+::preview[Settings → Content → Add-ons. Paste the link and press Install add-on.]{screen="settings" still="settings-addons"}
+
+1. Copy the add-on's link. It looks like this:
+
+```text
+https://example.com/manifest.json
+```
+
+2. In Fluxa, open **Settings → Content → Add-ons**.
+3. Paste the link into **Add-on manifest URL**.
+4. Press **Install add-on**.
+5. Go back to **Home**. If the add-on has catalogs, new rows appear.
+
+:::tip
+**Setting up a TV?** Typing a long link with a remote is slow. If you use a Nuvio account, add the link on your phone or computer and sign in with the same account on the TV.
+:::
+
+## Managing add-ons
+
+Each installed add-on has its own controls in the same place:
+
+- **Switch it off** to stop using it without removing it.
+- **Move it up or down** to change its order, once you have more than one.
+- **Configure** opens the add-on's own settings page, if it has one.
+- **Refresh** loads its latest details.
+- **Rename** changes the name you see.
+- **Delete** removes it.
+
+**Share my watch activity with this addon** tells the add-on what you watch. Leave it off unless the add-on needs it and you trust it.
+
+## Connecting your own media server
+
+If you run Jellyfin, Emby or Plex, open **Settings → Content → Servers**.
+
+**Jellyfin or Emby**
+
+1. Enter the server address, for example `192.168.1.10:8096`.
+2. Enter your username and password for that server.
+3. Press **Connect**.
+
+**Plex**
+
+1. Press **Sign in**.
+2. Enter the code Fluxa shows you on the Plex page.
+
+## Plugins
+
+Plugins are different from add-ons: they are third-party code that runs **inside** Fluxa. You add a repository link under **Settings → Content → Plugins**.
+
+:::warning
+Only add plugins from people you trust. Fluxa limits what a plugin can do, but it can't remove all of the risk. Most people don't need plugins.
+:::
+
+## Next step
+
+[Find and play something](/docs/watching).

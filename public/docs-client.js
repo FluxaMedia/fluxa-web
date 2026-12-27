@@ -1,4 +1,5 @@
 (function () {
+const labels = document.currentScript.dataset;
 const root = document.documentElement;
 const BASE = root.dataset.base || '';
 const LOCALE = root.dataset.locale || 'en';
@@ -216,6 +217,65 @@ function initExternalLinks() {
   });
 }
 
+const PREVIEW_PATIENCE = 60000;
+
+function initPreviews() {
+  document.querySelectorAll('.preview').forEach(figure => {
+    const box = figure.querySelector('.preview-box');
+    const still = box.querySelector('img');
+    const { form, screen } = figure.dataset;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn small';
+    button.textContent = labels.start;
+    figure.querySelector('figcaption').prepend(button);
+
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    figure.querySelector('figcaption').append(status);
+    let stop = null;
+
+    function start() {
+      const frame = document.createElement('iframe');
+      frame.title = still.alt;
+      frame.width = still.getAttribute('width');
+      frame.height = still.getAttribute('height');
+      const fit = new ResizeObserver(() => {
+        frame.style.transform = `scale(${box.clientWidth / frame.width})`;
+      });
+      const close = message => {
+        clearTimeout(timer);
+        fit.disconnect();
+        window.removeEventListener('message', receive);
+        frame.remove();
+        figure.classList.remove('live');
+        button.textContent = labels.start;
+        status.textContent = message;
+        stop = null;
+      };
+      const timer = setTimeout(close, PREVIEW_PATIENCE, labels.failed);
+      const receive = ({ source, data }) => {
+        if (source !== frame.contentWindow || data?.from !== 'fluxa-studio') return;
+        if (data.failed) close(labels.failed);
+        if (!data.ready) return;
+        clearTimeout(timer);
+        status.textContent = '';
+        frame.contentWindow.postMessage({ ask: 'screen', id: 1, route: screen }, new URL(labels.studio).origin);
+        figure.classList.add('live');
+      };
+      window.addEventListener('message', receive);
+      frame.src = `${labels.studio}?form=${form}`;
+      box.append(frame);
+      fit.observe(box);
+      button.textContent = labels.stop;
+      status.textContent = labels.starting;
+      stop = close;
+    }
+
+    button.addEventListener('click', () => (stop ? stop('') : start()));
+  });
+}
+
 function openHashTarget() {
   if (!location.hash) return;
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -254,6 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTables();
   initCopyButtons();
   initExternalLinks();
+  initPreviews();
   initBackToTop();
   initTocSpy();
   openHashTarget();

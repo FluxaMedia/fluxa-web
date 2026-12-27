@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-export const SECTIONS = ['start', 'how-it-works', 'core-workflows', 'operations', 'reference'] as const;
+export const SECTIONS = ['start', 'use', 'help', 'advanced'] as const;
 
 const docs = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/docs' }),

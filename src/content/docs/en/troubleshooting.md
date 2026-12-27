@@ -1,111 +1,86 @@
 ---
-title: "Troubleshooting"
-description: "Common problems and how to fix them."
-section: reference
-icon: "alert-circle"
-order: 3
-badges: ["Fixes", "Desktop", "Android"]
+title: "Fix a problem"
+description: "Find what you see, then try the steps in order."
+section: help
+icon: "wrench"
+order: 2
 ---
 
-## Fast triage
+Try these two things first. They fix a lot:
 
-:::cards
-- [Empty Home](#the-home-screen-is-empty). Cause: no active catalog addons. Fix: install or enable an addon and confirm Home Catalog rows are visible.
-- [No sources](#nothing-plays-when-i-press-play). Cause: no stream addon returned a result. Fix: install a stream addon or try another title/source.
-- [Playback fails](#playback-stops-or-says-try-another-source). Cause: source server, torrent health, or file issue. Fix: switch source from the player.
-- [Sync stopped](#sync-with-trakt-mal-simkl-stopped-working). Cause: expired token or account connection issue. Fix: disconnect and reconnect the service.
-:::
+1. Close Fluxa completely and open it again.
+2. [Check for an update](/docs/updates-releases#check-right-now).
 
-## Nothing plays when I press Play
+## Home is empty
 
-This usually means none of your stream addons returned a source for that title. Check that you have at least one addon installed that provides streams. Not just catalog addons. Verify your internet connection is working. You can test an addon by opening its link directly in a browser; if you get an error page, the addon's server may be down or the link may have changed.
+You need at least one source with a catalog.
 
-## Playback stops or says "try another source"
+1. Open **Settings → Content → Add-ons** and check that an add-on is installed and switched on.
+2. Look at how many catalogs it has. An add-on without catalogs can't fill Home.
+3. Press **Refresh** on the add-on.
 
-The stream you picked ran into a problem. The file may have moved, the server returned an error, or there were too few people sharing the torrent. Tap the source button in the player and pick a different one. Most titles have multiple sources across different addons.
+Nothing installed yet? See [Add your sources](/docs/addons-catalogs).
 
-## Torrents are stuck loading for a long time
+## An add-on won't install
 
-Torrent playback needs enough active peers to start quickly. If it's been on "loading" or "preloading" for more than a couple of minutes, the torrent likely has very few people sharing it. Switch to a different stream source. Ideally a direct link from another addon rather than another torrent of the same file.
+- The link must end in `/manifest.json`.
+- Open the link in a browser. If you don't see a page of text, the add-on is offline or the link is wrong.
+- If the add-on has a setup page, finish it there first and copy the new link.
 
-Some networks (work networks, certain ISPs) block torrent traffic entirely. If torrents never work for you but direct links do, that's likely the cause. A VPN sometimes helps in this case.
+## No sources when I press Play
 
-## The home screen is empty
+- **"No stream addons found"** means none of your add-ons provide anything to play. Catalogs alone aren't enough.
+- **An empty list** means your add-ons have nothing for this title. Try another title to compare.
+- **Press Retry** if an add-on failed to load.
 
-You either haven't installed any addons yet, or all your installed addons are disabled or unreachable. Go to **Settings → Addons** and confirm at least one is installed and switched on. Also check **Settings → Home Catalogs** to make sure some rows are enabled. All rows being hidden will also produce an empty home screen.
+## The video won't start
 
-## Video is choppy or stuttering
+1. Choose another source.
+2. Try a 1080p source instead of 4K.
+3. Try another title. If only one fails, the source is the problem.
+4. Try an [external player](/docs/playback#use-a-different-player).
 
-Try switching to a different stream source. Some sources have more reliable connections than others. Check your internet speed. If the problem persists across sources, try lowering the buffer cache in **Settings → Buffer & Cache**, or experiment with decoder settings in **Settings → Decoder**. On lower-end hardware, H.265/HEVC or AV1 streams may stutter while H.264 ones play fine.
+If Fluxa says P2P streaming is turned off, that source needs it. Pick another one, or turn on **Settings → Playback → Sources → P2P streaming** after reading [what it shares](/docs/privacy-security#turn-things-off).
 
-## No audio during playback
+## The video keeps stopping to load
 
-First check your system volume and the player's volume slider. If the system audio is working but the player is silent, open the audio track menu in the player toolbar and check if a different track is available. Enabling **FFmpeg Audio Decoder** in **Settings → Decoder** fixes audio for some file types that the default decoder doesn't handle correctly.
+1. Choose a smaller file or a lower resolution.
+2. Move closer to your router or use a cable.
+3. Pause for a minute so the video can load ahead.
+4. Raise **Forward buffer** and **Buffer cache** in **Settings → Playback → Video and audio**. This uses more memory.
 
-## Subtitles aren't showing up automatically
+## There is no sound
 
-Check **Settings → Subtitles** and confirm a preferred language is set. If it is and subtitles still don't appear, the title may not have a track in that language available from your addons or embedded in the file. Open the subtitle menu in the player to see what's available and pick one manually.
+1. Open the audio menu in the player and choose another track.
+2. Check the volume in Fluxa and on the device.
+3. On a TV or sound system, set **Settings → Playback → Video and audio → Audio processing** to another option.
 
-## Subtitle text is garbled or showing wrong characters
+## Subtitles are missing or out of time
 
-This usually affects older subtitle formats like SRT with non-Latin text. If multiple subtitle tracks are available, try switching to a different one. External subtitle addons sometimes have better-encoded versions. There's no encoding fix built in, so a different track is the most reliable solution.
+- **Missing:** open the subtitles menu and pick one. If the list is empty, the video has none and you need a subtitle add-on.
+- **Out of time:** see [Subtitles too early or too late](/docs/playback#subtitles-too-early-or-too-late).
 
-## Cast photos and trailers don't appear on detail pages
+## My progress doesn't appear on another device
 
-Cast photos and trailers can come from your installed metadata addons. Many addons include this information. If your current addons don't provide them, you can add a free TMDB API key in **Settings → Metadata** for additional data from The Movie Database. Get a key at [themoviedb.org](https://www.themoviedb.org/settings/api).
+1. Check that both devices use the **same Nuvio account** and the same profile.
+2. Check **Continue Watching source** in **Settings → Account → Services**. It should be the same on both.
+3. Close and reopen Fluxa on the second device.
 
-## Sync with Trakt / MAL / Simkl stopped working
+## A tracker doesn't update
 
-The connection token may have expired. Go to **Settings → Account**, disconnect the service, and reconnect it. The sign-in flow opens in your browser just like when you first connected. Your data stays on the service. Only the connection to Fluxa is reset.
+Open **Settings → Account → Services**, disconnect the service and connect it again. A title is sent as watched only after you pass the **Mark watched at** point, normally 80%.
 
-## After signing in to a tracking service, I wasn't sent back to Fluxa
+## I forgot a profile PIN
 
-This happens when the callback link that sends you back to Fluxa isn't registered with your operating system. On Windows and macOS this registers automatically when you install Fluxa. On Linux, reinstalling or running Fluxa once from the terminal usually fixes it. If it keeps happening, try the sign-in flow again. A second attempt sometimes works after the system has registered the protocol handler.
+If you use a Nuvio account, the device must be online once to unlock the profile. After several wrong tries, wait until the timer ends.
 
-## Episode numbers are wrong for some shows
+## The app looks wrong after I changed the theme
 
-Different addons sometimes use different numbering conventions, which is especially common with anime that aired as split-cour seasons. The catalog addon (which shows the episode list) and the stream addon (which provides the video) may be counting episodes differently. Try a different stream addon for that title and see if the numbers align better.
+Switch the skin off in **Settings → Appearance → Theme**, and press **Reset CSS** if you used Custom CSS.
 
-## Continue Watching shows the wrong position
+## Still stuck?
 
-Clear the progress for that title by opening its detail page and marking it as unwatched, then start fresh. If Nuvio or another sync service is active, the wrong position may have been pushed from another device.
+1. Open **Settings → About → Report a problem**, describe what happened and send it. The app log goes with it.
+2. Or ask on [Discord](https://discord.gg/wan9FeDEfe) or [GitHub](https://github.com/FluxaMedia/fluxa/issues).
 
-## Search returns no results
-
-Not all catalog addons support search. Some only provide home screen rows. Make sure at least one of your installed addons supports search. If you're certain it should work, try a broader search term, and check that the addon is reachable by opening its link in a browser.
-
-## The calendar shows the wrong times for episodes
-
-Fluxa converts episode air times to your local timezone automatically. There's no setting to toggle. If times still look off, it's most likely the addon itself reporting the wrong air time or date for that episode rather than a timezone issue. Try a different catalog addon for that show if it has one, or check the episode's air time on the addon's own site.
-
-## App crashes on startup or won't open
-
-Try reinstalling the latest version from the releases page. If the crash happens after an update, check the GitHub issues page to see if others are reporting the same thing.
-
-## App is slow to start or takes a long time to load
-
-Startup slowness is usually caused by having many addons installed where some take a long time to respond. Go to **Settings → Addons** and disable any addons you rarely use. You can identify the slow one by disabling them one at a time and seeing which removal makes startup faster.
-
-## App is using too much memory or CPU
-
-Disable addons you don't use regularly. Each active addon is polled at startup and during browsing. Lower the buffer cache in **Settings → Buffer & Cache** if memory usage is high during playback. If CPU is spiking during video, the current stream may be using a codec your hardware struggles to decode. Try switching to an H.264 source if available.
-
-## Video plays but colours look washed out or wrong
-
-This typically happens with HDR or Dolby Vision content on a monitor that doesn't support it. Try changing **Dolby Vision Fallback** in **Settings → Decoder**. The available options handle the conversion differently, and one may look better than others on your display.
-
-## Nuvio sync isn't working
-
-Check your internet connection first. Go to **Settings → Account** and check the Nuvio status. It will show if there's a problem. Signing out and back in usually resolves temporary issues.
-
-## macOS says Fluxa is damaged and can't be opened
-
-This is a macOS security prompt for apps downloaded outside the App Store. Go to **System Settings → Privacy & Security**, scroll down to where it mentions Fluxa, and click *Open Anyway*. You only need to do this once.
-
-## On Linux, the video window is black
-
-This is almost always a GPU driver or video output issue. Make sure your GPU drivers are up to date (especially on AMD/Intel with Mesa, or proprietary NVIDIA drivers). If you're on Wayland, try switching your session to X11 (or vice versa) to see if that resolves it. You can also try a different video output by setting `vo=x11` or `vo=xv` in **Settings → Playback → MPV Options** as a fallback if hardware-accelerated rendering isn't working on your system.
-
-:::note
-**Still stuck?** Open an issue on [GitHub](https://github.com/FluxaMedia/fluxa/issues) with your OS, Fluxa version (Settings → Advanced → Version), and a description of what happened.
-:::
+Say which device you use, your Fluxa version, and what you did just before the problem. Remove private links and passwords from screenshots.

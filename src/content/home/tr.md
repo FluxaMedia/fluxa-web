@@ -1,31 +1,37 @@
 ---
 title: "Fluxa Wiki"
-description: "Fluxa dokümantasyonu: başlangıç, sık yapılan işler, sorun giderme, ayarlar, addon'lar, oynatma, eşitleme ve hesap rehberleri."
-tagline: "Kurulum, addon'lar, oynatma, eşitleme, kütüphane akışları, ayarlar ve sorun giderme için buradan başla."
+description: "Fluxa'yı kur, kaynaklarını ekle, bir şey oynat ve sorunları adım adım çöz."
+tagline: "Yeni misin? Beş adımı sırayla izle. Yaklaşık on dakika sürer."
 ---
 
 ## Buradan başla
 
 :::doccards
-- [Fluxa nedir](/docs/what-is-fluxa). Kısa açıklama, platform desteği ve içerik modeli.
-- [Kurulum ve ilk akış](/docs/getting-started). İndir, profil oluştur, addon kur ve bir şey oynat.
-- [Terimler ve kavramlar](/docs/concepts). Addon'lar, kataloglar, manifestler, debrid, Usenet, mpv ve kaynak kalitesi.
-- [Hızlı yanıtlar](/docs/faq). Hesap, addon, oynatma ve kütüphane hakkında sık sorulanlar.
-:::
-
-## Sık yapılan işler
-
-:::taskcards
-- [İlk addon'unu kur](/docs/addons-catalogs#addon-kurma). Bir manifest URL'i yapıştır ve içerik satırlarını görünür kıl.
-- [Nuvio eşitlemeyi kur](/docs/sync-accounts#nuvio-cihazlar-arası-eşitleme). Kütüphane, profil, koleksiyon ve ilerlemeyi cihazlar arasında hizala.
-- [Koleksiyon oluştur](/docs/library-collections#koleksiyon-oluşturma). Özel kütüphane bölümleri kur, istersen ana ekrana sabitle.
-- [Oynatma sorunlarını çöz](/docs/troubleshooting#oynata-bastığımda-hiçbir-şey-olmuyor). Boş kaynak listesi, takılma, ses ve altyazı için belirtiye göre çözümler.
+- [1. Fluxa nedir?](/docs/what-is-fluxa). Ne yapar ve neye ihtiyacın var.
+- [2. Fluxa'yı kur](/docs/platform-install). Bilgisayar, telefon ve TV için adımlar.
+- [3. İlk açılış](/docs/getting-started). Giriş yap veya atla, profil oluştur.
+- [4. Kaynaklarını ekle](/docs/addons-catalogs). Eklenti veya medya sunucunu bağla.
+- [5. Bir şey bul ve oynat](/docs/watching). Afişten oynayan videoya.
 :::
 
 :::info
-**Fluxa içerik sağlamaz.** Uygulama, senin kurduğun addon'lara bağlanır. Ana ekran boşsa veya hiçbir şey oynatılmıyorsa addon rehberi ve sorun giderme sayfasıyla başla.
+**Ana Sayfa boş mu?** Başta bu normaldir. Fluxa'nın kendi içeriği yoktur, bu yüzden [kaynaklarını ekle](/docs/addons-catalogs).
 :::
 
-:::note
-**Başka bir şey mi arıyorsun?** Mimari, gelişmiş oynatma, debrid/Usenet kurulumu, ayar başvurusu, platform notları ve gerisi soldaki menüde konuya göre gruplanmış durumda. İsimle aramak için `/` tuşuna bas.
+## Daha fazlası
+
+:::taskcards
+- [Altyazıyı düzelt, oynatıcıyı kullan](/docs/playback). Dil, zamanlama, ses ve intro atlama.
+- [Kütüphaneni düzenle](/docs/library-collections). Listeler, takvim ve kendi satırların.
+- [Cihazlarını eşitle](/docs/sync-accounts). Profiller, Nuvio ve takip hizmetleri.
+- [Çevrimdışı izle](/docs/downloads). Sonra izlemek için indir.
+- [Görünümü değiştir](/docs/skins). Temalar, renkler ve görünümler.
+:::
+
+## Yardım al
+
+:::taskcards
+- [Sorun gider](/docs/troubleshooting). Gördüğünü bul ve adımları izle.
+- [Sorular ve yanıtlar](/docs/faq). Sık sorulanlara kısa yanıtlar.
+- [Fluxa'yı güncelle](/docs/updates-releases). En yeni sürümü al.
 :::

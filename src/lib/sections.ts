@@ -1,7 +1,6 @@
 export const sectionIcons = {
   start: 'rocket',
-  'how-it-works': 'workflow',
-  'core-workflows': 'list-checks',
-  operations: 'wrench',
-  reference: 'library',
+  use: 'list-checks',
+  help: 'life-buoy',
+  advanced: 'wrench',
 } as const;

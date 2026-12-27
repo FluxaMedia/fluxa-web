@@ -1,28 +1,50 @@
 ---
-title: "Gizlilik ve Güvenlik"
-description: "Fluxa'nın yerelde sakladıkları, üçüncü taraf servislerin gördükleri ve addon güven modeli."
-section: how-it-works
+title: "Gizlilik ve verilerin"
+description: "Cihazında ne kalır, nereye ne gönderilir ve nasıl kapatılır."
+section: help
 icon: "shield-check"
 order: 4
-badges: ["Gizlilik", "Güvenlik"]
 ---
 
-## Yerel veriler
+## Cihazında kalanlar
 
-Fluxa uygulama ayarlarını, profilleri, kurulu addon URL'lerini, kütüphane girişlerini, koleksiyonları ve oynatma ilerlemesini cihazınızda saklar. Platform yolları için [Veri Konumları](/docs/data-locations) sayfasına bakın.
+Profillerin, ayarların, eklenti bağlantıların, kütüphanen, ilerlemen ve indirdiklerin kullandığın cihazda saklanır. Nuvio hesabın yoksa orada kalır.
 
-## Üçüncü taraf servisler
+## Kime ne gönderilir?
 
-Addon'lar katalog, metadata, akış veya altyazı sağlamak için gereken istekleri görür. Takip servisleri eşitlediğiniz başlıkları görür. Nuvio, Fluxa cihazlar arası eşitlemesi için gereken hesap verilerini görür. Debrid ve Usenet sağlayıcıları, yapılandırdığınız addon'un onlar adına yaptığı API isteklerini görür.
+| Kim | Ne alır | Ne zaman |
+| --- | --- | --- |
+| Eklentilerin | Yanıt verebilmek için açtığın içeriği | Gezinirken veya oynatırken |
+| Nuvio | Profiller, eklentiler, kütüphane ve ilerleme | Yalnızca giriş yaparsan |
+| Trakt, Simkl, AniList, MDBList | İzlediklerin | Yalnızca bağlarsan |
+| Discord | Discord profilinde gösterilen, izlediğin içerik | Bilgisayarda, Discord açıksa |
+| Fluxa geliştiricileri | Çökme ve hata raporları | Bir şey ters gittiğinde |
+| GitHub | En yeni sürüm için bir istek | Fluxa güncelleme denetlerken |
 
-## Addon güven modeli
+## Kapatmak istersen
 
-:::warning
-**Yalnızca güvendiğiniz addon'ları kurun.** Addon'lar uzak servislerdir. Fluxa onları çağırabilir ancak ne kaydettiklerini, ne kadar süre çevrim içi kalacaklarını veya hangi kaynakları döndüreceklerini kontrol edemez.
+- **Çökme raporları:** **Ayarlar → Hakkında → Çökme raporları**
+- **Discord durumu:** **Ayarlar → Genel → Discord Rich Presence'ı Etkinleştir**
+- **Güncelleme denetimi:** **Ayarlar → Hakkında → Güncelleme denetimi**
+- **Takip hizmetleri:** **Ayarlar → Hesap → Hizmetler** bölümünden bağlantıyı kes
+
+:::note
+**Kişiden kişiye (P2P) kaynaklar hakkında:** bazı eklentiler, bir sunucu yerine başka insanlardan gelen kaynaklar sunar. Böyle bir kaynağı oynatır veya indirirken o kişiler IP adresini görebilir. Bunu istemiyorsan **Ayarlar → Oynatma → Kaynaklar → P2P Yayını** seçeneğini kapat. Fluxa o zaman bu kaynakları oynatmaz ve indirmez.
 :::
 
-Tanıdığınız geliştirici veya toplulukların addon bağlantılarını tercih edin. Bir addon API anahtarı istiyorsa bu anahtarın hangi servise gönderildiğini anlayın.
+## Güvende kal
 
-## Token'lar ve API anahtarları
+- Eklenti, plugin ve görünümleri yalnızca güvendiğin kişilerden yükle.
+- Bazı eklenti bağlantıları kişisel bir anahtar içerir. **Onlara şifre gibi davran**; herkese açık yerlerde veya ekran görüntülerinde paylaşma.
+- Bir anahtar sızarsa o hizmetin sitesinden yenisini oluştur.
+- Gizli kalmasını istediğin profillere PIN koy.
 
-Servis token'ları ve API anahtarları parola gibi korunmalıdır. Bunları rastgele sayfalara yapıştırmayın. Bir anahtar sızarsa sağlayıcı panelinden iptal edip yenisini oluşturun.
+## Verilerin nerede saklanır?
+
+| Sistem | Klasör |
+| --- | --- |
+| Windows | `%APPDATA%\com.fluxa.desktop\fluxa` |
+| macOS | `~/Library/Application Support/com.fluxa.desktop/fluxa` |
+| Linux | `~/.local/share/com.fluxa.desktop/fluxa` |
+
+Yedek almak için Fluxa'yı kapat ve klasörü kopyala. Klasörü silmek uygulamayı sıfırlar. Telefon ve TV'lerde uygulamanın verilerini temizle veya uygulamayı kaldır.

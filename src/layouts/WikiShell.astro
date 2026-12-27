@@ -6,6 +6,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Toc from '../components/Toc.astro';
 import Icon from '../components/Icon.astro';
 import { url, localePath } from '../lib/nav';
+import { STUDIO_URL } from '../tools/skin/studio';
 import { t, LOCALES, localeList, DEFAULT_LOCALE } from '../i18n/ui';
 
 const { pageTitle, description, locale = DEFAULT_LOCALE, path = '/docs', slug, headings = [], fallback = false, type = 'article' } = Astro.props;
@@ -42,6 +43,6 @@ const { pageTitle, description, locale = DEFAULT_LOCALE, path = '/docs', slug, h
   <Toc headings={headings} locale={locale} />
 </div>
 <button type="button" class="back-to-top" aria-label={t(locale, 'a11y.backToTop')}><Icon name="arrow-up" /></button>
-<script is:inline src={url('/docs-client.js')}></script>
+<script is:inline src={url('/docs-client.js')} data-studio={STUDIO_URL} data-start={t(locale, 'preview.start')} data-starting={t(locale, 'preview.starting')} data-stop={t(locale, 'preview.stop')} data-failed={t(locale, 'preview.failed')}></script>
 </body>
 </html>

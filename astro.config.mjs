@@ -22,7 +22,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   markdown: {
-    remarkPlugins: [remarkDirective, [remarkBaseLinks, { base }], remarkFluxaDirectives],
+    remarkPlugins: [remarkDirective, [remarkBaseLinks, { base }], [remarkFluxaDirectives, { base }]],
     shikiConfig: { theme: 'github-dark-default', wrap: true },
   },
 });

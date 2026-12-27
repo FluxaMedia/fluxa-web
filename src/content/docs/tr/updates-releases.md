@@ -1,35 +1,35 @@
 ---
-title: "Güncellemeler ve Sürümler"
-description: "Fluxa güncellemeleri, resmi sürümler ve sorunlu bir güncellemeden sonra yapılacaklar."
-section: operations
-icon: "package"
-order: 3
-badges: ["Güncellemeler", "Sürümler"]
+title: "Fluxa'yı güncelle"
+description: "Her cihazda güncellemeler nasıl gelir ve elle nasıl kurulur."
+section: help
+icon: "arrow-up-circle"
+order: 1
 ---
 
-## Resmi indirmeler
+## Cihazın nasıl güncellenir?
 
-Fluxa sitesindeki resmi GitHub sürüm bağlantılarını kullanın. Dağıtıcıya güvenmiyorsanız üçüncü taraf sitelerden yeniden yüklenmiş kurulum dosyalarını indirmeyin.
-
-## Platformlara göre güncelleme
-
-| Platform | Güncelleme yöntemi |
+| Cihaz | Yapman gereken |
 | --- | --- |
-| Windows | En son yükleyiciyi indirin veya varsa uygulama içi güncellemeyi kullanın. |
-| macOS | En son DMG'den uygulamayı değiştirin; sorulursa Gatekeeper'ı onaylayın. |
-| Linux | Dağıtımınıza uygun yeni DEB/RPM/AppImage paketini kurun. |
-| Android | Resmi sürüm sayfasındaki en son APK'yı kurun. |
-| Web | Sayfayı yenileyin; her zaman en güncel derleme sunulur. |
-| webOS | Developer Mode ile resmi sürüm sayfasındaki en son `.ipk` paketini yan yükleyin. |
+| Windows, macOS, Linux | Güncelleme hazır olunca Fluxa haber verir. **İndir ve Kur**'u seç. |
+| Android ve Android TV | Aynı şekilde. Android kurulumu onaylamanı ister. |
+| iPhone ve iPad | SideStore veya AltStore'dan güncelle. |
+| Apple TV, LG TV | Yeni dosyayı indir ve [yeniden kur](/docs/platform-install). |
+| Samsung TV | Hakkında bölümünde güncelleme düğmesi varsa onu kullan. Yoksa yeni dosyayı yeniden kur. |
 
-## Sürümünüzü kontrol etme
+Linux'ta `.deb` veya `.rpm` kurulumunu güncellerken şifren sorulur.
 
-Sürümü Ayarlar'dan kontrol edin. Hata bildirirken sürüm numarasını, platformu, kurulum paketi türünü ve sorunun güncellemeden sonra başlayıp başlamadığını belirtin.
+## Hemen kontrol et
 
-## Sorunlu bir güncellemeden sonra
+1. **Ayarlar → Hakkında** bölümünü aç.
+2. Sürüm numarasına bak.
+3. **Güncellemeleri denetle**'ye bas.
 
-1. Uygulamayı ve cihazınızı yeniden başlatın.
-2. Varsa en son yama sürümünü kurun.
-3. Yeni eklediğiniz addon'ları geçici olarak kapatın.
-4. Sürüm düşürmeyi denemeden önce verilerinizi yedekleyin.
-5. Günlükler ve platform bilgilerinizle GitHub'da issue açın.
+Aynı sayfadaki **Güncelleme denetimi** ile otomatik denetimi kapatabilirsin.
+
+## Elle güncelle
+
+[Sürüm sayfasından](https://github.com/FluxaMedia/fluxa/releases/latest) en yeni dosyayı indir ve eskisinin üzerine kur. Profillerin ve ayarların kalır.
+
+## Neler değişti?
+
+Her sürümün değişiklikleri [sürümler sayfasında](https://github.com/FluxaMedia/fluxa/releases) listelenir.

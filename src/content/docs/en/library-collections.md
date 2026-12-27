@@ -1,42 +1,50 @@
 ---
-title: "Library & Collections"
-description: "Save titles, track progress, and organise everything the way you want."
-section: core-workflows
-icon: "bookmark"
-order: 5
-badges: ["Library", "Nuvio"]
+title: "Library and collections"
+description: "Save titles, follow new episodes and build your own rows for Home."
+section: use
+icon: "library"
+order: 2
 ---
 
-## My List
+## Save a title
 
-On any title's detail page, there's an **Add to Library** button. Tap it and that title is saved to your watchlist, visible in the Library screen under *My List*. Tap again to remove it.
+Press the **bookmark** button on a title's page. You can also open the menu on any poster and choose **Add to Watchlist**.
 
-If you have Trakt, MAL, or Simkl connected, adding or removing a title from your list updates those services automatically too.
+| Device | How to open the menu |
+| --- | --- |
+| Computer | Right-click the poster |
+| Phone | Press and hold the poster |
+| TV | Hold OK, or press Menu |
 
-## Continue Watching
+The same menu has **Mark as watched**, **Details** and **Remove from Continue Watching**.
 
-Fluxa saves your playback position every time you watch something. The *Continue Watching* row at the top of the home screen and Library screen shows everything you've started but not finished, with a progress bar on each poster. Tap one to pick up right where you left off.
+## The Library screen
 
-Once you finish something, roughly the last ten percent of a movie or episode, it gets marked as watched and leaves Continue Watching. For a series, the next episode moves into your queue automatically.
+::preview[Library, with the list and sorting at the top.]{screen="library"}
+
+Use the buttons at the top to show only movies or series, change the order, or type in **Filter** to find a title. When your titles have a status such as *Watching*, *Completed*, *On hold* or *Dropped*, you can pick that list too.
+
+If you connected a tracker such as Trakt, you can show its library here instead. See [which library Fluxa shows](/docs/sync-accounts#choose-what-fluxa-shows).
+
+## Calendar
+
+Open **Library** and choose **Calendar** to see when new episodes of your shows come out. Select a day to see its episodes. On a computer, press `4` to go there directly.
 
 ## Collections
 
-Collections are a way to build your own curated sections inside Fluxa. Each collection shows up as a tab in the Library screen, and you can optionally pin one to the top of your home screen so it always stays visible.
-
-A collection is made up of **folders**. Each folder is backed by a catalog from one of your addons, so the content stays live and up to date. It's not a static list of titles you've hand-picked.
+A collection is a row of folders on Home, and each folder holds titles from sources you pick. For example, a "Family" collection could have folders for cartoons and for films.
 
 ### Creating a collection
 
-Tap **+ New Collection** in the Library screen. Give it a name, optionally add a cover image, and decide whether you want it pinned above Continue Watching on the home screen. Then add folders to it.
+1. Open **Settings → Content → Collections**.
+2. Under **New collection**, type a name and press **Add**.
+3. Open the collection and choose **Add folder**. Give the folder a name.
+4. Add at least one **source** to the folder: a catalog from one of your add-ons, a TMDB list or a Trakt list.
+5. Press **Save folder**.
+6. Make sure **Show on Home** is on.
 
-### Adding folders
+You can also change the tile shape, add a cover image or emoji, and use **Pin to top** to put the collection above the other rows.
 
-Inside a collection, tap **Add folder**. Each folder needs a name and a catalog. You pick the catalog from your installed addons. You can also filter the catalog to a specific genre if you only want to see action movies or romance anime, for example.
+### Sharing a collection
 
-You can also choose how the posters look: **Poster** (tall, portrait-style), **Square**, or **Wide** (landscape). A collection can hold up to ten folders.
-
-### Backing up and sharing collections
-
-You can export your collections as a file from the Advanced section of the collection editor, and import them back later or on another device. There's also a *Copy JSON* option if you want to share a single collection with someone. They paste it in on their end to import it.
-
-If you use Nuvio sync, collections are backed up automatically and sync across all your devices.
+**Export** gives you the collection as text (JSON) to save or send. To add one, paste its text or link under **Import**.

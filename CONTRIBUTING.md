@@ -19,7 +19,7 @@ Each file starts with a small block of metadata:
 ---
 title: "Playback"
 description: "How Fluxa plays a stream, and what to change when it does not."
-section: "Core workflows"
+section: use
 icon: "play-circle"
 order: 3
 badges: ["Desktop", "Android", "mpv"]
@@ -30,7 +30,7 @@ badges: ["Desktop", "Android", "mpv"]
 | --- | --- | --- |
 | `title` | yes | Page heading and sidebar label |
 | `description` | yes | Subtitle under the heading, plus the meta description and search snippet |
-| `section` | yes | Sidebar group. One of: Start, How it works, Core workflows, Operations, Reference |
+| `section` | yes | Sidebar group. One of: `start`, `use`, `help`, `advanced` |
 | `icon` | no | Any [Lucide](https://lucide.dev/icons) icon name |
 | `order` | no | Position inside the sidebar group, lowest first |
 | `badges` | no | Small tags shown under the heading |
@@ -50,7 +50,7 @@ what search results link to, so give them meaningful names.
 Link to other docs pages with an absolute path, without the `.md`:
 
 ```markdown
-See [Troubleshooting](/docs/troubleshooting) or jump to [webOS install](/docs/platform-install#webos).
+See [Troubleshooting](/docs/troubleshooting) or jump to [LG TV install](/docs/platform-install#lg-tv-webos).
 ```
 
 ## Callouts
@@ -98,6 +98,19 @@ For a page that mostly points elsewhere, a list of links inside `:::cards` rende
 
 The text after the em dash becomes the card description.
 
+## App previews
+
+Show a screen of the app with one line:
+
+```markdown
+::preview[The Home screen, filled with demo titles.]{screen="home" form="tv"}
+```
+
+The page shows a still image and a **Try it live** button that runs the real interface with demo titles.
+`screen` is `home`, `detail`, `library`, `discover` or `settings`; `form` is `desktop` (default), `tv` or
+`mobile`. The still is `public/wiki-media/<form>-<screen>.webp`; set `still="name"` to use another file
+from that folder.
+
 ## Adding a new page
 
 1. Create `src/content/docs/your-page.md`.
@@ -140,7 +153,7 @@ exactly as they are — `section` is a key that maps to a translated label, not 
 ---
 title: "Oynatma"
 description: "Fluxa bir akışı nasıl oynatır ve oynatmadığında ne değiştirmelisin."
-section: core-workflows   # do not translate
+section: use              # do not translate
 icon: "play-circle"       # do not translate
 order: 3                  # do not translate
 badges: ["Masaüstü", "Android", "mpv"]
@@ -152,7 +165,7 @@ the locale prefix is added automatically, so a Turkish page links to `/tr/docs/p
 Directive names stay in English (`:::warning`, `:::faq[...]`); only the text inside them is translated.
 
 Heading anchors come from the translated heading text, so a cross-page link to a specific section
-(`/docs/platform-install#webos`) resolves against the English heading until that page is translated too.
+(`/docs/platform-install#lg-tv-webos`) resolves against the English heading until that page is translated too.
 Translate whole pages rather than half of one, and this stays consistent.
 
 ## Checking what needs work

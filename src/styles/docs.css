@@ -91,14 +91,6 @@ tr:last-child td { border-bottom: 0; }
 .faq[open] summary .ic { transform: rotate(180deg); }
 .faq > :last-child { padding-bottom: 1rem; }
 
-.ui-shot { border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; background: var(--surface); }
-.ui-shot-bar { display: flex; align-items: center; gap: .5rem; padding: .7rem .9rem; border-bottom: 1px solid var(--line-soft); font-size: .75rem; color: var(--faint); }
-.ui-shot-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--line); }
-.ui-shot-body { padding: 1.1rem; }
-.ui-shot-hero { height: 7rem; margin-bottom: .9rem; border-radius: .6rem; background: var(--raised); }
-.ui-shot-row-title { width: 8rem; height: .5rem; margin-bottom: .6rem; border-radius: 999px; background: var(--line); }
-.ui-shot-posters { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
-.ui-shot-poster { aspect-ratio: 2 / 3; border-radius: .45rem; background: var(--raised); }
 
 .pager { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 3rem; }
 .pager a { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem; border-radius: 1rem; background: var(--surface); color: var(--ink); font-weight: 700; font-size: .9rem; }
@@ -125,3 +117,14 @@ tr:last-child td { border-bottom: 0; }
   .tree { display: none; }
   .tree.open { display: block; }
 }
+
+.preview { width: 100%; }
+.preview-mobile { max-width: 16rem; }
+.preview-box { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); }
+.preview-box img { width: 100%; height: 100%; object-fit: cover; }
+.preview-box iframe { position: absolute; inset: 0 auto auto 0; max-width: none; border: 0; transform-origin: 0 0; visibility: hidden; }
+.preview.live iframe { visibility: visible; }
+.preview figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-top: .7rem; font-size: .85rem; }
+.preview figcaption small { flex-basis: 100%; font-size: .75rem; color: var(--faint); }
+.preview figcaption small a { text-decoration: underline; }
+.preview figcaption p:empty { display: none; }

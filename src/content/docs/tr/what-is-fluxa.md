@@ -1,52 +1,43 @@
 ---
 title: "Fluxa nedir?"
-description: "Fluxa; masaüstü, Android ve web üzerinde addon'larla film, dizi ve anime oynatabilen ücretsiz, açık kaynaklı bir medya oynatıcısıdır."
+description: "Uygulama ne yapar, ne yapmaz ve başlamadan önce neye ihtiyacın var."
 section: start
-icon: "info"
-order: 2
-badges: ["Masaüstü", "Android", "Web"]
+icon: "circle-help"
+order: 1
 ---
 
-# Fluxa
+Fluxa, film ve dizileri düzenlemek ve oynatmak için ücretsiz, açık kaynaklı bir uygulamadır. Kütüphaneni, izleme ilerlemeni ve video oynatıcıyı tek yerde toplar. Bilgisayarda, telefonda ve TV'de aynı şekilde görünür ve çalışır.
 
-Masaüstü, Android ve web üzerinde çalışan ücretsiz, açık kaynaklı bir medya oynatıcısıdır. Addon'ları bağlayarak izlediklerinizi takip edebilir ve kütüphanenizi oluşturabilirsiniz. Hesap oluşturmanız gerekmez.
+::preview[Örnek içeriklerle dolu Ana Sayfa.]{screen="home"}
 
-[Başlangıç rehberine git](/docs/getting-started)
-[Masaüstünü indir](https://github.com/FluxaMedia/fluxa/releases/latest)
-[Android'i indir](https://github.com/FluxaMedia/fluxa/releases/latest)
-[webOS'u indir](https://github.com/FluxaMedia/fluxa/releases/latest)
+## Fluxa ne yapar?
 
-## Fluxa nedir?
+- **İçeriklerini tek yerde gösterir.** Ana Sayfa, Ara, Kütüphane ve Takvim, bağladığın kaynakları kullanır.
+- **Video oynatır.** Yerleşik oynatıcıda altyazı, ses dili, hız, bölümler ve intro atlama vardır.
+- **Kaldığın yeri hatırlar.** Herkesin kendi profili, listesi ve ilerlemesi olur.
+- **Cihazları eşitler.** Nuvio hesabıyla giriş yaparsan profillerin ve ilerlemen cihazlar arasında paylaşılır.
 
-Fluxa; Windows, macOS, Linux, Android ve web üzerinde (LG webOS için yerel uygulama dahil) çalışan ücretsiz, açık kaynaklı bir medya oynatıcısıdır. İçinde hazır içerik bulunmaz. İnternetteki film, dizi ve anime kataloglarını getiren addon'ları siz kurarsınız. Fluxa'yı yayın izlemek için kullanılan bir tarayıcı, addon'ları da bu tarayıcıda açtığınız siteler gibi düşünebilirsiniz.
+## Fluxa ne yapmaz?
 
-Bir addon kurulduktan sonra kataloglara göz atabilir, başlık arayabilir ve oynatabilirsiniz. Fluxa akışı alır, oynatır ve kaldığınız yeri kaydeder. Tüm platformlar aynı addon biçimini ve kütüphane yapısını kullanır; isterseniz cihazlar arasında eşitleme yapabilirsiniz.
+:::info
+**Fluxa boş gelir.** Kendi filmi, dizisi, kanalı veya yayını yoktur ve bunları nereden bulacağını önermez.
+:::
 
-## Neler yapabilir?
+Uygulamada gördüğün her şey **senin** eklediğin kaynaklardan gelir. İki tür kaynak var:
 
-**Göz atın ve keşfedin.** Ana ekranınız kurduğunuz addon'lardaki içerik satırlarıyla dolar. Trend, en yüksek puanlı, türe göre ve daha birçok katalog arasından seçim yapabilirsiniz.
+- **Eklentiler** küçük çevrimiçi hizmetlerdir. Bağlantısını yapıştırarak eklersin. Bazıları içerikleri listeler, bazıları oynatılabilir kaynak, bazıları altyazı sağlar.
+- **Medya sunucuları** Jellyfin, Emby veya Plex'teki kendi arşivindir.
 
-**İzlediklerinizi takip edin.** Fluxa her film ve bölümde kaldığınız yeri kaydeder. İzleme geçmişinizi Trakt, MyAnimeList veya Simkl ile de eşitleyebilirsiniz.
+Neyi bağlayacağını sen seçersin. Bu içerikleri izleme hakkına sahip olmak da senin sorumluluğundur.
 
-**Kütüphanenizi oluşturun.** Başlıkları izleme listenize kaydedin, özel koleksiyonlar oluşturun ve izlemeye kaldığınız yerden devam edin.
+## Neye ihtiyacın var?
 
-**Addon'ların sağladığı içerikleri oynatın.** Doğrudan akışlar, torrent bağlantıları ve altyazı addon'ları desteklenir. Yerleşik oynatıcı bunları oynatabilir.
+- Desteklenen bir cihaz. [Fluxa'yı kur](/docs/platform-install) sayfasına bak.
+- İnternet bağlantısı.
+- Kurulumdan sonra en az bir eklenti bağlantısı veya medya sunucusu.
 
-**Birden fazla profil kullanın.** Tek bir kurulumda beş profile kadar oluşturabilirsiniz. Her profilin kütüphanesi, addon'ları ve hesapları ayrıdır.
+Hesap açman gerekmez ve Fluxa'da hiçbir şey ücretli değildir.
 
-## Desteklenen platformlar
+## Sonraki adım
 
-| Platform | İndirme |
-| --- | --- |
-| Windows 10 veya üzeri | `fluxa-x.x.x-windows-x86_64-setup.exe` |
-| macOS 11 veya üzeri | `fluxa-x.x.x-macos-arm64.dmg` |
-| Ubuntu / Debian Linux | `fluxa-x.x.x-linux-amd64.deb` |
-| Fedora / RHEL Linux | `fluxa-x.x.x-linux-x86_64.rpm` |
-| Her Linux dağıtımı | `fluxa-x.x.x-linux-x86_64.AppImage` |
-| Android | `fluxa-x.x.x-android-mobile-arm64-v8a.apk` |
-| Web tarayıcısı | Kurulum gerekmez |
-| LG webOS TV | `fluxa-x.x.x-webos-native.ipk` |
-
-## İçerik hakkında not
-
-Fluxa herhangi bir içeriği barındırmaz veya sağlamaz. İzlediğiniz her şey kurmayı seçtiğiniz addon'lardan gelir. Bu addon'ların sunduğu içeriklerin yasal olup olmadığından Fluxa sorumlu değildir; kullandığınız addon'lardan ve eriştiğiniz içerikten siz sorumlusunuz.
+[Fluxa'yı kur](/docs/platform-install), ardından [İlk açılış](/docs/getting-started) sayfasını izle. Bilmediğin bir kelime mi var? [Sözlüğe](/docs/glossary) bak.

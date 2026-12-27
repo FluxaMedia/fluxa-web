@@ -1,42 +1,50 @@
 ---
-title: "Kütüphane ve Koleksiyonlar"
-description: "Başlıkları kaydedin, ilerlemeyi takip edin ve kütüphanenizi istediğiniz gibi düzenleyin."
-section: core-workflows
-icon: "bookmark"
-order: 5
-badges: ["Kütüphane", "Nuvio"]
+title: "Kütüphane ve koleksiyonlar"
+description: "İçerik kaydet, yeni bölümleri takip et ve Ana Sayfa'ya kendi satırlarını ekle."
+section: use
+icon: "library"
+order: 2
 ---
 
-## Listem
+## İçerik kaydet
 
-Bir başlığın ayrıntı sayfasındaki **Add to Library** düğmesine basarak başlığı izleme listenize ekleyin. Başlık Kütüphane ekranındaki *My List* bölümünde görünür. Yeniden basarak kaldırabilirsiniz.
+İçeriğin sayfasında **yer imi** düğmesine bas. Herhangi bir afişin menüsünü açıp **İzleme listesine ekle**'yi de seçebilirsin.
 
-Trakt, MAL veya Simkl bağlıysa listeye ekleme ve kaldırma işlemleri bu servislere de otomatik gönderilir.
+| Cihaz | Menü nasıl açılır |
+| --- | --- |
+| Bilgisayar | Afişe sağ tıkla |
+| Telefon | Afişe basılı tut |
+| TV | OK'e basılı tut veya Menü tuşuna bas |
 
-## İzlemeye devam
+Aynı menüde **İzlendi olarak işaretle**, **Ayrıntılar** ve **İzlemeye devam et'ten kaldır** da vardır.
 
-Fluxa her oynatmada konumunuzu kaydeder. Ana Sayfa ve Kütüphane'nin üstündeki *Continue Watching* satırı, başlattığınız ancak bitirmediğiniz içerikleri posterlerindeki ilerleme çubuğuyla gösterir.
+## Kütüphane ekranı
 
-Bir film veya bölümün yaklaşık son yüzde onu izlendiğinde içerik izlenmiş sayılır ve İzlemeye Devam satırından çıkar. Dizilerde sonraki bölüm kuyruğa otomatik eklenir.
+::preview[Üstte liste ve sıralama düğmeleriyle Kütüphane.]{screen="library"}
+
+Üstteki düğmelerle yalnızca filmleri veya dizileri gösterebilir, sırayı değiştirebilir ya da kutuya yazarak bir içerik bulabilirsin. İçeriklerin *izleniyor*, *tamamlandı*, *beklemede* veya *bırakıldı* gibi bir durumu varsa o listeyi de seçebilirsin.
+
+Trakt gibi bir takip hizmeti bağladıysan burada onun kütüphanesini gösterebilirsin. [Fluxa'nın ne göstereceğini seç](/docs/sync-accounts#fluxanın-ne-göstereceğini-seç) bölümüne bak.
+
+## Takvim
+
+Dizilerinin yeni bölümlerinin ne zaman çıkacağını görmek için **Kütüphane**'yi aç ve **Takvim**'i seç. Bölümleri görmek için bir gün seç. Bilgisayarda `4` tuşu doğrudan oraya götürür.
 
 ## Koleksiyonlar
 
-Koleksiyonlar Fluxa içinde kendi bölümlerinizi oluşturmanızı sağlar. Her koleksiyon Kütüphane'de bir sekme olarak görünür; isterseniz Ana Sayfa'nın üstüne sabitleyebilirsiniz.
-
-Koleksiyonlar **klasörlerden** oluşur. Her klasör addon'larınızdan birindeki kataloğa bağlıdır; bu nedenle içerik elle seçilmiş sabit bir liste değil, canlı bir katalogdur.
+Koleksiyon, Ana Sayfa'da klasörlerden oluşan bir satırdır. Her klasör, seçtiğin kaynaklardan içerik gösterir. Örneğin "Aile" koleksiyonunda çizgi filmler ve filmler için ayrı klasörler olabilir.
 
 ### Koleksiyon oluşturma
 
-Kütüphane ekranında **+ New Collection** seçeneğine basın. Ad verin, isterseniz kapak görseli ekleyin ve Ana Sayfa'ya sabitleyip sabitlemeyeceğinizi seçin. Ardından klasör ekleyin.
+1. **Ayarlar → İçerik → Koleksiyonlar** bölümünü aç.
+2. **Yeni koleksiyon** altına bir ad yaz ve **Ekle**'ye bas.
+3. Koleksiyonu aç, **Klasör ekle**'yi seç ve klasöre ad ver.
+4. Klasöre en az bir **kaynak** ekle: eklentilerinden bir katalog, bir TMDB listesi veya bir Trakt listesi.
+5. **Klasörü kaydet**'e bas.
+6. **Ana sayfada göster** seçeneğinin açık olduğundan emin ol.
 
-### Klasör ekleme
+Kutucuk şeklini değiştirebilir, kapak görseli veya emoji ekleyebilir ve koleksiyonu diğer satırların üstüne almak için sabitleyebilirsin.
 
-Koleksiyon içinde **Add folder** seçeneğine basın. Her klasör bir ada ve kataloğa ihtiyaç duyar. Kurulu addon'lardaki kataloglardan birini seçebilir, yalnızca aksiyon filmleri veya romantik animeler gibi belirli bir türü göstermek için filtre uygulayabilirsiniz.
+### Koleksiyon paylaşma
 
-Poster görünümünü **Poster**, **Square** veya **Wide** olarak seçebilirsiniz. Bir koleksiyonda en fazla on klasör bulunabilir.
-
-### Koleksiyonları yedekleme ve paylaşma
-
-Koleksiyon düzenleyicisinin Advanced bölümünden koleksiyonlarınızı dosya olarak dışa aktarabilir, daha sonra veya başka cihazda içe aktarabilirsiniz. Tek koleksiyon paylaşmak için *Copy JSON* seçeneğini kullanabilirsiniz.
-
-Nuvio eşitlemesi kullanıyorsanız koleksiyonlar otomatik olarak yedeklenir ve cihazlar arasında eşitlenir.
+**Dışa aktar**, koleksiyonu saklayabileceğin veya gönderebileceğin bir metin (JSON) olarak verir. Eklemek için metni veya bağlantısını **İçe aktar** altına yapıştır.

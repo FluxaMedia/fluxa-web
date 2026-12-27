@@ -1,84 +1,86 @@
 ---
-title: "Sorun Giderme"
-description: "Oynatma, addon, hesap, eşitleme ve uygulama sorunları için hızlı çözümler."
-section: operations
-icon: "life-buoy"
-order: 3
-badges: ["Sorun giderme"]
+title: "Sorun gider"
+description: "Gördüğün sorunu bul ve adımları sırayla dene."
+section: help
+icon: "wrench"
+order: 2
 ---
 
-## Hızlı kontrol
+Önce şu ikisini dene. Çoğu sorunu çözerler:
 
-Bir sorun yaşadığınızda önce Fluxa'nın güncel olduğundan, internet bağlantınızın çalıştığından ve kullandığınız addon'ların erişilebilir olduğundan emin olun. Ardından aynı başlık için farklı bir kaynak deneyin.
+1. Fluxa'yı tamamen kapatıp yeniden aç.
+2. [Güncelleme var mı bak](/docs/updates-releases#hemen-kontrol-et).
 
-## Oynat'a bastığımda hiçbir şey olmuyor
+## Ana Sayfa boş
 
-En az bir akış addon'unun kurulu ve açık olduğunu kontrol edin. **Ayarlar → Addon'lar** bölümünde addon'un etkin olduğundan emin olun. Kaynaklar dönüyor ancak hiçbiri başlamıyorsa başka bir kaynak deneyin veya ilgili addon'un yapılandırmasını kontrol edin.
+Kataloğu olan en az bir kaynağa ihtiyacın var.
 
-## Oynatma duruyor veya “try another source” diyor
+1. **Ayarlar → İçerik → Eklentiler** bölümünde bir eklentinin kurulu ve açık olduğunu kontrol et.
+2. Kaç kataloğu olduğuna bak. Kataloğu olmayan eklenti Ana Sayfa'yı dolduramaz.
+3. Eklentideki yenileme düğmesine bas.
 
-Kaynak listesinde başka bir akış seçin. Bazı kaynaklar geçici olarak çevrim dışı olabilir veya yalnızca belirli bölgelerden çalışabilir. Sorun tüm kaynaklarda devam ediyorsa akış addon'unu kapatıp tekrar açın.
+Henüz bir şey kurmadın mı? [Kaynaklarını ekle](/docs/addons-catalogs) sayfasına bak.
 
-## Torrent uzun süre yükleniyor
+## Eklenti kurulmuyor
 
-Torrent oynatma, yeterli eş bulunana ve videonun başlangıcı indirilene kadar bekler. Kaynak uzun süre başlamazsa yeterli eş olmayabilir; başka bir kaynak veya doğrudan akış deneyin.
+- Bağlantı `/manifest.json` ile bitmeli.
+- Bağlantıyı tarayıcıda aç. Metin dolu bir sayfa görmüyorsan eklenti çevrimdışıdır veya bağlantı yanlıştır.
+- Eklentinin bir kurulum sayfası varsa önce onu tamamla ve yeni bağlantıyı kopyala.
 
-## Ana ekran boş
+## Oynat'a basınca kaynak çıkmıyor
 
-Henüz addon kurmamış olabilir veya kurulu addon'ların tümü kapalı ya da erişilemez olabilir. **Ayarlar → Addon'lar** bölümünden en az bir addon'un açık olduğunu ve **Ayarlar → Home Catalogs** bölümünde bazı satırların etkin olduğunu kontrol edin.
+- **"Kaynak sağlayan eklenti kurulu değil"** yazıyorsa eklentilerinin hiçbiri oynatılacak bir şey sağlamıyordur. Yalnızca katalog yetmez.
+- **Liste boşsa** eklentilerinde bu içerik yoktur. Karşılaştırmak için başka bir içerik dene.
+- Bir eklenti yüklenemediyse **Tekrar dene**'ye bas.
 
-## Video takılıyor veya kare atlıyor
+## Video başlamıyor
 
-Farklı bir akış kaynağı deneyin ve internet hızınızı kontrol edin. Sorun tüm kaynaklarda varsa **Ayarlar → Buffer & Cache** bölümünü veya **Ayarlar → Decoder** seçeneklerini deneyin. Düşük özellikli cihazlarda H.265/HEVC veya AV1 takılabilir; varsa H.264 kaynak seçin.
+1. Başka bir kaynak seç.
+2. 4K yerine 1080p bir kaynak dene.
+3. Başka bir içerik dene. Yalnızca biri açılmıyorsa sorun kaynaktadır.
+4. [Harici oynatıcı](/docs/playback#başka-bir-oynatıcı-kullan) dene.
 
-## Oynatma sırasında ses yok
+Fluxa P2P yayınının kapalı olduğunu söylüyorsa o kaynak buna ihtiyaç duyar. Başka bir kaynak seç veya [ne paylaştığını](/docs/privacy-security#kapatmak-istersen) okuduktan sonra **Ayarlar → Oynatma → Kaynaklar → P2P Yayını** seçeneğini aç.
 
-Sistem sesini ve oynatıcının ses çubuğunu kontrol edin. Oynatıcıdaki ses menüsünden başka bir ses parçası deneyin. Bazı dosyalarda **Ayarlar → Decoder → FFmpeg Audio Decoder** seçeneğini açmak sorunu çözer.
+## Video sürekli yüklenmeyi bekliyor
 
-## Altyazılar otomatik görünmüyor
+1. Daha küçük bir dosya veya daha düşük çözünürlük seç.
+2. Modeme yaklaş veya kablo kullan.
+3. Videonun önden yüklenmesi için bir dakika duraklat.
+4. **Ayarlar → Oynatma → Video ve ses** bölümünde **İleri buffer** ve **Arabellek önbelleği** değerlerini yükselt. Bu daha çok bellek kullanır.
 
-**Ayarlar → Altyazılar** bölümünde tercih edilen dilin ayarlı olduğunu kontrol edin. O dilde parça yoksa altyazı menüsünü açıp mevcut parçalar arasından manuel seçim yapın.
+## Ses yok
 
-## Altyazı karakterleri bozuk
+1. Oynatıcıda ses menüsünü aç ve başka bir ses seç.
+2. Hem Fluxa'nın hem cihazın sesini kontrol et.
+3. TV'de veya ses sisteminde **Ayarlar → Oynatma → Video ve ses → Ses İşleme** ayarını değiştir.
 
-Bu durum Latin dışı metin içeren eski SRT dosyalarında görülebilir. Başka bir altyazı parçası veya farklı bir altyazı addon'u deneyin.
+## Altyazı yok veya zamanı yanlış
 
-## Oyuncu fotoğrafları ve fragmanlar görünmüyor
+- **Yoksa:** altyazı menüsünü aç ve birini seç. Liste boşsa videoda altyazı yoktur; bir altyazı eklentisi gerekir.
+- **Zamanı yanlışsa:** [Altyazı erken veya geç geliyorsa](/docs/playback#altyazı-erken-veya-geç-geliyorsa) bölümüne bak.
 
-Kurulu metadata addon'larının bu bilgileri sağlayıp sağlamadığını kontrol edin. Sağlamıyorsa [TMDB](https://www.themoviedb.org/settings/api) API anahtarı alıp **Ayarlar → Metadata** bölümüne ekleyin.
+## İlerlemem diğer cihazda görünmüyor
 
-## Trakt / MAL / Simkl eşitlemesi durdu
+1. İki cihazın da **aynı Nuvio hesabını** ve aynı profili kullandığını kontrol et.
+2. **Ayarlar → Hesap → Hizmetler** bölümünde **İzlemeye Devam Et Kaynağı** iki cihazda da aynı olmalı.
+3. İkinci cihazda Fluxa'yı kapatıp yeniden aç.
 
-Bağlantı belirteci süresi dolmuş olabilir. **Ayarlar → Hesap** bölümünden servisin bağlantısını kaldırıp yeniden bağlayın. Servisteki verileriniz silinmez; yalnızca Fluxa bağlantısı yenilenir.
+## Takip hizmeti güncellenmiyor
 
-## Girişten sonra Fluxa'ya geri dönmüyor
+**Ayarlar → Hesap → Hizmetler** bölümünde hizmetin bağlantısını kes ve yeniden bağla. Bir içerik ancak **İzlendi olarak işaretleme noktası**'nı (normalde %80) geçince izlendi olarak gönderilir.
 
-Bu durum, işletim sisteminde Fluxa'ya geri dönüş bağlantısı kayıtlı değilse oluşabilir. Windows ve macOS'ta uygulamayı yeniden kurmak genellikle yeterlidir. Linux'ta Fluxa'yı terminalden bir kez çalıştırıp giriş akışını tekrar deneyin.
+## Profil PIN'ini unuttum
 
-## Bölüm numaraları yanlış
+Nuvio hesabı kullanıyorsan profilin kilidinin açılması için cihazın bir kez çevrimiçi olması gerekir. Birkaç yanlış denemeden sonra sürenin dolmasını bekle.
 
-Farklı addon'lar özellikle bölünmüş sezonlu animelerde farklı numaralandırma kullanabilir. Katalog addon'u ile akış addon'u farklı sayıyorsa aynı başlık için başka bir akış addon'u deneyin.
+## Temayı değiştirdikten sonra uygulama bozuk
 
-## İzlemeye devam yanlış konumu gösteriyor
+**Ayarlar → Görünüm → Tema** bölümünde görünümü kapat. Özel CSS kullandıysan **CSS'i sıfırla**'ya bas.
 
-Başlığın ayrıntı sayfasından ilerlemeyi temizleyip izlemeyi yeniden başlatın. Nuvio veya başka bir eşitleme servisi açıksa yanlış konum başka bir cihazdan gelmiş olabilir.
+## Hâlâ çözülmedi mi?
 
-## Arama sonuç vermiyor
+1. **Ayarlar → Hakkında → Sorun bildir**'i aç, ne olduğunu yaz ve gönder. Uygulama kaydı da birlikte gider.
+2. Veya [Discord](https://discord.gg/wan9FeDEfe) ya da [GitHub](https://github.com/FluxaMedia/fluxa/issues) üzerinden sor.
 
-Her katalog addon'u aramayı desteklemez; bazıları yalnızca ana ekran satırları sağlar. Aramayı destekleyen en az bir addon kurulu olduğundan emin olun ve daha geniş bir arama terimi deneyin.
-
-## Uygulama açılışta çöküyor
-
-Sürümler sayfasından en son sürümü yeniden kurun. Sorun güncellemeden sonra başladıysa [GitHub Issues](https://github.com/FluxaMedia/fluxa/issues) sayfasında benzer raporları kontrol edin.
-
-## Uygulama yavaş açılıyor
-
-Çok sayıda addon'un bazıları geç yanıt veriyor olabilir. **Ayarlar → Addon'lar** bölümünden kullanmadığınız addon'ları tek tek kapatıp açılış hızını karşılaştırın.
-
-## Nuvio eşitlemesi çalışmıyor
-
-İnternet bağlantınızı kontrol edin. **Ayarlar → Hesap** bölümünde Nuvio durumuna bakın. Geçici sorunlarda çıkış yapıp tekrar giriş yapmak genellikle yeterlidir.
-
-:::note
-**Sorun devam ederse** işletim sisteminiz, Fluxa sürümünüz ve yaşadığınız sorunun açıklamasıyla [GitHub'da issue açın](https://github.com/FluxaMedia/fluxa/issues).
-:::
+Hangi cihazı kullandığını, Fluxa sürümünü ve sorundan hemen önce ne yaptığını yaz. Ekran görüntülerinden özel bağlantıları ve şifreleri çıkar.

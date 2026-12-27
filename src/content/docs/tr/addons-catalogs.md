@@ -1,52 +1,85 @@
 ---
-title: "Addon'lar ve Kataloglar"
-description: "Addon'lar Fluxa'daki her şeyin kaynağıdır; nasıl çalıştıklarını ve neler yapabileceğinizi öğrenin."
-section: core-workflows
-icon: "puzzle"
-order: 1
-badges: ["Addon'lar", "Stremio"]
+title: "Kaynaklarını ekle"
+description: "Ana Sayfa'nın dolması için eklenti veya kendi medya sunucunu bağla."
+section: start
+icon: "blocks"
+order: 4
 ---
 
-## Addon'lar ne yapar?
+Fluxa, kaynaklarının verdiğini gösterir ve oynatır. Eklenti, kendi medya sunucun veya ikisini birden kullanabilirsin.
 
-Addon, Fluxa'nın arka planda bağlandığı küçük bir çevrim içi servistir. Bazı addon'lar film ve dizi katalogları getirir, bazıları Oynat'a bastığınızda video akışları sağlar, bazıları da altyazı ekler. Bir addon bunların birkaçını aynı anda sunabilir.
+## Eklentiler ne yapar?
 
-İstediğiniz kadar addon kurabilirsiniz. Addon'lar birlikte çalışır: biri ne izleyeceğinizi gösterirken diğeri oynatma sırasında akış sağlayabilir.
+Eklenti, bağlantısı `/manifest.json` ile biten çevrimiçi bir hizmettir. Bir eklenti şu işlerden birini veya birkaçını yapar:
 
-## Addon kurma
+| İş | Fluxa'da gördüğün |
+| --- | --- |
+| **Katalog** | Ana Sayfa'daki satırlar ve arama sonuçları |
+| **Ayrıntı** | Açıklamalar, görseller ve bölüm listeleri |
+| **Yayın** | Oynat'a bastığında oynatılacak kaynak |
+| **Altyazı** | Oynatıcıda ek altyazılar |
 
-Her addon'un `/manifest.json` ile biten bir bağlantısı vardır. Kurmak için **Ayarlar → Addon'lar** bölümüne gidin, bağlantıyı alana yapıştırın ve onaylayın. Addon listenizde görünür ve içeriği hemen ana ekrana gelir.
+Hem gezinmek **hem** oynatmak için katalog ve yayın işlerinin ikisi de gerekir. Bunu tek eklenti veya birkaç eklenti sağlayabilir. Fluxa, Stremio ile aynı eklenti biçimini kullanır; o biçim için yapılan eklentiler burada da çalışır.
 
-Bir addon'u kaldırmak için Ayarlar'daki addon listesinden kaldırma düğmesine basın. Kaldırmadan geçici olarak durdurmak için aynı listeden kapatın.
-
-### Akışlarda addon sırası önemlidir
-
-Bir başlığı oynattığınızda Fluxa tüm akış addon'larına aynı anda sorar ve dönen kaynakları birleştirir. Ayarlar → Addon'lar bölümünde sürükleyerek değiştirebileceğiniz sıra, kaynak listesinin sıralanmasını etkiler. Öncelikli bir addon'unuz varsa onu en üste taşıyın.
-
-## Kataloglar
-
-Katalog, bir addon'un sunduğu adlandırılmış içerik listesidir. Örneğin “Trend Filmler” veya “En İyi Anime”. Tek bir addon birçok katalog sağlayabilir.
-
-Katalogların hangilerinin ana ekranda görüneceğini ve sırasını **Ayarlar → Ana Sayfa Katalogları** bölümünden seçebilirsiniz. Bir satırı kapatmak addon'u kaldırmaz; yalnızca o listeyi ana ekrandan gizler.
-
-### Öne çıkan banner
-
-Ana ekranın üstündeki büyük banner, **Ayarlar → Hero Katalogları** bölümünde seçtiğiniz kataloglardan içerik alır. Aynı bölümden tamamen kapatabilirsiniz.
-
-## Arama
-
-Arama ekranı tüm addon'larınızı aynı anda sorgular ve sonuçları birleştirir. Sonuçları Film veya Dizi filtresi ve tür düğmeleriyle daraltabilirsiniz.
-
-## Keşfet
-
-Keşfet, filtrelerle tek bir kataloğu ayrıntılı gezmenizi sağlar. Üstteki listeden kataloğu seçin, ardından tür ve tür filtresini kullanın.
-
-## Ayrıntı sayfası
-
-Bir başlığa dokunduğunuzda özet, çıkış yılı, türler, puan, oyuncular ve fragmanların bulunduğu ayrıntı sayfası açılır. Bu bilgiler metadata addon'larından gelir. Addon'lar sağlamıyorsa **Ayarlar → Metadata** bölümüne ücretsiz bir TMDB API anahtarı ekleyebilirsiniz.
-
-Dizilerde sezon ve bölümler de listelenir. Bu sayfadan bölüm oynatabilir, diziyi kütüphaneye ekleyebilir veya bölümleri izlendi olarak işaretleyebilirsiniz.
-
-:::note
-**Oyuncu fotoğrafları veya fragmanlar görünmüyor mu?** Önce kurulu addon'ların metadata sağlayıp sağlamadığını kontrol edin. Sağlamıyorsa [TMDB](https://www.themoviedb.org/settings/api) üzerinden ücretsiz API anahtarı alıp **Ayarlar → Metadata** bölümüne ekleyin.
+:::info
+Fluxa eklenti içermez, önermez ve incelemez. Bağlantıları yalnızca güvendiğin kişi ve hizmetlerden, yalnızca izleme hakkın olan içerikler için al.
 :::
+
+## Eklenti kurma
+
+::preview[Ayarlar → İçerik → Eklentiler. Bağlantıyı yapıştır ve Eklentiyi kur'a bas. Görsel İngilizce arayüzdendir.]{screen="settings" still="settings-addons"}
+
+1. Eklentinin bağlantısını kopyala. Şuna benzer:
+
+```text
+https://example.com/manifest.json
+```
+
+2. Fluxa'da **Ayarlar → İçerik → Eklentiler** bölümünü aç.
+3. Bağlantıyı **Eklenti manifest URL'si** alanına yapıştır.
+4. **Eklentiyi kur**'a bas.
+5. **Ana Sayfa**'ya dön. Eklentinin kataloğu varsa yeni satırlar görünür.
+
+:::tip
+**TV mi kuruyorsun?** Uzun bir bağlantıyı kumandayla yazmak yavaştır. Nuvio hesabı kullanıyorsan bağlantıyı telefonda veya bilgisayarda ekle, TV'de aynı hesapla giriş yap.
+:::
+
+## Eklentileri yönetme
+
+Kurulu her eklentinin aynı yerde kendi düğmeleri vardır:
+
+- **Kapatma:** eklentiyi silmeden kullanmayı bırakırsın.
+- **Yukarı veya aşağı taşıma:** birden çok eklentin varsa sırasını değiştirir.
+- **Yapılandırma:** varsa eklentinin kendi ayar sayfasını açar.
+- **Yenileme:** son bilgilerini yükler.
+- **Yeniden adlandırma:** gördüğün adı değiştirir.
+- **Silme:** eklentiyi kaldırır.
+
+**İzleme etkinliğimi bu eklentiyle paylaş** seçeneği, eklentiye ne izlediğini bildirir. Eklentinin buna ihtiyacı yoksa ve ona güvenmiyorsan kapalı bırak.
+
+## Kendi medya sunucunu bağlama
+
+Jellyfin, Emby veya Plex kullanıyorsan **Ayarlar → İçerik → Sunucular** bölümünü aç.
+
+**Jellyfin veya Emby**
+
+1. Sunucu adresini gir, örneğin `192.168.1.10:8096`.
+2. O sunucudaki kullanıcı adını ve şifreni gir.
+3. **Bağlan**'a bas.
+
+**Plex**
+
+1. **Giriş yap**'a bas.
+2. Fluxa'nın gösterdiği kodu Plex sayfasına gir.
+
+## Pluginler
+
+Pluginler eklentilerden farklıdır: Fluxa'nın **içinde** çalışan üçüncü taraf kodlardır. Depo bağlantısı **Ayarlar → İçerik → Pluginler** bölümünden eklenir.
+
+:::warning
+Yalnızca güvendiğin kişilerin pluginlerini ekle. Fluxa bir pluginin yapabileceklerini sınırlar ama riskin tamamını ortadan kaldıramaz. Çoğu kişinin plugine ihtiyacı yoktur.
+:::
+
+## Sonraki adım
+
+[Bir şey bul ve oynat](/docs/watching).

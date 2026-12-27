@@ -1,28 +1,50 @@
 ---
-title: "Privacy & Security"
-description: "What Fluxa stores locally, what third-party services see, and how addon trust works."
-section: how-it-works
+title: "Privacy and your data"
+description: "What stays on your device, what is sent where, and how to turn it off."
+section: help
 icon: "shield-check"
 order: 4
-badges: ["Privacy", "Security"]
 ---
 
-## Local data
+## What stays on your device
 
-Fluxa stores app settings, profiles, installed addon URLs, library entries, collections, and playback progress locally on your device. See [Data Locations](/docs/data-locations) for platform paths.
+Your profiles, settings, add-on links, library, progress and downloads are saved on the device you use. Without a Nuvio account, they stay there.
 
-## Third-party services
+## What is sent, and to whom
 
-Addons see the requests needed to provide catalogs, metadata, streams, or subtitles. Tracking services see the titles you sync to them. Nuvio sees the account data required for Fluxa cross-device sync. Debrid or Usenet providers see API requests made by the addon that you configured with that provider.
+| Who | What they receive | When |
+| --- | --- | --- |
+| Your add-ons | The title you open, so they can answer | When you browse or play |
+| Nuvio | Profiles, add-ons, library and progress | Only if you sign in |
+| Trakt, Simkl, AniList, MDBList | What you watch | Only if you connect them |
+| Discord | What you are watching, on your Discord profile | On computers, if Discord is running |
+| The Fluxa developers | Crash and error reports | When something goes wrong |
+| GitHub | A request for the newest version | When Fluxa checks for updates |
 
-## Addon trust model
+## Turn things off
 
-:::warning
-**Only install addons you trust.** Addons are remote services. Fluxa can call them, but it does not control what they log, how long they stay online, or what sources they return.
+- **Crash reports:** **Settings → About → Crash reports**
+- **Discord status:** **Settings → General → Enable Discord Rich Presence**
+- **Update checks:** **Settings → About → Update checks**
+- **Trackers:** disconnect them under **Settings → Account → Services**
+
+:::note
+**About peer-to-peer (P2P) sources:** some add-ons offer sources that arrive from other people instead of a server. While you play or download one, those people can see your IP address. If you don't want that, turn off **Settings → Playback → Sources → P2P streaming**. Fluxa then won't play or download those sources.
 :::
 
-Prefer addon links from maintainers or communities you recognize. If an addon asks for API keys, understand which service receives those keys.
+## Stay safe
 
-## Tokens and API keys
+- Install add-ons, plugins and skins only from people you trust.
+- Some add-on links contain a personal key. **Treat them like a password** and don't post them in public or in screenshots.
+- If a key leaks, make a new one on that service's website.
+- Set a PIN on profiles you want to keep private.
 
-Service tokens and API keys should be treated like passwords. Do not paste them into random pages. If a key leaks, revoke it from the provider dashboard and generate a new one.
+## Where your data is stored
+
+| System | Folder |
+| --- | --- |
+| Windows | `%APPDATA%\com.fluxa.desktop\fluxa` |
+| macOS | `~/Library/Application Support/com.fluxa.desktop/fluxa` |
+| Linux | `~/.local/share/com.fluxa.desktop/fluxa` |
+
+To make a backup, close Fluxa and copy the folder. Deleting it resets the app. On phones and TVs, clear the app's data or uninstall it.

@@ -1,36 +1,31 @@
 ---
 title: "Sözlük"
-description: "Fluxa, addon, oynatma ve kaynak terimlerinin kısa tanımları."
-section: reference
+description: "Fluxa'da geçen kelimelerin sade açıklamaları."
+section: help
 icon: "book-open"
 order: 5
-badges: ["Terimler"]
 ---
 
-## Addon terimleri
-
-| Terim | Anlamı |
+| Kelime | Anlamı |
 | --- | --- |
-| Addon | Katalog, üstveri, akış veya altyazı sağlayan uzak servis. |
-| Manifest | Bir addon'u ve yeteneklerini tanımlayan JSON belgesi. |
-| Katalog | Başlıkların listelendiği satır veya gezilebilir liste. |
-| Üstveri | Poster, özet, oyuncular, fragmanlar, bölümler ve görseller gibi ayrıntılar. |
-| Akış | Oynat'a bastıktan sonra dönen, oynatılabilir kaynak sonucu. |
-
-## Kaynak terimleri
-
-| Terim | Anlamı |
-| --- | --- |
-| Debrid | Desteklenen bağlantıları veya torrentleri hızlı doğrudan akışa çeviren sağlayıcı. |
-| Usenet | Hızlı medya kaynağı sunabilen sağlayıcı/indeksleyici ekosistemi. |
-| Önbellekli | Sağlayıcının dosyayı akışa hazır tuttuğu durum. |
-| Remux | Ek sıkıştırma içermeyen veya çok az içeren yüksek kaliteli kaynak. |
-| WEB-DL | Doğrudan bir yayın servisinden alınmış video. |
-
-## Uygulama terimleri
-
-| Terim | Anlamı |
-| --- | --- |
-| Profil | Kendi kütüphanesi, addon'ları, ayarları ve hesapları olan ayrı kullanıcı alanı. |
-| Kütüphane | Kaydedilen başlıklar, izlemeye devam, koleksiyonlar ve ilgili geçmiş. |
-| Eşitleme | İsteğe bağlı, cihazlar arası veya üçüncü parti hesap güncelleme akışı. |
+| **Altyazı eklentisi** | Oynatıcıya ek altyazı getiren eklenti. |
+| **Arabellek** | İzlediğin yerin ilerisinden önceden yüklenen kısım. |
+| **Çözünürlük** | Görüntünün netliği: 720p, 1080p veya 2160p (4K). |
+| **Eklenti** | Fluxa'ya içerik, kaynak veya altyazı sağlayan çevrimiçi hizmet. Bağlantıyla eklenir. |
+| **Görünüm (skin)** | Fluxa'nın nasıl göründüğünü değiştiren dosya veya klasör. |
+| **HDR, Dolby Vision** | Destekleyen ekranlarda daha parlak ve zengin renkli video. |
+| **İzlemeye Devam Et** | Başlayıp bitirmediğin içeriklerin satırı. |
+| **Katalog** | Bir eklentiden gelen ve satır olarak gösterilen içerik listesi. |
+| **Kaynak, yayın** | Bir içeriğin oynatılabilir bir sürümü. |
+| **Koleksiyon** | Ana Sayfa'da klasörlerden oluşan kendi satırın. |
+| **Manifest** | Eklenti bağlantısının gösterdiği dosya. Fluxa'ya eklentinin ne yapabildiğini söyler. |
+| **Medya sunucusu** | Jellyfin, Emby veya Plex'in paylaştığı kendi video arşivin. |
+| **Meta veri** | Bir içeriğin açıklaması, oyuncuları ve görselleri gibi bilgiler. |
+| **mpv** | Fluxa oynatıcısının arkasındaki açık kaynaklı motor. |
+| **P2P** | Kişiden kişiye: dosya tek bir sunucudan değil, onu paylaşan insanlardan gelir. |
+| **PIN** | Bir profili kilitleyen dört rakam. |
+| **Plugin** | Fluxa'nın içinde çalışan üçüncü taraf kod. |
+| **Profil** | Bir kişinin kendi kütüphanesi, ilerlemesi ve ayarları. |
+| **Sideload** | Bir uygulamayı mağaza olmadan yüklemek. |
+| **Takip hizmeti** | Trakt gibi, izlediklerini kaydeden web sitesi. |
+| **Yansıtma** | Videoyu bir cihazdan aynı ağdaki TV'ye göndermek. |

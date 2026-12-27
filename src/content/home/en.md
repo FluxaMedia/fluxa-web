@@ -1,31 +1,37 @@
 ---
 title: "Fluxa Wiki"
-description: "Fluxa documentation: start here, common tasks, troubleshooting, settings, addons, playback, sync, and account guides."
-tagline: "Guides for setting up Fluxa, adding sources, playback, sync, and fixing problems."
+description: "Install Fluxa, add your sources, play something and fix problems, step by step."
+tagline: "New here? Follow the five steps in order. It takes about ten minutes."
 ---
 
 ## Start here
 
 :::doccards
-- [What Fluxa is](/docs/what-is-fluxa). The short explanation, platform support, and content model.
-- [Install and first stream](/docs/getting-started). Download, create a profile, install an addon, and play something.
-- [Terms and concepts](/docs/concepts). Addons, catalogs, manifests, debrid, Usenet, mpv, and source quality.
-- [Quick answers](/docs/faq). Short answers for common account, addon, playback, and library questions.
-:::
-
-## Common tasks
-
-:::taskcards
-- [Install your first addon](/docs/addons-catalogs#installing-an-addon). Paste a manifest URL and make content rows appear.
-- [Set up Nuvio sync](/docs/sync-accounts#nuvio-cross-device-sync). Keep library, profiles, collections, and progress aligned across devices.
-- [Create a collection](/docs/library-collections#creating-a-collection). Build custom library sections and optionally pin them to Home.
-- [Fix playback issues](/docs/troubleshooting#nothing-plays-when-i-press-play). Use symptom-based fixes for empty source lists, buffering, audio, and subtitles.
+- [1. What is Fluxa?](/docs/what-is-fluxa). What it does and what you need.
+- [2. Install Fluxa](/docs/platform-install). Steps for computers, phones and TVs.
+- [3. First launch](/docs/getting-started). Sign in or skip it, and make a profile.
+- [4. Add your sources](/docs/addons-catalogs). Connect add-ons or your media server.
+- [5. Find and play something](/docs/watching). From a poster to a playing video.
 :::
 
 :::info
-**Fluxa does not provide content.** The app connects to addons you install. If the Home screen is empty or nothing plays, start with the addon guide and troubleshooting page.
+**Is Home empty?** That's normal at first. Fluxa has no content of its own, so [add your sources](/docs/addons-catalogs).
 :::
 
-:::note
-**Looking for something else?** Architecture, advanced playback, debrid and Usenet setup, the settings reference, and platform notes are in the sidebar. Press `/` to search.
+## Do more
+
+:::taskcards
+- [Fix subtitles and use the player](/docs/playback). Languages, timing, audio and skipping intros.
+- [Organise your library](/docs/library-collections). Lists, the calendar and your own rows.
+- [Sync your devices](/docs/sync-accounts). Profiles, Nuvio and trackers.
+- [Watch offline](/docs/downloads). Download a title for later.
+- [Change the look](/docs/skins). Themes, colours and skins.
+:::
+
+## Get help
+
+:::taskcards
+- [Fix a problem](/docs/troubleshooting). Find what you see and follow the steps.
+- [Questions and answers](/docs/faq). Short answers to common questions.
+- [Update Fluxa](/docs/updates-releases). Get the newest version.
 :::

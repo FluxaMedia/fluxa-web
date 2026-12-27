@@ -1,93 +1,103 @@
 ---
-title: "Ayarlar"
-description: "Fluxa'daki tüm seçeneklerin sade açıklaması."
-section: reference
-icon: "sliders"
+title: "Sayfa sayfa ayarlar"
+description: "Her ayar nerede ve işe yarayanlar ne yapıyor."
+section: advanced
+icon: "sliders-horizontal"
 order: 1
-badges: ["Masaüstü", "Android"]
 ---
+
+::preview[Ayarlar. Üstteki kutu tüm ayarlarda arar. Görsel İngilizce arayüzdendir.]{screen="settings"}
+
+Değişiklikler hemen uygulanır, kaydet düğmesi yoktur. Cihazına uymayan ayarlar gizlenir, bu yüzden buradaki her şeyi görmeyebilirsin. Varsayılanlar çoğu kişiye uyar.
 
 ## Genel
 
-| Ayar | Ne yapar? |
+Dil, [bildirimler](#bildirimler), Discord durumu, son aramalar ve **Son Profili Hatırla**.
+
+### Bildirimler
+
+Varsayılan olarak kapalıdır. Cihazından normal sistem bildirimi almak için **Bildirimler**'i aç:
+
+| Cihaz | Neyi haber verir |
 | --- | --- |
-| Dil | Uygulama arayüzünün ve katalog etiketlerinin dilini değiştirir. |
-| Başlangıç sayfası | Profil seçildikten sonra açılacak ekranı seçer: Ana Sayfa, Arama, Kütüphane veya Keşfet. |
-| Hero bölümünü göster | Ana Sayfa'nın üstündeki büyük öne çıkan banner'ı açar veya kapatır. |
-| Bildirimler | Cihazınızda bildirim gösterilmesine izin verir. |
-| Yeni bölüm uyarıları | İzleme listenizdeki bir dizi için yeni bölüm çıktığında bildirim gönderir. |
-| Güncellemeleri kontrol et | Mevcut sürümü gösterir ve uygulama içinden güncelleme yapmanızı sağlar. |
+| Windows, macOS, Linux | Biten veya başarısız olan indirmeler |
+| Android telefon veya tablet | Aynısı, ayrıca takvimindeki dizilerin yeni bölümleri |
 
-## Görünüm
-
-| Ayar | Ne yapar? |
-| --- | --- |
-| Vurgu rengi | Düğmeler ve etkin durumlarda kullanılan rengi değiştirir. |
-| Ana Sayfa katalogları | Ana Sayfa'da görünecek katalog satırlarını ve sıralarını seçer. |
-| İlk 10 kataloğu | Posterlerde 1–10 sıralama numaralarının görüneceği satırları seçer. |
-| Hero katalogları | Büyük öne çıkan banner'a içerik sağlayacak katalogları seçer. |
-
-## Oynatma
-
-| Ayar | Ne yapar? |
-| --- | --- |
-| Akış kaynağı seçimi | Manual kaynak listesi gösterir; Auto hemen seçer; Regex belirlediğiniz desene uyan kaynağı seçer. |
-| Regex deseni | Regex modunda kullanılacak desen; örneğin `1080p`. |
-| Varsayılan oynatıcı | Fluxa'nın yerleşik oynatıcısını veya harici uygulamayı kullanır. |
-| Oynatmayı sürdür | Daha önce başlatılmış içeriği açarken kaldığınız yere gider. |
-| Sonraki bölümü otomatik oynat | Bölüm bitince sonraki bölümü otomatik başlatır. |
-| Geri sayım süresi | Sonraki bölüm başlamadan önce gösterilen geri sayımı belirler. |
-| Oynatma hızı | Tüm videoların varsayılan hızını belirler. 1.0 normal hızdır. |
-| Atlama miktarı | İleri ve geri düğmelerinin kaç saniye atlayacağını belirler. |
-| Basılı tutarak hızlandır | Videoya basılı tutulduğunda oynatmayı hızlandırır. |
-| Açılışı atla | Açılış algılandığında Açılışı Atla düğmesini gösterir. |
-| Özeti atla | Anime içeriğinde Özet Atla düğmesini gösterir. |
-| MPV seçenekleri | Oynatıcıya gönderilen gelişmiş ham mpv seçenekleri. |
-| Scripts Directory | Başlangıçta yüklenecek oynatıcı script'lerinin klasörü. |
-
-## Önbellek
-
-| Ayar | Ne yapar? |
-| --- | --- |
-| Buffer Cache | Video verisini önceden yüklemek için kullanılacak bellek miktarı. |
-| Forward Buffer | Oynatıcının hazır tutmaya çalıştığı ileri saniye miktarı. |
-| Back Buffer | Anında geri sarabileceğiniz geçmiş saniye miktarı. |
-
-## Altyazılar
-
-| Ayar | Ne yapar? |
-| --- | --- |
-| Tercih edilen dil | Bu dilde altyazı varsa otomatik olarak etkinleştirir. |
-| Yazı boyutu | Altyazı metninin boyutunu değiştirir. |
-| Kenarlık rengi | Metnin arkasındaki gölgenin rengini değiştirir. |
-| Kenarlık opaklığı | Gölgenin görünürlüğünü değiştirir. |
-| Metin rengi | Altyazı metninin rengini değiştirir. |
-
-## Metadata
-
-| Ayar | Ne yapar? |
-| --- | --- |
-| TMDB API anahtarı | Addon'larda olmayan oyuncu fotoğrafları, fragmanlar ve öneriler için isteğe bağlı ek kaynak sağlar. |
-| Oyuncu görselleri | Ayrıntı sayfasında oyuncu fotoğraflarını gösterir. |
-| Fragmanlar | Ayrıntı sayfasında fragman gösterir. |
-| Öneriler | Benzer içerik önerileri gösterir. |
-| Benzer başlıklar | Benzer başlıklar satırını gösterir. |
-| Bölüm görselleri | Bölümlerin küçük görsellerini gösterir. |
-| Logolar ve arka planlar | Uygun olduğunda yüksek kaliteli başlık logoları ve arka planlar kullanır. |
-
-## Decoder
-
-Bunlar video uyumluluğu için gelişmiş seçeneklerdir. Çoğu kullanıcının değiştirmesi gerekmez.
-
-| Ayar | Ne yapar? |
-| --- | --- |
-| FFmpeg Audio Decoder | Bazı dosyalarda ses yoksa alternatif ses çözücü kullanır. |
-| Dolby Vision Fallback | Donanım Dolby Vision'ı tam desteklemediğinde nasıl davranılacağını belirler. |
+iPhone ve TV'lerde bu ayar yoktur. 0.4.2 ve öncesi sürümler ayarı gösterir ama bu bildirimleri göndermez.
 
 ## Hesap
 
-Nuvio, Trakt, MyAnimeList ve Simkl hesaplarını buradan bağlayıp yönetebilirsiniz. Ayrıntılar için [Eşitleme ve Hesaplar](/docs/sync-accounts) rehberine bakın.
+| Sayfa | İçinde ne var |
+| --- | --- |
+| Hizmetler | Takip hizmetleri, kütüphane ve İzlemeye Devam Et kaynakları |
+| TMDB | İçerik sayfalarını The Movie Database ile doldurma: görseller, oyuncular, bölümler, fragmanlar. Kendi API anahtarın gerekir. Her parçayı ayrı ayrı kapatabilir, dil seçebilirsin |
+| MDBList | Anahtarın ve gösterilecek liste |
+| Watch Party | Odaya katılma veya oda kurma |
 
-## Addon'lar
+## Görünüm
 
-Manifest URL'si yapıştırarak addon kurabilir, kullanmadıklarınızı kaldırabilir, sürükleyerek sıralayabilir veya tek tek kapatabilirsiniz. Ayrıntılar için [Addon'lar ve Kataloglar](/docs/addons-catalogs) rehberine bakın.
+| Sayfa | İçinde ne var |
+| --- | --- |
+| Tema | Temalar, menü yerleşimi, uygulama simgesi, [görünümler](/docs/skins) ve Özel CSS |
+| Ana sayfa | Üstteki büyük alan, onu dolduran kataloglar, fragmanlar ve YouTube olanların uygulamada oynayıp oynamayacağı |
+| İzlemeye Devam Et | Satırın görünümü, yaklaşan bölümler |
+| Ortam Modu | Birkaç dakika kullanılmayınca gösterilen görseller |
+| Detaylar | İçerik sayfasının düzeni, spoiler gizleme |
+| Posterler | Afişlerin boyutu, şekli, başlığı, puanı ve rozetleri |
+
+## Oynatma
+
+| Sayfa | İçinde ne var |
+| --- | --- |
+| Temel oynatma | Oynatıcı, hız, sonraki bölüm, atlama süresi, ne zaman izlendi sayılacağı |
+| Kaynaklar | Kaynağın nasıl seçilip yeniden kullanılacağı, hatadan sonra yeniden deneme, P2P açık veya kapalı |
+| Video ve ses | Dolby Vision, anime yükseltme, ses işleme, arabellek boyutları |
+| Ses ve altyazı | Diller ve altyazı stili |
+| Bölüm atlama | İntro ve özetleri atlama |
+| Oynatıcı | Oynatıcıdaki düğmeler ve hareketler |
+| Arama önizlemeleri | Zaman çubuğunda gezerken görünen resimler |
+
+### Oynatma varsayılanları
+
+| Ayar | Varsayılan |
+| --- | --- |
+| Kaynak seçimi | Elle seç |
+| Sonraki Bölümü Otomatik Oynat | Açık, 7 saniye sonra |
+| İzlendi olarak işaretleme noktası | %80 |
+| Atlama süresi | 10 saniye |
+| Sonraki Kaynağı Otomatik Dene | Kapalı |
+| Son kaynağı yeniden kullan | Açık, 24 saat |
+| Otomatik atla | Kapalı |
+| Arabellek önbelleği | 100 MB |
+| İleri buffer | 60 saniye |
+
+## İçerik
+
+| Sayfa | İçinde ne var |
+| --- | --- |
+| Eklentiler | [Eklenti kurma ve yönetme](/docs/addons-catalogs#eklenti-kurma) |
+| Pluginler | Plugin depoları |
+| Sunucular | Jellyfin, Emby ve Plex |
+| Usenet | Kendi aboneliğindeki haber sunucuları |
+| Koleksiyonlar | [Kendi satırların](/docs/library-collections#koleksiyonlar) |
+| Kaynak rozetleri | Kaynaklarda gösterilen kalite gibi etiketler |
+
+## İndirmeler
+
+İndirme ve kişiden kişiye depolama varsayılanları.
+
+## Streamkit
+
+Varsayılan olarak kapalıdır. Streamkit, ona verdiğin yayın eklentilerinin sonuçlarını toplar; filtreler, sıralar ve tek liste olarak biçimlendirir. Birkaç eklenti kullanıyor ve birbirine benzeyen çok kaynak görüyorsan işe yarar: tekrarları kaldırabilir, en düşük çözünürlüğü belirleyebilir ve listeyi sınırlayabilirsin.
+
+## Metadatakit
+
+Varsayılan olarak kapalıdır. Metadatakit, içerik ayrıntılarını ve ek katalogları Fluxa'nın içinde oluşturur. Film, dizi ve anime için sağlayıcıyı, ayrıntıların dilini ve yaş sınırını sen seçersin.
+
+## Kısayollar
+
+Yalnızca bilgisayarda. [Klavye kısayolları](/docs/keyboard-shortcuts) sayfasına bak.
+
+## Hakkında
+
+Sürüm, güncellemeler, çökme raporları, **Sorun bildir** ve lisanslar.

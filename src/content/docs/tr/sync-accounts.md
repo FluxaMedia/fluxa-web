@@ -1,48 +1,75 @@
 ---
-title: "Eşitleme ve Hesaplar"
-description: "İzlediklerinizi takip etmek ve kütüphanenizi eşitlemek için isteğe bağlı üçüncü taraf servisleri bağlayın."
-section: core-workflows
+title: "Profiller, eşitleme ve takip"
+description: "İlerlemeni cihazlar arasında paylaş; Trakt, Simkl, AniList veya MDBList bağla."
+section: use
 icon: "refresh-cw"
-order: 2
-badges: ["Nuvio", "Trakt", "MAL", "Simkl"]
+order: 4
 ---
 
-## Trakt
+Bu sayfadaki her şey isteğe bağlıdır.
 
-Trakt, izlediğiniz her şeyi takip eden bir servistir. Fluxa'ya bağladığınızda tamamladığınız filmler ve izlediğiniz bölümler Trakt profilinize otomatik kaydedilir. İlk bağlantıda mevcut Trakt geçmişiniz de Fluxa'ya aktarılır.
+## Hangisine ihtiyacım var?
 
-Bağlamak için **Ayarlar → Hesap → Trakt → Connect** bölümüne gidin. Tarayıcıda Trakt giriş sayfası açılır; giriş yapıp Fluxa erişimini onaylayın. Bağlantıyı kaldırırsanız Trakt verileriniz Trakt'ta kalır.
+| İstediğin | Kullanacağın |
+| --- | --- |
+| Ailedeki herkesin listesi ayrı olsun | [Profiller](#profiller) |
+| Tüm cihazlarımda aynı profiller ve ilerleme olsun | [Nuvio](#nuvio-cihazlar-arasında-eşitleme) |
+| İzlediklerimin geçmişi bir takip sitesinde dursun | [Takip hizmeti](#takip-hizmetleri) |
 
-## MyAnimeList
+Bunları birlikte kullanabilirsin.
 
-Anime izliyorsanız MyAnimeList hesabınızı bağlayabilirsiniz. Fluxa'da tamamladığınız anime bölümleri MAL profilinizde işaretlenir ve MAL listeleriniz Fluxa Kütüphanesi'nde görünür.
+## Profiller
 
-**Ayarlar → Hesap → MyAnimeList → Connect** yolunu kullanın. Tarayıcıda giriş yapıp erişimi onaylayın.
+Her profilin kendi kütüphanesi, ilerlemesi ve ayarları vardır. Düzenlemek veya silmek için **Kim izliyor?** ekranında **Profilleri Yönet**'i seç. O ekrana **Ayarlar → Hesap → Profil değiştir** ile ulaşırsın.
 
-## Simkl
+- **PIN:** profili kilitleyen dört rakam.
+- **Eklenti paylaşma:** bir profil, ana profilin eklentilerini ve pluginlerini kullanabilir. Böylece hepsini bir kez kurarsın.
 
-Simkl film, dizi ve animeyi tek yerde takip eder. Bağlandığında Fluxa'da izledikleriniz Simkl'e gönderilir ve Simkl listeleriniz Fluxa Kütüphanesi'nde görünür. **Ayarlar → Hesap → Simkl → Connect** bölümünden bağlayabilirsiniz.
+Nuvio hesabıyla en fazla 6 profilin olabilir.
 
-:::note
-Üçünü aynı anda bağlayabilirsiniz. Trakt, MAL ve Simkl etkin olduğunda Fluxa izleme bilgilerini hepsine gönderebilir.
+:::warning
+Bir profili silmek geçmişini, ilerlemesini ve ayarlarını da siler. Bu geri alınamaz.
 :::
 
-## Giriş akışı nasıl çalışır?
+## Nuvio: cihazlar arasında eşitleme
 
-Bir takip servisini bağladığınızda Fluxa tarayıcıda o servisin giriş sayfasını açar. Onaydan sonra tarayıcı sizi otomatik olarak Fluxa'ya geri gönderir. Bağlantı doğrudan tarayıcınız, servis ve cihazınızdaki Fluxa arasında gerçekleşir.
+Her cihazda **aynı Nuvio hesabıyla** giriş yap. Profillerin, eklentilerin, kütüphanen ve ilerlemen seninle gelir.
 
-## Nuvio: cihazlar arası eşitleme
+İlk açılışta atladıysan **Ayarlar → Hesap → Nuvio ile giriş yap** bölümünü aç.
 
-Nuvio, Fluxa'dan ayrı isteğe bağlı bir eşitleme servisidir. Trakt, MAL ve Simkl yalnızca izleme geçmişini takip ederken Nuvio profilleri, kurulu addon'ları ve sıralarını, kütüphane girişlerini, izlemeye devam durumunu, koleksiyonları ve ilgili ayarları masaüstü ile Android arasında eşitler.
+## Takip hizmetleri
 
-**Ayarlar → Hesap** bölümünden Nuvio'ya bağlanabilir veya hesap oluşturabilirsiniz. Nuvio hesabının kendisini [nuvio.tv](https://nuvio.tv/) üzerinden yönetebilirsiniz. Tek cihaz kullanıyorsanız Nuvio isteğe bağlıdır; verileriniz yerel olarak kalır.
+Takip hizmeti, izlediklerinin kaydını tutan bir web sitesidir. Fluxa şunlarla çalışır:
 
-İndirilen uygulama dosyaları, işletim sistemi izinleri, dosya ilişkilendirmeleri ve cihazın GPU davranışı gibi cihaz özelindeki durumlar eşitlenmez. Trakt, MAL ve Simkl parolaları da her servisin kendi bağlantısında kalır.
+| Hizmet | Neler için iyi |
+| --- | --- |
+| **Trakt** | Film ve dizi |
+| **Simkl** | Film, dizi ve anime |
+| **AniList** | Anime |
+| **MDBList** | Listeler ve puanlar |
 
-İki cihaz çevrim dışıyken aynı öğeyi değiştirirse eşitleme devam ettiğinde genellikle en son kaydedilen sürüm kazanır. Aynı koleksiyonu iki cihazda aynı anda düzenlemekten kaçının.
+### Hizmet bağlama
 
-## Profiller ve hesaplar
+::preview[Ayarlar → Hesap → Hizmetler. Görsel İngilizce arayüzdendir.]{screen="settings" still="settings-services"}
 
-Her profilin tamamen ayrı hesapları vardır. İki profiliniz varsa her biri farklı bir Trakt hesabına bağlanabilir veya hiçbir hesaba bağlanmayabilir. Profil değiştirmek tüm hesapları da değiştirir.
+1. **Ayarlar → Hesap → Hizmetler** bölümünü aç.
+2. Hizmetin yanındaki **Bağlan**'a bas.
+3. Bir tarayıcı sayfası açılır veya Fluxa bir kod ve adres gösterir. Kod gösterirse adresi telefonunda aç ve kodu yaz.
+4. Fluxa'ya izin ver ve uygulamaya dön.
 
-Bir profil addon listesini ana profilinizle paylaşacak şekilde de ayarlanabilir. Bu, aile üyesi için ikinci profil oluştururken addon'ları yeniden kurmamak için kullanışlıdır.
+### Fluxa'nın ne göstereceğini seç
+
+Listelerinin nereden geleceğini iki ayar belirler:
+
+- **Kütüphane Kaynağı:** Kütüphane ekranını hangi hizmetin dolduracağı.
+- **İzlemeye Devam Et Kaynağı:** İzlemeye Devam Et satırını hangi hizmetin dolduracağı.
+
+Bir hizmet bağlayana kadar ikisi de cihazındaki kayıtları kullanır. Fluxa seçtiğin hizmeti olduğu gibi gösterir, birkaçını karıştırmaz. Bir şey eksikse doğru kaynağın seçili olduğunu kontrol et.
+
+:::note
+MyAnimeList hesap olarak bağlanamaz. Puanları ve listeleri uygulamada yine de görünebilir.
+:::
+
+## Geçmişini başka hizmete taşı
+
+Bu sitedeki [izleme verisi taşıyıcı](https://fluxamedia.pages.dev/tools/transfer), geçmişini Trakt, Simkl, Nuvio ve MDBList arasında kopyalar.

@@ -1,71 +1,78 @@
 ---
-title: "Başlarken"
-description: "İndirmeden ilk akışınıza kadar Fluxa kurulumu adım adım."
+title: "İlk açılış"
+description: "Giriş yap veya atla, profil oluştur ve uygulamayı tanı."
 section: start
 icon: "rocket"
 order: 3
-badges: ["Masaüstü", "Android", "Web", "Windows", "macOS", "Linux", "webOS"]
 ---
 
-:::tip
-**Kısa yol:** Fluxa'yı kurun, bir profil oluşturun, Stremio uyumlu bir manifest URL'si ekleyin ve Ana Sayfa veya Arama'dan bir başlığı oynatın.
-:::
+## 1. Nasıl başlayacağını seç
 
-## İndirme ve kurulum
+İlk ekranda **Tekrar hoş geldin** yazar ve iki seçeneğin vardır.
 
-Platformunuza uygun dosyayı [sürümler sayfasından](https://github.com/FluxaMedia/fluxa/releases/latest) indirin ve kurun.
+**Hesap olmadan devam et.** Tek cihaz kullanıyorsan veya yalnızca denemek istiyorsan en iyisi budur. Her şey bu cihazda saklanır, daha sonra giriş yapabilirsin.
 
-| Platform | Dosya |
-| --- | --- |
-| Windows | `fluxa-x.x.x-windows-x86_64-setup.exe` |
-| macOS | `fluxa-x.x.x-macos-arm64.dmg` |
-| Ubuntu / Debian | `fluxa-x.x.x-linux-amd64.deb` |
-| Fedora / RHEL | `fluxa-x.x.x-linux-x86_64.rpm` |
-| Taşınabilir Linux | `fluxa-x.x.x-linux-x86_64.AppImage` |
-| Android | `fluxa-x.x.x-android-mobile-arm64-v8a.apk` |
-| LG webOS TV | `fluxa-x.x.x-webos-native.ipk` |
+**Nuvio ile giriş yap.** Aynı profilleri ve ilerlemeyi birden çok cihazda istiyorsan bunu seç. Nuvio, kendi ücretsiz hesabı olan ayrı bir hizmettir. Şunlardan birini yapabilirsin:
 
-**Windows, macOS, Linux:** Kurulum dosyasını çalıştırın. macOS engellerse Sistem Ayarları → Gizlilik ve Güvenlik bölümünden **Yine de Aç** seçeneğini kullanın. Linux'ta `.deb` veya `.rpm` paketini paket yöneticinizle kurabilir ya da AppImage'ı doğrudan çalıştırabilirsiniz. mpv oynatıcı uygulamaya dahildir.
-
-**Android:** APK'yı [Android sürümleri sayfasından](https://github.com/FluxaMedia/fluxa/releases/latest) indirin. Gerekirse tarayıcınız veya dosya yöneticiniz için bilinmeyen uygulama yükleme iznini açın.
-
-**webOS:** LG TV için yerel uygulamayı [webOS sürümler sayfasından](https://github.com/FluxaMedia/fluxa/releases/latest) indirip Developer Mode ile yan yükleyin.
-
-## İlk çalıştırma
-
-Fluxa'yı ilk açtığınızda bir profil oluşturmanız istenir. Profilinize bir ad ve avatar verin. Daha sonra başka profiller oluşturabilirsiniz; her profilin kütüphanesi ve ayarları ayrıdır.
-
-Profilinizi oluşturduktan sonra ana ekran ilk başta büyük ölçüde boş görünebilir. Bu normaldir: içerik görmek için önce bir addon eklemeniz gerekir.
-
-## İlk addon'unuzu ekleme
-
-Addon'lar Fluxa'ya içerik getirir. Her addon'un `/manifest.json` ile biten bir web adresi vardır. Bu adresi **Ayarlar → Addon'lar** bölümündeki alana yapıştırın ve onaylayın.
-
-```text
-https://example-addon.example/manifest.json
-```
-
-İstediğiniz kadar addon kurabilirsiniz. Addon'lar katalog, akış veya altyazı sağlayabilir.
+- Nuvio e-postanı ve şifreni yaz, veya
+- telefonunla QR kodu tara, orada giriş yap ve Fluxa'nın devam etmesini bekle. TV'de en kolay yol budur.
 
 :::info
-**Addon bağlantılarını nerede bulabilirim?** “Stremio addon list” araması yapın. Fluxa aynı addon biçimini kullandığı için topluluk listelerinde bulunan uyumlu manifest URL'lerini kullanabilirsiniz.
+Fluxa'da kayıt formu yoktur. Nuvio hesabı istiyor ama hesabın yoksa önce Nuvio'da oluştur, sonra burada giriş yap.
 :::
 
-## İzleyecek bir şey bulma
+## 2. Profil seç veya oluştur
 
-Ana ekrandaki satırlara göz atın, belirli bir başlığı bulmak için **Arama** ekranını kullanın veya tür ve filtrelerle **Keşfet** bölümünü açın. Bir postere dokunarak ayrıntı sayfasına gidin; burada özeti, oyuncuları ve oynatma seçeneğini görebilirsiniz.
+**Kim izliyor?** ekranı profillerini listeler. Yeni bir tane için **Profil Ekle**'yi seç. Yalnızca ad zorunludur. İstersen:
 
-## Bir şeyi oynatma
+- bir resim seçebilir,
+- profili başkası açamasın diye 4 haneli PIN koyabilirsin.
 
-Oynat'a bastığınızda Fluxa addon'larınızdaki kullanılabilir kaynakları sorar. Ayarlarınıza göre bir kaynak listesi gösterilir veya oynatma otomatik başlar. Bir kaynak çalışmazsa oynatıcı içindeki kaynak düğmesinden başka bir kaynağa geçebilirsiniz.
+Her profilin kendi kütüphanesi, ilerlemesi ve ayarları vardır. Bu ekranı her seferinde görmek istemiyorsan **Ayarlar → Genel → Son Profili Hatırla** seçeneğini aç.
 
-## Ekranlara hızlı bakış
+## 3. Boş Ana Sayfa
 
-| Ekran | Görevi |
+Ana Sayfa boş olacak. **Bu normaldir**: Fluxa'nın kendi içeriği yoktur. Sonraki adımda dolduracaksın: [Kaynaklarını ekle](/docs/addons-catalogs).
+
+## Uygulamayı tanı
+
+::preview[Bilgisayarda menü soldadır. En alttaki profil simgesi Ayarlar'ı açar.]{screen="home"}
+
+| Ekran | Ne işe yarar |
 | --- | --- |
-| Ana Sayfa | Kurduğunuz addon'lardaki içerik satırları |
-| Arama | Tüm addon'larda aynı anda başlık arama |
-| Keşfet | Tür ve tür filtresiyle katalog gezme |
-| Kütüphane | Kaydettiğiniz başlıklar, izlemeye devam ve koleksiyonlar |
-| Takvim | İzleme listenizdeki dizilerin yaklaşan bölüm tarihleri |
-| Ayarlar | Oynatma, görünüm, hesaplar ve addon seçenekleri |
+| Ana Sayfa | İzlemeye Devam Et ve kaynaklarından gelen satırlar |
+| Ara | İçerik arama, türe ve kategoriye göre gezinme |
+| Filmler, Diziler | Tek seferde bir tür (bilgisayar ve TV) |
+| Kütüphane | Kaydettiklerin ve yeni bölümlerin **Takvim**'i |
+| İndirilenler | Çevrimdışı izlemek için kaydettiklerin |
+| Profil simgesi | Ayarlar ve profil değiştirme |
+
+Eklentilerinden biri kanal sağlıyorsa bir **canlı TV** rehberi de görünür.
+
+### Telefonda
+
+Aynı menü ekranın altındadır, profil simgen sağdadır.
+
+::preview[Telefonda Ana Sayfa.]{screen="home" form="mobile"}
+
+### TV'de
+
+Menü soldadır. Açmak için kumandada **Sol** tuşuna bas.
+
+::preview[TV'de Ana Sayfa. Seçili içeriğin beyaz çerçevesi vardır.]{screen="home" form="tv"}
+
+### Cihazlara göre tuşlar
+
+| Cihaz | Gezinme ve seçme | İçeriğin menüsünü açma | Geri |
+| --- | --- | --- | --- |
+| Bilgisayar | Fare veya klavye | Sağ tık | `Alt`+`Sol` |
+| Telefon veya tablet | Dokunma | Basılı tutma | Geri hareketi |
+| TV | Yön tuşları ve OK | OK'e basılı tutma veya Menü tuşu | Geri |
+
+:::tip
+Bir ayarı bulamıyor musun? Ayarlar'ın üstündeki **Ayarlarda ara** kutusunu kullan.
+:::
+
+## Dili değiştir
+
+**Ayarlar → Genel → Dil** bölümüne git. Fluxa; İngilizce, Türkçe, Arapça ve İbranice kullanılabilir.

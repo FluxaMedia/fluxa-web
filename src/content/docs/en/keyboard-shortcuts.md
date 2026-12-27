@@ -1,29 +1,48 @@
 ---
-title: "Keyboard Shortcuts"
-description: "Desktop shortcuts for docs navigation and playback."
-section: reference
+title: "Keyboard shortcuts"
+description: "Every default key on Windows, macOS and Linux."
+section: advanced
 icon: "keyboard"
 order: 2
-badges: ["Desktop", "Playback"]
+badges: ["Windows", "macOS", "Linux"]
 ---
 
-## Wiki shortcuts
+Change any of these under **Settings → Shortcuts**.
 
-| Shortcut | Action |
+## In the app
+
+| Key | What it does |
 | --- | --- |
-| `/` | Focus docs search. |
-| `Esc` | Close search and clear focus. |
+| `1` | Home |
+| `2` | Library |
+| `3` | Search |
+| `4` | Calendar |
+| `5` or `Ctrl`+`,` (`Cmd`+`,` on Mac) | Settings |
+| `Ctrl`+`K` (`Cmd`+`K` on Mac) | Open search |
+| `Ctrl`+`F` or `/` | Jump to the search box |
+| `Alt`+`Left` | Back |
+| `F11` | Full-screen window |
 
-## Playback shortcuts
+## In the player
 
-| Shortcut | Action |
+| Key | What it does |
 | --- | --- |
-| `Space` | Play or pause. |
-| `Left Arrow` | Seek back by the configured skip amount. |
-| `Right Arrow` | Seek forward by the configured skip amount. |
-| `Up/Down` | Adjust volume when supported. |
-| `F` | Toggle fullscreen. |
-
-## Notes
-
-Keyboard behavior can differ if focus is inside a text input, menu, browser view, or external player. External players use their own shortcut map.
+| `Space` or `K` | Play or pause |
+| `Left` or `J`, `Right` or `L` | Jump 10 seconds back or forward |
+| `Shift`+`Left`, `Shift`+`Right` | Jump 60 seconds back or forward |
+| `Home`, `End` | Go to the start or the end |
+| `0` to `9` | Go to 0% to 90% |
+| `,` and `.` | One frame back or forward |
+| `Up`, `Down` | Volume |
+| `M` | Mute |
+| `F` | Full screen |
+| `A` | Audio tracks |
+| `C` | Subtitles |
+| `Z`, `X` | Subtitle delay |
+| `[`, `]` | Slower or faster |
+| `B` | Audio boost on or off |
+| `S` | Skip the intro, recap or ending |
+| `N`, `P` | Next or previous episode |
+| `U`, `Shift`+`U` | Anime4K on or off, next mode |
+| `Shift`+`I` | Mark a segment |
+| `I` | Playback statistics |

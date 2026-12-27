@@ -1,146 +1,71 @@
 ---
-title: "FAQ"
-description: "Answers to the most common questions."
-section: reference
-icon: "help-circle"
-order: 7
-badges: ["Answers"]
+title: "Questions and answers"
+description: "Short answers to the things people ask most."
+section: help
+icon: "message-circle-question-mark"
+order: 3
 ---
 
 :::faq[Is Fluxa free?]
-Yes. Fluxa is completely free to download and use. The optional third-party services you can connect (Trakt, MyAnimeList, Simkl, Nuvio) are separate products with their own accounts and pricing. Fluxa itself has no subscription or paid features.
+Yes. There is no subscription and no paid version. The source code is public under the GPL-3.0 licence.
+:::
+
+:::faq[Does Fluxa come with movies or shows?]
+No. Fluxa has no content, sources or catalogue of its own. It shows what you connect. See [What is Fluxa?](/docs/what-is-fluxa)
 :::
 
 :::faq[Is it legal?]
-Fluxa itself is a legal, open-source app. It doesn't host or provide any content. What you can actually watch depends entirely on the addons you install. Fluxa has no control over what addon developers make available. You're responsible for the addons you use and the content you access through them.
+Fluxa is a media organiser and player. What you connect to it is your choice, and you are responsible for having the right to watch it.
 :::
 
-:::faq[Do I need to create an account?]
-No. Fluxa works completely without any account. Trakt, MAL, Simkl, and Nuvio are all optional third-party services. You can connect any or none of them. You can stream, save to your library, make collections, and use profiles without ever signing in to anything.
+:::faq[Which add-ons should I use?]
+We don't recommend or list any. Add-on makers publish their own links. Only use ones you trust, for content you are allowed to watch.
 :::
 
-:::faq[Why is the home screen empty after I install the app?]
-Fluxa doesn't come with any built-in content. You need to install an addon first. Go to **Settings → Addons**, paste in an addon link, and the home screen fills up right away. See [Getting Started](/docs/getting-started) for a full walkthrough.
+:::faq[Do I need an account?]
+No. Choose **Continue without an account** on the first screen. You need a Nuvio account only to sync between devices.
 :::
 
-:::faq[Where do I find addon links?]
-Fluxa uses the same addon format as Stremio, so searching for "Stremio addon list" will turn up plenty of community-maintained lists. Each addon has its own link, a web address ending in `/manifest.json`, that you paste into Fluxa to install it.
+:::faq[Why is Home empty?]
+You haven't connected a source with a catalog yet. See [Add your sources](/docs/addons-catalogs).
 :::
 
-:::faq[What's the difference between catalog addons and stream addons?]
-Catalog addons provide the lists of movies and shows that fill your home screen and search results. Stream addons provide the actual video when you press Play. Many addons do both at once. You need at least one stream addon to actually watch anything.
+:::faq[Why do I see titles but nothing to play?]
+Your add-ons provide catalogs but no streams for that title. See [No sources when I press Play](/docs/troubleshooting#no-sources-when-i-press-play).
 :::
 
-:::faq[Why does it say "Trying…" for a while before playback starts?]
-Fluxa is asking your addons for stream sources. How long this takes depends on how fast your addons respond. If some are slow or offline, it takes longer. Disabling addons you rarely use in **Settings → Addons** can speed this up noticeably.
+:::faq[Can I use Jellyfin, Emby or Plex?]
+Yes. Connect your server under **Settings → Content → Servers**. See [the steps](/docs/addons-catalogs#connecting-your-own-media-server).
 :::
 
-:::faq[Why is the video quality low?]
-In **Manual** source selection mode you can pick any source from the list, including higher-quality ones. In **Auto** mode, switch to **Regex** and enter a pattern like `1080p`. Fluxa will automatically prefer sources whose names match it. Both settings are in **Settings → Playback → Stream Source Selection**.
+:::faq[Is Fluxa in the App Store or Google Play?]
+No. Download it from the [release page](https://github.com/FluxaMedia/fluxa/releases/latest). The [install guide](/docs/platform-install) covers each device.
 :::
 
-:::faq[Can I use an external video player instead?]
-Yes. Go to **Settings → Playback → Default Player** and set it to an external app. When you press Play, Fluxa sends the stream link to that app instead of playing it internally.
+:::faq[Does it work on Intel Macs?]
+No. The Mac version needs Apple Silicon (M1 or newer).
 :::
 
-:::faq[How do I set up Fluxa for anime?]
-Install an anime catalog addon to browse and discover titles, and at least one streaming addon that provides anime sources. Connect MyAnimeList or Simkl from **Settings → Account** to track what you watch. The **Skip Recap** setting in **Settings → Playback** is also useful for anime.
+:::faq[Does it work on my Samsung or LG TV?]
+There are versions for both, but they are new and tested on few models. An Android TV device is the safer choice today.
 :::
 
-:::faq[Why don't I see cast photos or trailers?]
-Cast photos and trailers can come from your installed metadata addons. Many addons include this information alongside streams. If yours don't provide them, you can add a free TMDB API key in **Settings → Metadata** to pull in additional data from The Movie Database. Get a free key at [themoviedb.org](https://www.themoviedb.org/settings/api).
+:::faq[Can I watch offline?]
+Yes, if the source allows downloading. See [Watch offline](/docs/downloads).
 :::
 
-:::faq[Can I import my Trakt or MAL watch history into Fluxa?]
-Yes. When you first connect Trakt or MyAnimeList, your existing watch history is pulled into Fluxa's Library automatically.
+:::faq[Can I connect MyAnimeList?]
+Not as an account. AniList and Simkl can track anime. See [Trackers](/docs/sync-accounts#trackers).
 :::
 
-:::faq[How do I update Fluxa?]
-Go to **Settings → General → Check for updates**. The app shows your current version and downloads the latest one automatically. You can also download a new version manually from the releases page.
+:::faq[Can I use another video player?]
+Yes. See [Use a different player](/docs/playback#use-a-different-player).
 :::
 
-:::faq[Can I download content to watch offline?]
-Yes, for sources that allow it. Saved titles appear under **Library → Downloads**. Some sources cannot be downloaded, and the app tells you when that is the case.
+:::faq[How do I hide what I'm watching on Discord?]
+Turn off **Enable Discord Rich Presence** in **Settings → General** on your computer.
 :::
 
-:::faq[What video formats does Fluxa support?]
-Fluxa uses mpv to play video, which supports virtually every format: MKV, MP4, AVI, H.264, H.265/HEVC, AV1, and more. If a video plays in mpv, it will play in Fluxa.
-:::
-
-:::faq[Can I use a VPN with Fluxa?]
-Yes, VPNs work normally with Fluxa. A VPN may affect how individual addons and stream sources behave, some sources may be slower or unavailable depending on your exit location, but the app itself works fine with one running.
-:::
-
-:::faq[How do keyboard shortcuts work?]
-In the player: Space to play/pause, left/right arrow keys to seek, up/down arrow keys to adjust volume, F to toggle fullscreen. The skip amount for the arrow keys is configurable in **Settings → Playback → Skip Amount**.
-:::
-
-:::faq[Can I change subtitles or audio language while watching?]
-Yes. Both the subtitle menu and audio track menu are always available in the player toolbar while something is playing. You can switch tracks or turn subtitles off without pausing.
-:::
-
-:::faq[Why are episode numbers wrong for some shows?]
-Different addons sometimes use different episode numbering, especially common with anime that aired as split-cour seasons. If the numbers don't match, try a different stream addon. The catalog and stream addon may be counting episodes by different conventions.
-:::
-
-:::faq[What is Nuvio and do I need it?]
-Nuvio is an optional third-party sync service, not part of Fluxa itself. It lets you keep your library, watch progress, and settings in sync between Fluxa on desktop and Fluxa on Android. If you only use one device, or don't mind setting up each device separately, you don't need Nuvio. Fluxa works exactly the same without it.
-:::
-
-:::faq[Can multiple people use Fluxa on the same computer?]
-Yes. Fluxa supports up to five profiles per installation, each with its own completely separate library, addon list, and accounts. You can set a PIN on a profile to keep it private.
-:::
-
-:::faq[Can each profile have different settings and addons?]
-Yes, every profile is fully independent. Separate addons, appearance settings, accounts, and library. A profile can also be optionally configured to share the addon list with your main profile. Useful for a second profile for a family member.
-:::
-
-:::faq[How do I move my data to a new device?]
-If you use Nuvio sync, just sign in on the new device and everything syncs over. Without Nuvio, you can export your collections as a file from the collection editor and import them on the new device. Watch history can be recovered by reconnecting Trakt or MAL if you have those set up.
-:::
-
-:::faq[Where does Fluxa store my data?]
-Everything is stored in your system's standard app data folder:
-
-Windows: `%APPDATA%\fluxa-desktop`
-
-macOS: `~/Library/Application Support/fluxa-desktop`
-
-Linux: `~/.local/share/fluxa-desktop`
-:::
-
-:::faq[Can I use Fluxa without an internet connection?]
-The app opens offline and your saved library and collections are readable without internet. But actually watching something requires a connection. Streams come from online sources and catalogs are fetched live from your addons.
-:::
-
-:::faq[What's the difference between Fluxa Desktop and Fluxa for Android?]
-They're the same app on different platforms. The features, addon support, and sync are identical. The interface is adapted for desktop vs. mobile. Watch progress and library sync between them if you have Nuvio or the same tracking accounts connected.
-:::
-
-:::faq[How do I report a problem or suggest something?]
-Open an issue on [GitHub](https://github.com/FluxaMedia/fluxa/issues). Include your OS, your Fluxa version (Settings → Advanced → Version), and a clear description of what happened. For playback issues, mentioning which addon and source you were using helps a lot.
-:::
-
-:::faq[Can I use Stremio addons?]
-Yes. Fluxa supports the Stremio addon protocol, so Stremio-compatible manifest URLs can be installed in Fluxa. If the addon has a configuration page, configure it first and install the generated manifest URL.
-:::
-
-:::faq[Why do some addons disappear or stop working?]
-Addons are third-party remote services. They can go offline, change their URLs, require new configuration, lose provider support, or be rate-limited. Fluxa can only use the response an addon returns.
-:::
-
-:::faq[Why does one profile show different content than another?]
-Profiles are separate. Each profile can have different addons, catalog rows, settings, accounts, and library state. Check the active profile and compare Settings -> Addons and Settings -> Home Catalogs.
-:::
-
-:::faq[What happens if Nuvio is down?]
-Local Fluxa usage still works. You can browse with installed addons and use local library state, but cross-device sync may pause until Nuvio is reachable again. Avoid making the same collection edits on multiple devices while sync is unavailable.
-:::
-
-:::faq[Can I migrate from Stremio?]
-You can reuse Stremio-compatible addon manifest URLs. Stremio account data itself is separate and is not imported. Tracking history is best recovered through Trakt, MyAnimeList, or Simkl.
-:::
-
-:::faq[Which account should I create first?]
-If you only use one device, start without an account. If you use desktop and Android, create a Nuvio account for Fluxa sync. Add Trakt, MyAnimeList, or Simkl only if you want external tracking.
+:::faq[How do I uninstall Fluxa?]
+Remove it like any other app. To delete your data too, remove [the data folder](/docs/privacy-security#where-your-data-is-stored).
 :::
