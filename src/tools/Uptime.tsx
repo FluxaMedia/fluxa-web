@@ -129,10 +129,15 @@ export default function Uptime() {
   const wanted = query.trim();
   const found = wanted ? findServices(sorted, wanted) : [];
   const own = sorted.filter(service => service.id in mine);
+  const watched = found.length ? found : own.length ? own : sorted.filter(service => SHOWN.includes(service.group));
+  const failing = own.length ? [] : watched.filter(service => service.state !== 'up');
   const sections: [string, Service[]][] = wanted
     ? [[found.length ? 'Found' : `Nothing found for “${wanted}”`, found]]
-    : [['My services', own], ...SHOWN.map(group => [group, sorted.filter(service => service.group === group)] as [string, Service[]])];
-  const watched = found.length ? found : own.length ? own : sorted.filter(service => SHOWN.includes(service.group));
+    : [
+        ['Having problems', failing],
+        ['My services', own],
+        ...SHOWN.map(group => [group, sorted.filter(service => service.group === group && !failing.includes(service))] as [string, Service[]]),
+      ];
 
   return (
     <div className="uptime">
