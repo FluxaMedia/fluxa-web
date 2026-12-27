@@ -25,7 +25,7 @@ const messageContentEnabled = process.env.ENABLE_MESSAGE_CONTENT === 'true';
 const docsRoot = process.env.DOCS_PATH
   ? resolve(process.env.DOCS_PATH)
   : undefined;
-const docsBaseUrl = process.env.DOCS_BASE_URL || 'https://fluxamedia.github.io/fluxa-web';
+const docsBaseUrl = process.env.DOCS_BASE_URL || 'https://fluxamedia.pages.dev';
 const defaultLocale = process.env.DOCS_DEFAULT_LOCALE?.trim().toLowerCase() || 'en';
 const ownerId = process.env.DISCORD_OWNER_ID?.trim();
 const docs = new DocsIndex(docsRoot, docsBaseUrl, defaultLocale);

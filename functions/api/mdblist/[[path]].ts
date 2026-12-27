@@ -1,5 +1,5 @@
 const PATHS = ['sync/watched', 'sync/ratings', 'watchlist/items/add'];
-const ORIGINS = ['https://fluxamedia.pages.dev', 'https://fluxamedia.github.io'];
+const ORIGINS = ['https://fluxamedia.pages.dev'];
 const MAX_BODY = 1024 * 1024;
 
 type Context = { request: Request; params: { path?: string[] } };

@@ -209,7 +209,7 @@ export class DocsIndex {
 
   constructor(
     private readonly docsRoot: string = resolve(dirname(fileURLToPath(import.meta.url)), '../../src/content/docs'),
-    private readonly docsBaseUrl = 'https://fluxamedia.github.io/fluxa-web',
+    private readonly docsBaseUrl = 'https://fluxamedia.pages.dev',
     private readonly defaultLocale = 'en',
   ) {}
 

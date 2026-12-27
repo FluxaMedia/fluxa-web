@@ -1,7 +1,7 @@
 # fluxa-docs-web
 
 Landing page, documentation, and account control panel for [Fluxa](https://github.com/FluxaMedia/fluxa),
-built with [Astro](https://astro.build) and deployed to GitHub Pages.
+built with [Astro](https://astro.build) and deployed to Cloudflare Pages.
 
 ## Layout
 
@@ -41,11 +41,10 @@ started without translating everything at once.
 
 ## Deployment
 
-The site lives at <https://fluxamedia.pages.dev> (Cloudflare Pages, project `fluxamedia`), with a
-copy on GitHub Pages so older links and the old `install.sh` address keep working.
+The site lives at <https://fluxamedia.pages.dev> (Cloudflare Pages, project `fluxamedia`).
 
-Pushing to `master` triggers `.github/workflows/deploy.yml`, which publishes to both. The Cloudflare
-job does nothing until the repository has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds and publishes
+it. The job does nothing until the repository has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 secrets. The workflow checks out full history because the "Updated" date on each page comes from
 `git log`.
 
@@ -56,5 +55,4 @@ npm run build
 npx wrangler pages deploy dist --project-name fluxamedia --branch master
 ```
 
-The build defaults to the root path. `SITE_URL` and `BASE_PATH` override it, which is how the GitHub
-Pages copy is built for `/fluxa-web`.
+The build defaults to the root path. `SITE_URL` and `BASE_PATH` override it.
